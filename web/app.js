@@ -415,7 +415,7 @@ async function follow() { // long poll: the server answers as soon as something 
 }
 
 // ---------------------------------------------------------------- controls
-const intro = $("#intro"), source = $("#source");
+const intro = $("#intro"), source = $("#source"), settings = $("#settings"), menu = $("#menu");
 function openSource() {
   $("#s-error").hidden = true;
   if (!intro.open) source.showModal();
@@ -424,30 +424,34 @@ intro.addEventListener("close", () => {
   store.set("intro", true);
   if (S && !S.source) openSource();
 });
-$("#b-info").onclick = () => intro.showModal();
-$("#b-source").onclick = openSource;
+const fromMenu = (open) => () => { menu.hidePopover(); open(); };
+$("#m-save").onclick = fromMenu(openSource);
+$("#m-settings").onclick = fromMenu(() => { $("#p-error").hidden = true; settings.showModal(); });
+$("#m-about").onclick = fromMenu(() => intro.showModal());
 $("#source-close").onclick = () => source.close();
+$("#settings-close").onclick = () => settings.close();
 
-async function act(url, body, closes = true) {
-  $("#s-error").hidden = true;
-  source.classList.add("busy");
+// a change asked for in a dialog; its error shows in that dialog
+async function act(url, body, closes = true, dialog = source, error = $("#s-error")) {
+  error.hidden = true;
+  dialog.classList.add("busy");
   try {
     const before = S.source;
     await post(url, body);
     await load();
     if (closes && (url === "/api/source" || S.source !== before)) source.close();
   } catch (e) {
-    $("#s-error").textContent = e.message;
-    $("#s-error").hidden = false;
+    error.textContent = e.message;
+    error.hidden = false;
   }
-  source.classList.remove("busy");
+  dialog.classList.remove("busy");
 }
 $("#s-default").onclick = () => act("/api/source", { path: "" });
 $("#s-folder").onclick = () => act("/api/pick", { what: "folder" });
 $("#s-file").onclick = () => act("/api/pick", { what: "file" });
 $("#packs").onclick = (e) => {
   const b = e.target.closest("[data-pack]");
-  if (b) act(`/api/packs/${b.dataset.pack}`, { level: Number(b.dataset.level) }, false);
+  if (b) act(`/api/packs/${b.dataset.pack}`, { level: Number(b.dataset.level) }, false, settings, $("#p-error"));
 };
 $("#s-form").onsubmit = (e) => {
   e.preventDefault();
@@ -462,7 +466,7 @@ function say(title, text) {
   $("#power-text").textContent = text;
   if (!powerDialog.open) powerDialog.showModal();
 }
-const START_AGAIN = "Start it again with start.bat (or: python server.py) in the app folder.";
+const START_AGAIN = "Start it again with start.bat or python server.py.";
 
 async function power(what) {
   const boot = S.version.split("-")[0];
@@ -471,13 +475,13 @@ async function power(what) {
     await post(`/api/${what}`, {});
   } catch (e) {
     down = false;
-    $("#s-error").textContent = e.message;
-    $("#s-error").hidden = false;
+    $("#a-error").textContent = e.message;
+    $("#a-error").hidden = false;
     return;
   }
-  source.close();
+  menu.hidePopover();
   $("#bar").classList.add("offline");
-  if (what === "stop") return say("The server is off", `${START_AGAIN} This tab can then be closed.`);
+  if (what === "stop") return say("Server stopped", START_AGAIN);
   say("Restarting…", "The page reconnects by itself.");
   for (let i = 0; i < 60; i++) {
     await new Promise((done) => setTimeout(done, 500));
@@ -488,8 +492,17 @@ async function power(what) {
   }
   say("The server did not come back", START_AGAIN);
 }
+// stopping asks once more, inside the menu
+function confirmStop(asking) {
+  $("#a-confirm").hidden = !asking;
+  $("#a-restart").hidden = $("#a-stop").hidden = asking;
+  $("#a-error").hidden = true;
+}
+menu.addEventListener("toggle", () => confirmStop(false));
 $("#a-restart").onclick = () => power("restart");
-$("#a-stop").onclick = () => power("stop");
+$("#a-stop").onclick = () => { confirmStop(true); $("#a-stop-no").focus(); };
+$("#a-stop-no").onclick = () => { confirmStop(false); $("#a-stop").focus(); };
+$("#a-stop-yes").onclick = () => power("stop");
 
 $("#b-collected").onclick = () => { store.set("collected", (ui.collected = !ui.collected)); render(); };
 $("#b-player").onclick = () => player && map.flyTo(player.getLatLng(), Math.max(map.getZoom(), 5.5), { duration: 0.6 });

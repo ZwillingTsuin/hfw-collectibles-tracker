@@ -9,6 +9,8 @@ const P = {
   power: '<path d="M12 3v9"/><path d="M6.500 6.500a8 8 0 1 0 11 0"/>',
   chevron: '<path d="M9 5l7 7-7 7"/>',
   untracked: '<circle cx="12" cy="12" r="8.500"/><path d="M6 18 18 6"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  settings: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
   logo: '<path d="M12 3 21 12 12 21 3 12Z"/><path d="M12 9 15 12 12 15 9 12Z"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   check: '<path d="M4 12.5 9.5 18 20 6.5"/>',

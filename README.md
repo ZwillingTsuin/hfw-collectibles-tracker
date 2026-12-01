@@ -75,8 +75,8 @@ relic data. `tools/copy_icons.py` copies them from a local export; without them 
 A soft black border (`map/edge.png`, a mask made from the game's map data, see `tools/copy_edge.py`) hides the
 ragged square outline of the tiles and untextured filler squares.
 
-Zoom levels 0-6 ship with the repository. Above the highest level you have, the map is scaled up. In the settings
-(folder button) you can download sharper levels:
+Zoom levels 0-6 ship with the repository. Above the highest level you have, the map is scaled up. Under
+**menu > Settings** you can download sharper levels:
 
 | Level | Zoom | Download | On disk |
 |---|---|---|---|
@@ -99,7 +99,8 @@ updates `map/packs.json`). Tile layout: `{z}/{x}/{y}.png`, 256 px, Leaflet `CRS.
 
 ## Restart and stop
 
-In the settings (folder button) you can **Restart** or **Stop** the local server. After a restart the page
+The menu button at the top right holds **Save** (choose the save folder or file), **Settings** (map quality),
+**About**, and **Restart server** / **Stop server** (stopping asks once more). After a restart the page
 reconnects by itself, on the same port. After a stop, start it again with `start.bat` or `python server.py`.
 
 ## Privacy and safety

@@ -17,9 +17,23 @@
   <div id="total" class="chip" hidden></div>
   <button class="btn-icon" id="b-collected" aria-pressed="true" title="Show collected spots" aria-label="Show collected spots" data-icon="check"></button>
   <button class="btn-icon" id="b-player" title="Go to the position at save time" aria-label="Go to the position at save time" data-icon="pin" disabled></button>
-  <button class="btn-icon" id="b-source" title="Saves and settings" aria-label="Saves and settings" data-icon="folder"></button>
-  <button class="btn-icon" id="b-info" title="About" aria-label="About" data-icon="info"></button>
+  <button class="btn-icon" id="b-menu" popovertarget="menu" title="Menu" aria-label="Menu" data-icon="menu"></button>
 </header>
+<nav id="menu" popover aria-label="Menu">
+  <button class="item" id="m-save"><span data-icon="folder"></span><span><b>Save</b><small>Choose the save folder or file</small></span></button>
+  <button class="item" id="m-settings"><span data-icon="settings"></span><span><b>Settings</b><small>Map quality</small></span></button>
+  <button class="item" id="m-about"><span data-icon="info"></span><span><b>About</b><small>What this tool does and does not do</small></span></button>
+  <div class="server">
+    <button class="btn" id="a-restart"><span data-icon="restart"></span>Restart server</button>
+    <button class="btn" id="a-stop"><span data-icon="power"></span>Stop server</button>
+    <div id="a-confirm" hidden>
+      <p>Stop the server? The page stops working until you start it again.</p>
+      <button class="btn danger" id="a-stop-yes"><span data-icon="power"></span>Stop server</button>
+      <button class="btn" id="a-stop-no">Cancel</button>
+    </div>
+    <p class="error" id="a-error" role="alert" hidden></p>
+  </div>
+</nav>
 <main>
   <aside id="filters" class="panel" aria-label="Filters"></aside>
   <div id="mapwrap"><div id="map"></div></div>
@@ -58,15 +72,15 @@
     <button class="btn">Open</button>
   </form>
   <p class="fine">With a folder, the map follows each new save the game writes. A single file is followed only if that file changes.</p>
+  <p class="error" id="s-error" role="alert" hidden></p>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-h">
+  <div class="dlg-head"><h2 id="settings-h">Settings</h2><button class="btn-icon ghost" id="settings-close" title="Close" aria-label="Close" data-icon="close"></button></div>
   <h3>Map quality</h3>
   <ul id="packs"></ul>
   <p class="fine">Higher levels are optional downloads: sharper when zoomed in. Very high includes High.</p>
-  <h3>App</h3>
-  <div class="row">
-    <button class="btn" id="a-restart" title="Start the local server anew"><span data-icon="restart"></span>Restart</button>
-    <button class="btn" id="a-stop" title="Shut the local server down"><span data-icon="power"></span>Stop</button>
-  </div>
-  <p class="error" id="s-error" role="alert" hidden></p>
+  <p class="error" id="p-error" role="alert" hidden></p>
 </dialog>
 
 <dialog id="power" aria-labelledby="power-h">
