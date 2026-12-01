@@ -475,6 +475,10 @@ async function power(what) {
     await post(`/api/${what}`, {});
   } catch (e) {
     down = false;
+    if (e instanceof TypeError) { // no answer at all: the server is already gone
+      menu.hidePopover();
+      return say("The server is not running", START_AGAIN);
+    }
     $("#a-error").textContent = e.message;
     $("#a-error").hidden = false;
     return;
