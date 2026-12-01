@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import mappacks  # noqa: E402
+from tools import clean_data  # noqa: E402
 import server  # noqa: E402
 import tracklog  # noqa: E402
 
@@ -419,6 +420,19 @@ class Remove(unittest.TestCase):
             packs.remove(7)
             self.assertFalse(packs.installed(7))
             self.assertEqual(list((Path(tmp) / "extra").iterdir()), [])
+
+
+class ShippedData(unittest.TestCase):
+    raw = server.DATA_FILE.read_text(encoding="utf-8")
+
+    def test_no_internal_names_or_copied_notes(self):
+        for word in ("GameHub", "wiki", "Wiki", ".md", "game+"):
+            self.assertNotIn(word, self.raw)
+
+    def test_it_has_been_through_the_cleaning_step(self):
+        data = json.loads(self.raw)
+        self.assertEqual(clean_data.clean(json.loads(self.raw)), data)
+        self.assertEqual(clean_data.dump(data), self.raw)
 
 
 class Places(unittest.TestCase):
