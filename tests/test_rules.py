@@ -105,6 +105,27 @@ class Packs(unittest.TestCase):
             self.assertFalse(mappacks.allowed_url(url), url)
 
 
+class Paths(unittest.TestCase):
+    home = r"C:\Users\Jane Doe"
+
+    def test_user_folder_is_not_shown(self):
+        for text, shown in ((self.home + r"\Documents\Saves", r"Documents\Saves"),
+                            ("c:/users/jane doe/Documents/a.dat", "Documents/a.dat"),
+                            (r"denied: 'C:\Users\Jane Doe\x.dat'", "denied: 'x.dat'"),
+                            (self.home, "%USERPROFILE%")):
+            self.assertEqual(server.pretty(text, self.home), shown)
+
+    def test_other_paths_stay(self):
+        for text in (r"D:\Saves", self.home + r"2\Saves", None):
+            self.assertEqual(server.pretty(text, self.home), text)
+
+
+class Restart(unittest.TestCase):
+    def test_same_arguments_same_port_no_new_tab(self):
+        command = server.restart_command(["--folder", "x", "--port", "0", "--port=9", "--no-browser"], 4790)
+        self.assertEqual(command[2:], ["--folder", "x", "--port", "4790", "--no-browser"])
+
+
 class Places(unittest.TestCase):
     def test_places(self):
         places = server.load_places()

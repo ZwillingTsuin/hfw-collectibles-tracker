@@ -15,10 +15,9 @@
   <div id="notice" class="chip warn" hidden></div>
   <span class="fill"></span>
   <div id="total" class="chip" hidden></div>
-  <button class="btn-icon" id="b-spoiler" aria-pressed="false" title="Show names of missing datapoints (spoilers)" aria-label="Show names of missing datapoints" data-icon="eyeOff"></button>
   <button class="btn-icon" id="b-collected" aria-pressed="true" title="Show collected spots" aria-label="Show collected spots" data-icon="check"></button>
   <button class="btn-icon" id="b-player" title="Go to the position at save time" aria-label="Go to the position at save time" data-icon="pin" disabled></button>
-  <button class="btn-icon" id="b-source" title="Saves and map quality" aria-label="Saves and map quality" data-icon="folder"></button>
+  <button class="btn-icon" id="b-source" title="Saves and settings" aria-label="Saves and settings" data-icon="folder"></button>
   <button class="btn-icon" id="b-info" title="About" aria-label="About" data-icon="info"></button>
 </header>
 <main>
@@ -27,7 +26,7 @@
   <aside id="lists" class="panel" aria-label="Datapoints without a map spot">
     <div class="seg" role="tablist">
       <button role="tab" data-tab="quests" title="Not on the map: they arrive with a quest"><span data-icon="flag"></span>From quests<small></small></button>
-      <button role="tab" data-tab="unclear" title="Not on the map: it is unclear whether the spot is right"><span data-icon="unclear"></span>Unclear<small></small></button>
+      <button role="tab" class="minor" data-tab="unclear" title="Not on the map: it is unclear whether the spot is right"><span data-icon="unclear"></span>Unclear<small></small></button>
     </div>
     <ul id="list"></ul>
   </aside>
@@ -61,7 +60,17 @@
   <h3>Map quality</h3>
   <ul id="packs"></ul>
   <p class="fine">Higher levels are optional downloads: sharper when zoomed in. Very high includes High.</p>
+  <h3>App</h3>
+  <div class="row">
+    <button class="btn" id="a-restart" title="Start the local server anew"><span data-icon="restart"></span>Restart</button>
+    <button class="btn" id="a-stop" title="Shut the local server down"><span data-icon="power"></span>Stop</button>
+  </div>
   <p class="error" id="s-error" role="alert" hidden></p>
+</dialog>
+
+<dialog id="power" aria-labelledby="power-h">
+  <h2 id="power-h"></h2>
+  <p class="fine" id="power-text"></p>
 </dialog>
 
 <script src="/vendor/leaflet/leaflet.js"></script>

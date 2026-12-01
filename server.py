@@ -37,6 +37,7 @@ NAME = "hfw-datapoint-tracker"
 DATA_FILE = ROOT / "data" / "datapoints.json"
 PLACES_FILE = ROOT / "data" / "places.json"
 MAP_DIR = ROOT / "map"
+EDGE_FILE = MAP_DIR / "edge.png"
 ICON_DIR = ROOT / "web" / "icons"
 WEB = ROOT / "web"
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
@@ -48,6 +49,8 @@ STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascri
 DEFAULT_PORT = 4790
 POLL_S = 3        # how often the save folder is looked at
 SETTLE_S = 1.5    # a file younger than this may still be written by the game
+RESTART = 42      # exit code of a restarted server that wants to be restarted again
+CHILD_ENV = "HFWDT_RESTARTED"
 LONG_POLL_S = 25
 FOG_SLOT, FOG_SIDE = 190, 256
 GROUPS = ("site", "quest", "unclear")
@@ -55,6 +58,20 @@ GROUPS = ("site", "quest", "unclear")
 CSP = ("default-src 'none'; script-src 'self'; "
        "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+
+
+# ---------------------------------------------------------------- paths shown on the page
+def pretty(text, home=None):
+    """A path (or a message holding paths) without the user profile folder, which carries the user's name."""
+    if not isinstance(text, str):
+        return text
+    parts = [re.escape(p) for p in re.split(r"[\\/]+", str(home or Path.home())) if p]
+    if not parts:
+        return text
+    # any kind of slash, also doubled as in error messages, and as a file:// address
+    profile = r"(?:file:/+)?/*" + r"[\\/]+".join(parts) + r"(?![^\\/'\"\s:])"
+    text = re.sub(profile + r"[\\/]+", "", text, flags=re.I)
+    return re.sub(profile, "%USERPROFILE%", text, flags=re.I)
 
 
 # ---------------------------------------------------------------- datapoint list
@@ -204,6 +221,8 @@ class App:
         self.changed = threading.Condition()
         self.work = threading.Lock()  # one refresh at a time
         self.dialog = threading.Lock()
+        self.stopping = threading.Event()
+        self.restart = False
         self.data, self.data_mtime = None, None
         self.places = load_places()
         self.packs = mappacks.Packs(MAP_DIR, pack_source or self.settings.get("pack_source"), self.bump)
@@ -233,7 +252,9 @@ class App:
         os.replace(tmp, self.settings_file)
 
     def set_source(self, path):
-        path = str(Path(path).expanduser())
+        path = str(Path(os.path.expandvars(path)).expanduser())
+        if not os.path.isabs(path):  # the page shows paths relative to the user profile
+            path = str(Path.home() / path)
         if not os.path.exists(path):
             raise ValueError("That path does not exist.")
         if os.path.isfile(path) and not path.lower().endswith(".dat"):
@@ -312,12 +333,28 @@ class App:
         return True
 
     def watch(self):
-        while True:
-            time.sleep(POLL_S)
+        while not self.stopping.wait(POLL_S):
             try:
                 self.refresh()
             except Exception as e:
                 print(f"watcher: {type(e).__name__}: {e}", file=sys.stderr)
+
+    def map_status(self):
+        status = self.packs.status()
+        for row in status["rows"]:
+            if row.get("error"):
+                row["error"] = pretty(row["error"])
+        return status
+
+    def shut_down(self, httpd, restart):
+        """End the server, from a request: stop the watcher and a running download, answer waiting pages."""
+        self.restart = restart
+        self.stopping.set()
+        self.packs.cancel()
+        if self.packs.thread:
+            self.packs.thread.join(35)
+        self.bump()
+        httpd.shutdown()
 
     def state(self):
         with self.work:
@@ -325,12 +362,12 @@ class App:
             source = self.settings.get("source")
             default = hfwsave.default_save_dir()
             return shown | {
-                "version": self.version, "source": source,
+                "version": self.version, "source": pretty(source),
                 "source_is_file": bool(source) and os.path.isfile(source),
-                "default_dir": str(default), "default_exists": default.is_dir(),
-                "map": self.packs.status(), "places": self.places,
+                "default_dir": pretty(str(default)), "default_exists": default.is_dir(),
+                "map": self.map_status(), "places": self.places, "edge": EDGE_FILE.is_file(),
                 "icons": sorted(p.stem for p in ICON_DIR.glob("*.png")),
-                "save": self.save, "fog": self.fog is not None, "error": self.error,
+                "save": self.save, "fog": self.fog is not None, "error": pretty(self.error),
                 "draft": bool(self.data and self.data.get("draft")),
                 "game_version": self.data and self.data.get("game_version"),
             }
@@ -395,7 +432,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def refuse(self, status, message=""):
-        self.send({"error": message or HTTPStatus(status).phrase}, status=status)
+        self.send({"error": pretty(message) or HTTPStatus(status).phrase}, status=status)
 
     def do_GET(self):
         try:
@@ -421,7 +458,7 @@ class Handler(BaseHTTPRequestHandler):
             since = parse_qs(url.query).get("since", [""])[0]
             if since:  # long poll: answer when something changed
                 with app.changed:
-                    app.changed.wait_for(lambda: app.version != since, LONG_POLL_S)
+                    app.changed.wait_for(lambda: app.version != since or app.stopping.is_set(), LONG_POLL_S)
                 if app.version == since:
                     return self.send({"version": since, "unchanged": True})
             return self.send(app.state())
@@ -429,7 +466,12 @@ class Handler(BaseHTTPRequestHandler):
             fog = app.fog
             return self.send(fog, "image/png") if fog else self.refuse(404)
         if url.path == "/api/packs":
-            return self.send(app.packs.status())
+            return self.send(app.map_status())
+        if url.path == "/edge.png":
+            try:
+                return self.send(EDGE_FILE.read_bytes(), "image/png", cache="max-age=3600")
+            except OSError:
+                return self.refuse(404)
         m = re.fullmatch(r"/tiles/(\d{1,2})/(\d{1,6})/(\d{1,6})\.png", url.path)
         if m:
             try:  # only numbers reach the path, so it stays inside the map folder
@@ -464,6 +506,10 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(level, int):
                     raise ValueError("level must be a number")
                 (app.packs.download if self.path.endswith("download") else app.packs.remove)(level)
+            elif self.path in ("/api/restart", "/api/stop"):
+                self.send({"ok": True})
+                threading.Thread(target=app.shut_down, args=(self.server, self.path == "/api/restart")).start()
+                return
             elif self.path == "/api/packs/cancel":
                 app.packs.cancel()
             elif self.path == "/api/pick":
@@ -495,12 +541,42 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = os.name != "nt"  # on Windows reuse would let two servers share one port
 
 
-def serve(app, port):
+def serve(app, port, patience=0):
     handler = type("BoundHandler", (Handler,), {"app": app})
-    try:
-        return Server(("127.0.0.1", port), handler)
-    except OSError:
-        return Server(("127.0.0.1", 0), handler)  # port taken: any free one
+    deadline = time.time() + patience  # after a restart the page waits on the same port
+    while True:
+        try:
+            return Server(("127.0.0.1", port), handler)
+        except OSError:
+            if time.time() >= deadline:
+                return Server(("127.0.0.1", 0), handler)  # port taken: any free one
+            time.sleep(0.3)
+
+
+def restart_command(argv, port):
+    """The same arguments again, on the same port and without opening another browser tab."""
+    kept, skip = [], False
+    for arg in argv:
+        if skip:
+            skip = False
+        elif arg == "--port":
+            skip = True
+        elif not arg.startswith("--port=") and arg != "--no-browser":
+            kept.append(arg)
+    return [sys.executable, str(ROOT / "server.py"), *kept, "--port", str(port), "--no-browser"]
+
+
+def run_again(command):
+    """Run server.py anew. A restarted server only reports back with RESTART, so restarts never pile up."""
+    if os.environ.get(CHILD_ENV):
+        return RESTART
+    code = RESTART
+    while code == RESTART:
+        try:
+            code = subprocess.call(command, env=os.environ | {CHILD_ENV: "1"})
+        except KeyboardInterrupt:
+            return 0
+    return code
 
 
 def main():
@@ -519,16 +595,22 @@ def main():
     except ValueError as e:
         sys.exit(str(e))
     app.refresh()
-    httpd = serve(app, args.port)
+    httpd = serve(app, args.port, 8 if os.environ.get(CHILD_ENV) else 0)
     threading.Thread(target=app.watch, daemon=True).start()
     url = f"http://127.0.0.1:{httpd.server_address[1]}/"
     print(f"{NAME}: {url}\nClose this window or press Ctrl+C to stop.", flush=True)
     if not args.no_browser:
         webbrowser.open(url)
+    port = httpd.server_address[1]
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
-        pass
+        return
+    httpd.server_close()
+    if app.restart:
+        print("Restarting ...", flush=True)
+        sys.exit(run_again(restart_command(sys.argv[1:], port)))
+    print("Stopped from the page.")
 
 
 if __name__ == "__main__":

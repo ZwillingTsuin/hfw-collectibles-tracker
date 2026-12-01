@@ -17,8 +17,7 @@ Prototype. The only thing you give it is a save file or your save folder.
   is drawn differently and marked as unconfirmed.
 - Only datapoints with a confirmed place become map spots. The server enforces this: it never sends a position for
   a quest datapoint.
-- Names of missing datapoints (and quest hints) are hidden until you switch them on. Quest names are always shown.
-- Filters per datapoint type, counters "collected / total".
+- Filters per datapoint type, and counters "collected / total" for map spots, quests and each type.
 - Campfires and settlements for orientation, and an optional "where you have been" layer made from your save's
   fog of war. All three can be switched off.
 
@@ -55,6 +54,9 @@ The **map symbols** for datapoints, campfires and settlements in `web/icons/` al
 included for the same reason, under the same note. Like the game, they use one data symbol for text, glyph, RCC and
 relic data. `tools/copy_icons.py` copies them from a local export; without them the page uses its own line icons.
 
+A soft black border (`map/edge.png`, a mask made from the game's map data, see `tools/copy_edge.py`) hides the
+ragged square outline of the tiles and untextured filler squares.
+
 Zoom levels 0-6 ship with the repository. Above the highest level you have, the map is scaled up. In the settings
 (folder button) you can download sharper levels:
 
@@ -77,11 +79,18 @@ To build the archives from a tile folder: `python tools/make_packs.py <tile fold
 updates `map/packs.json`). Tile layout: `{z}/{x}/{y}.png`, 256 px, Leaflet `CRS.Simple`; at zoom 9, pixel
 `x = (worldX + 5632) * 8`, `y = (9216 - worldY) * 8` (metres, world y points north). All-black tiles are left out.
 
+## Restart and stop
+
+In the settings (folder button) you can **Restart** or **Stop** the local server. After a restart the page
+reconnects by itself, on the same port. After a stop, start it again with `start.bat` or `python server.py`.
+
 ## Privacy and safety
 
 - **Read-only.** Save files are only opened for reading. Nothing is written to the save folder. The only file the
   app writes are its own settings file (the chosen save path) and, if you download a map pack, `map/extra/`. The
   browser stores view preferences in `localStorage`.
+- **No user name on screen.** Paths are shown without your user profile folder (for example
+  `Documents\Horizon Forbidden West Complete Edition`), so a screenshot does not carry your account name.
 - **Local.** The server binds `127.0.0.1` only, so other devices cannot reach it. It rejects requests with a
   foreign `Host` or `Origin` header, so other web sites cannot use it through your browser. It has no accounts and
   no authentication: other programs on the same PC can talk to it.

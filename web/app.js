@@ -13,7 +13,6 @@ const store = {
   set(key, value) { try { localStorage.setItem("hfwdt." + key, JSON.stringify(value)); } catch { /* private window */ } },
 };
 const ui = {
-  names: store.get("names", false),          // names of missing datapoints (spoilers), hidden by default
   collected: store.get("collected", true),
   off: new Set(store.get("off", [])),        // switched-off kinds
   tab: store.get("tab", "quests"),
@@ -37,9 +36,11 @@ function initMap() {
   map = L.map("map", { crs: L.CRS.Simple, attributionControl: false, zoomSnap: 0.5, wheelPxPerZoomLevel: 90,
     minZoom: 1.5, maxZoom: 10, maxBoundsViscosity: 0.8, zoomControl: false });
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  const fogPane = map.createPane("fog");
-  fogPane.style.zIndex = 250; // above the tiles, below every marker
-  fogPane.style.pointerEvents = "none";
+  for (const [name, z] of [["edge", 250], ["fog", 260]]) { // above the tiles, below every marker
+    const pane = map.createPane(name);
+    pane.style.zIndex = z;
+    pane.style.pointerEvents = "none";
+  }
   markerLayer = L.layerGroup().addTo(map);
   unclearLayer = L.layerGroup().addTo(map);
   map.setMaxBounds(L.latLngBounds(TILE_BOUNDS).pad(0.4));
@@ -52,8 +53,10 @@ function initMap() {
   far();
 }
 
-let fitted = false;
+let fitted = false, edge = null;
 function drawBase() {
+  // the soft border over the tiles' ragged outline; it covers the whole tile pyramid (131072 px at zoom 9)
+  if (S.edge && !edge) edge = L.imageOverlay("/edge.png", [[-256, 0], [0, 256]], { pane: "edge", interactive: false }).addTo(map);
   // zoom 0-6 ship with the app, packs add more; above the highest installed level Leaflet scales it up
   const native = S.map.max_native;
   if (!tiles || tiles.native !== native) {
@@ -88,7 +91,7 @@ function drawPlaces() {
   }
 }
 
-const label = (d) => (d.collected || ui.names ? d.name || "Unnamed datapoint" : "Hidden name");
+const label = (d) => d.name || "Unnamed datapoint";
 const visible = (d) => !ui.off.has(d.kind) && (ui.collected || !d.collected);
 
 function pinIcon(d) {
@@ -130,7 +133,7 @@ function drawUnclear() {
   for (const d of S.unclear) {
     if (!shownUnclear.has(d.id) || d.collected || !d.pos) continue;
     const m = L.marker(toLatLng(...d.pos), { zIndexOffset: 500, title: "Unclear: " + label(d),
-      icon: L.divIcon({ className: "pin-box", html: `<div class="pin doubt">?</div>`, iconSize: [30, 30] }) })
+      icon: L.divIcon({ className: "pin-box", html: `<div class="pin doubt"><i></i></div>`, iconSize: [22, 22] }) })
       .bindPopup(popup(d, "Unclear: this spot is not confirmed."));
     unclearMarkers.set(d.id, m.addTo(unclearLayer));
   }
@@ -163,8 +166,7 @@ function drawFilters() {
   const kinds = new Map();
   for (const d of all()) (kinds.get(d.kind) || kinds.set(d.kind, []).get(d.kind)).push(d);
   const groups = [["site", "Map spots", "pin", "Datapoints with a confirmed place: these are on the map"],
-    ["quest", "From quests", "flag", "They arrive with a quest: listed, not on the map"],
-    ["unclear", "Unclear", "unclear", "Place not confirmed: listed, shown on the map only on demand"]];
+    ["quest", "From quests", "flag", "They arrive with a quest: listed, not on the map"]];
   const layers = [["campfires", "campfire", "Campfires"], ["settlements", "settlement", "Settlements"],
     ["fog", "fog", "Where you have been"]];
   let html = `<div class="groups">${groups.map(([g, name, ic, tip]) => {
@@ -184,7 +186,7 @@ function drawFilters() {
       ic === "fog" ? icon(ic) : placeIcon(ic)}<span>${name}</span></button>`).join("")}</section>`;
   const sample = S.icons.includes("dp_text") ? kindIcon("Text") : "";
   html += `<div class="legend"><span><i class="pin ${sample ? "game " : ""}miss">${sample}</i>Missing</span><span><i class="pin ${
-    sample ? "game " : ""}have">${sample}${sample ? `<b>${icon("check")}</b>` : ""}</i>Collected</span><span><i class="pin doubt">?</i>Unclear</span></div>`;
+    sample ? "game " : ""}have">${sample}${sample ? `<b>${icon("check")}</b>` : ""}</i>Collected</span></div>`;
   if (S.draft) html += `<p class="fine">Datapoint list: draft${S.game_version ? ", game " + esc(S.game_version) : ""}.</p>`;
   $("#filters").innerHTML = html;
 }
@@ -202,12 +204,12 @@ function drawLists() {
     b.querySelector("small").textContent = S.save ? S[g].filter((d) => !d.collected).length : "";
   }
   const open = S.save ? S[ui.tab].filter((d) => !d.collected && !ui.off.has(d.kind)) : [];
-  const key = (d) => `${ui.tab === "quests" ? d.quest?.name || "￿" : ""}|${d.kind}|${ui.names ? d.name : d.id}`;
+  const key = (d) => `${ui.tab === "quests" ? d.quest?.name || "￿" : ""}|${d.kind}|${d.name}`;
   open.sort((a, b) => key(a).localeCompare(key(b)));
   const rows = open.map((d) => {
-    const name = `<div class="li-h">${kindIcon(d.kind)}<span class="${ui.names ? "" : "veil"}">${esc(label(d))}</span></div>`;
+    const name = `<div class="li-h">${kindIcon(d.kind)}<span>${esc(label(d))}</span></div>`;
     if (ui.tab === "quests") {
-      return `<li>${name}<p>${esc(questLine(d))}</p>${ui.names && d.quest?.how ? `<p>${esc(d.quest.how)}</p>` : ""}<small>${esc(d.kind)}</small></li>`;
+      return `<li>${name}<p>${esc(questLine(d))}</p>${d.quest?.how ? `<p>${esc(d.quest.how)}</p>` : ""}<small>${esc(d.kind)}</small></li>`;
     }
     const on = shownUnclear.has(d.id);
     return `<li>${name}<small>${esc(d.kind)}</small>${d.pos
@@ -242,8 +244,6 @@ function drawBar() {
   }
   $("#notice").hidden = !S.error;
   $("#notice").textContent = S.error || "";
-  $("#b-spoiler").setAttribute("aria-pressed", ui.names);
-  $("#b-spoiler").innerHTML = icon(ui.names ? "eye" : "eyeOff");
   $("#b-collected").setAttribute("aria-pressed", ui.collected);
 }
 
@@ -319,6 +319,8 @@ async function post(url, body) {
   if (!r.ok) throw new Error(data.error);
 }
 
+let down = false; // restarting or stopped from this page
+
 async function load(since = "") {
   const r = await fetch("/api/state" + (since ? `?since=${encodeURIComponent(since)}` : ""));
   if (!r.ok) throw new Error(r.statusText);
@@ -332,11 +334,12 @@ async function load(since = "") {
 }
 
 async function follow() { // long poll: the server answers as soon as something changes
-  for (;;) {
+  while (!down) {
     try {
       await load(S?.version);
-      $("#bar").classList.remove("offline");
+      if (!down) $("#bar").classList.remove("offline");
     } catch {
+      if (down) return;
       $("#bar").classList.add("offline");
       $("#notice").hidden = false;
       $("#notice").textContent = "The local server is not running.";
@@ -387,7 +390,42 @@ $("#s-form").onsubmit = (e) => {
   if (path) act("/api/source", { path });
 };
 
-$("#b-spoiler").onclick = () => { store.set("names", (ui.names = !ui.names)); render(); };
+const powerDialog = $("#power");
+powerDialog.addEventListener("cancel", (e) => e.preventDefault()); // Escape does not close it
+function say(title, text) {
+  $("#power-h").textContent = title;
+  $("#power-text").textContent = text;
+  if (!powerDialog.open) powerDialog.showModal();
+}
+const START_AGAIN = "Start it again with start.bat (or: python server.py) in the app folder.";
+
+async function power(what) {
+  const boot = S.version.split("-")[0];
+  down = true;
+  try {
+    await post(`/api/${what}`, {});
+  } catch (e) {
+    down = false;
+    $("#s-error").textContent = e.message;
+    $("#s-error").hidden = false;
+    return;
+  }
+  source.close();
+  $("#bar").classList.add("offline");
+  if (what === "stop") return say("The server is off", `${START_AGAIN} This tab can then be closed.`);
+  say("Restarting…", "The page reconnects by itself.");
+  for (let i = 0; i < 60; i++) {
+    await new Promise((done) => setTimeout(done, 500));
+    try {
+      const r = await fetch("/api/state");
+      if (r.ok && !(await r.json()).version.startsWith(boot + "-")) return location.reload();
+    } catch { /* not back yet */ }
+  }
+  say("The server did not come back", START_AGAIN);
+}
+$("#a-restart").onclick = () => power("restart");
+$("#a-stop").onclick = () => power("stop");
+
 $("#b-collected").onclick = () => { store.set("collected", (ui.collected = !ui.collected)); render(); };
 $("#b-player").onclick = () => player && map.flyTo(player.getLatLng(), Math.max(map.getZoom(), 5.5), { duration: 0.6 });
 
