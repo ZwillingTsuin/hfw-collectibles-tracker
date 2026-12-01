@@ -181,11 +181,8 @@ information about when something can be picked up was checked against community 
 hints is this project's own. `data/places.json` holds campfires and settlements. The lists can contain mistakes.
 Some positions are the game's own map markers rather than the exact pickup spot.
 
-**Game material in this repository:** the map tiles (`map/tiles/`), the map border mask (`map/edge.png`), the
-symbols (`web/icons/`, and the small copies and screenshots under `docs/screenshots/`) come from the game, and the
-names and positions in the lists are game data. They are included for convenience. Rights to them belong to the
-game's owners; **this project's license does not and cannot cover them**, and no permission from the owners has
-been obtained. A rights holder could ask for their removal, which could affect the whole repository.
+The map tiles, the map border, the type symbols and the screenshots come from the game, as do the names and positions;
+this project's license covers its code, not this material.
 
 The repository contains **no save files**.
 
@@ -225,8 +222,7 @@ places and the map packs from the author's local map data; others do not have th
 
 ## License
 
-The code of this project is licensed under the [GNU GPL version 3](LICENSE). This does not cover the game material
-listed above.
+The code of this project is licensed under the [GNU GPL version 3](LICENSE).
 
 - **hfwsave** v0.3.0, the save decoder in `vendor/hfwsave/` (by the author of this project): GPL-3.0, see
   `vendor/hfwsave/LICENSE`.
