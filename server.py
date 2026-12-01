@@ -1,5 +1,5 @@
 """
-hfw-datapoint-tracker: a local page that shows which datapoints a Horizon Forbidden West (PC) save has collected.
+hfw-collectibles-tracker: a local page that shows which collectibles a Horizon Forbidden West (PC) save has.
 
   python server.py [--port 4790] [--no-browser] [--folder SAVES] [--settings FILE] [--pack-source URL]
 
@@ -32,9 +32,9 @@ import hfwsave  # noqa: E402
 from hfwsave import decoder, ggds, progress  # noqa: E402
 import mappacks  # noqa: E402
 
-NAME = "hfw-datapoint-tracker"
+NAME = "hfw-collectibles-tracker"
 
-DATA_FILE = ROOT / "data" / "datapoints.json"
+DATA_FILE = ROOT / "data" / "collectables.json"
 PLACES_FILE = ROOT / "data" / "places.json"
 MAP_DIR = ROOT / "map"
 EDGE_FILE = MAP_DIR / "edge.png"
@@ -74,44 +74,96 @@ def pretty(text, home=None):
     return re.sub(profile, "%USERPROFILE%", text, flags=re.I)
 
 
-# ---------------------------------------------------------------- datapoint list
+# ---------------------------------------------------------------- collectables list
 def clean(text):
     """Game texts may carry markup such as <sup>...</sup>."""
-    return re.sub(r"<[^>]*>|�", "", text) if isinstance(text, str) else text
+    return re.sub(r"<[^>]*>|\ufffd", "", text) if isinstance(text, str) else text
 
 
-def load_datapoints(path=DATA_FILE):
-    data = json.loads(path.read_text(encoding="utf-8"))
+def load_collectables(path=DATA_FILE):
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
     if data.get("format") != 1:
         raise ValueError(f"{path.name}: unknown format {data.get('format')!r}")
     return data
 
 
-def view(data, collected_facts):
-    """Split the datapoints into what the page may show.
+# ---------------------------------------------------------------- "done" rules
+READABLE_RULES = ("fact", "quest", "container")
+NOTHING_DONE = {"fact": frozenset(), "quest": frozenset(), "container": frozenset()}
+
+
+def ticks(tree):
+    """What a decoded save has ticked off, one id set per kind of rule:
+    fact = facts that are true, quest = quests that succeeded, container = loot containers that are empty."""
+    return {
+        "fact": {fact for fact, entries in progress.fact_values(tree).items()
+                 if any(name == "bool" and value for _, name, value in entries)},
+        "quest": {q["guid"] for q in progress.quests(tree) if q["state"] == "Succeeded"},
+        "container": {c["guid"] for c in progress.loot_containers(tree) if not c["items"]},
+    }
+
+
+def readable(rule):
+    return bool(rule) and rule.get("by") in READABLE_RULES
+
+
+def is_done(rule, done):
+    """Whether the save has done this. A missing or unknown rule is never done."""
+    if not readable(rule):
+        return False
+    ids = rule.get("ids") or [rule.get("id")]
+    return any(i in done[rule["by"]] for i in ids)
+
+
+# ---------------------------------------------------------------- what the page gets
+def view(data, done):
+    """Split the items into what the page may show, and count them.
 
     Hard rule: only group "site" becomes a map marker. "quest" entries leave this function without any position.
     "unclear" entries keep theirs so the page can show one on demand, marked as unconfirmed.
-    -> {"markers": [...], "quests": [...], "unclear": [...], "counts": {group: [collected, total]}}"""
+
+    What counts: every item of a type the save can tick. A type without any readable rule has no count of done
+    items. A type with "unmatched" entries (captures known to the save but not to a map spot) counts those plus
+    its items with a readable rule; its other spots are only shown.
+    -> {"markers", "quests", "unclear", "types", "counts": {"site", "quest", "all", "datapoints": [done, total]}}"""
     out = {"markers": [], "quests": [], "unclear": []}
-    counts = {g: [0, 0] for g in GROUPS}
-    for d in data["datapoints"]:
+    counts = {k: [0, 0] for k in ("site", "quest", "all", "datapoints")}
+    types = {t["id"]: {"id": t["id"], "title": clean(t["title"]), "group": t["group"], "done": 0, "total": 0,
+                       "items": 0, "readable": False, "extra": bool(t.get("unmatched"))} for t in data["types"]}
+    can_tick = {i["type"] for i in data["items"] if readable(i.get("done"))}
+
+    def count(type_id, have, group=None):
+        t = types[type_id]
+        t["done"] += have
+        t["total"] += 1
+        keys = ["all"] + [group] * (group in ("site", "quest")) + ["datapoints"] * (t["group"] == "datapoints")
+        for key in keys:
+            counts[key][0] += have
+            counts[key][1] += 1
+
+    for t in data["types"]:
+        for entry in (t.get("unmatched") or {}).get("entries", []):
+            types[t["id"]]["readable"] |= readable(entry.get("done"))
+            count(t["id"], is_done(entry.get("done"), done))
+    for d in data["items"]:
         group = d["group"] if d["group"] in GROUPS else "unclear"
-        have = d["fact"] in collected_facts
-        counts[group][0] += have
-        counts[group][1] += 1
-        item = {"id": d["id"], "name": clean(d.get("name")), "kind": clean(d.get("kind")) or "Other",
-                "collected": have}
-        if group == "site":
-            if d.get("pos"):
-                out["markers"].append(item | {"pos": d["pos"][:2]})
-            else:  # a site entry without a position cannot be drawn
-                out["unclear"].append(item | {"pos": None})
+        t = types[d["type"]]
+        known = readable(d.get("done"))
+        have = is_done(d.get("done"), done)
+        t["items"] += 1
+        t["readable"] |= known
+        if known or (d["type"] in can_tick and not t["extra"]):
+            count(d["type"], have, group)
+        item = {"id": d["id"], "type": d["type"], "name": clean(d.get("name")), "kind": clean(d.get("kind")),
+                "collected": have, "readable": known}
+        if group == "site" and d.get("pos"):
+            out["markers"].append(item | {"pos": d["pos"][:2]})
         elif group == "quest":
             q = d.get("quest")
             out["quests"].append(item | {"quest": q and {k: clean(q.get(k)) for k in ("name", "section", "how")}})
-        else:
+        else:  # unclear, an unknown group, or a site entry without a position
             out["unclear"].append(item | {"pos": d["pos"][:2] if d.get("pos") else None})
+    out["types"] = list(types.values())
     out["counts"] = counts
     return out
 
@@ -194,18 +246,17 @@ def fog_png(result):
 
 
 def read_save(path):
-    """Decode one save. The file is only opened for reading. -> (info, collected fact ids, fog png or None)"""
+    """Decode one save. The file is only opened for reading. -> (info, ticks(), fog png or None)"""
     header, body = ggds.read_body(path)
     if len(body) != header["body_size"]:
         raise ValueError("file is incomplete")
     result = hfwsave.decode(path)
     if "FactDatabase" not in result["tree"]:
         raise ValueError("no fact database found (saves from old game versions are not supported)")
-    facts = {fact for fact, entries in progress.fact_values(result["tree"]).items()
-             if any(name == "bool" and value for _, name, value in entries)}
+    done = ticks(result["tree"])
     info = {k: header.get(k) for k in ("file", "title", "kind", "quest", "level", "playtime_s", "mtime", "note")}
     info["position"] = hfwsave.player_position(body)[:2]
-    return info, facts, fog_png(result)
+    return info, done, fog_png(result)
 
 
 # ---------------------------------------------------------------- state + watcher
@@ -229,7 +280,7 @@ class App:
         self.reset()
 
     def reset(self):
-        self.save, self.facts, self.fog, self.error = None, set(), None, None
+        self.save, self.done, self.fog, self.error = None, NOTHING_DONE, None, None
         self.seen = None  # (source, signature) of the last successful read
         self.failed = {}
 
@@ -268,7 +319,7 @@ class App:
         self.bump()
 
     def refresh(self):
-        """Reload the datapoint list and the newest save if either changed."""
+        """Reload the collectables list and the newest save if either changed."""
         with self.work:
             dirty = self._refresh_data()
             dirty = self._refresh_save() or dirty
@@ -280,10 +331,10 @@ class App:
             mtime = DATA_FILE.stat().st_mtime_ns
             if mtime == self.data_mtime:
                 return False
-            self.data, self.data_mtime = load_datapoints(), mtime
+            self.data, self.data_mtime = load_collectables(), mtime
             return True
         except (OSError, ValueError) as e:
-            print(f"datapoint list not loaded: {e}", file=sys.stderr)
+            print(f"collectables list not loaded: {e}", file=sys.stderr)
             return False
 
     def _refresh_save(self):
@@ -310,7 +361,7 @@ class App:
             if self.failed.get(key, 0) >= 3:
                 continue
             try:
-                info, facts, fog = read_save(path)
+                info, done, fog = read_save(path)
             except Exception as e:  # a half written or unknown file must not stop the watcher
                 self.failed[key] = self.failed.get(key, 0) + 1
                 print(f"could not read {Path(path).name}: {type(e).__name__}: {e}", file=sys.stderr)
@@ -319,8 +370,8 @@ class App:
             complete = newest or self.failed.get((files[0][2], files[0][0], files[0][1]), 0) >= 3
             error = ("The newest save could not be read; showing an older one."
                      if complete and not newest else None)
-            same = self.save == info and self.error == error
-            self.save, self.facts, self.fog, self.error = info, facts, fog, error
+            same = self.save == info and self.error == error and self.done == done
+            self.save, self.done, self.fog, self.error = info, done, fog, error
             if complete:
                 self.seen = signature
             return not same
@@ -358,7 +409,7 @@ class App:
 
     def state(self):
         with self.work:
-            shown = view(self.data, self.facts) if self.data else {"markers": [], "quests": [], "unclear": [], "counts": {}}
+            shown = view(self.data or {"types": [], "items": []}, self.done)
             source = self.settings.get("source")
             default = hfwsave.default_save_dir()
             return shown | {
@@ -368,7 +419,6 @@ class App:
                 "map": self.map_status(), "places": self.places, "edge": EDGE_FILE.is_file(),
                 "icons": sorted(p.stem for p in ICON_DIR.glob("*.png")),
                 "save": self.save, "fog": self.fog is not None, "error": pretty(self.error),
-                "draft": bool(self.data and self.data.get("draft")),
                 "game_version": self.data and self.data.get("game_version"),
             }
 

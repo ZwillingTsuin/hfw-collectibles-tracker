@@ -141,6 +141,16 @@ main{display:grid;grid-template-columns:250px 1fr 310px;min-height:0}
 .legend .pin.game b{width:10px;height:10px}
 .legend .pin.game b svg{width:7px;height:7px}
 .kind[aria-pressed=false] .gi{filter:grayscale(1)}
+/* the Datapoints entry and its sub-rows; types the save cannot read stay quiet */
+.kind.entry{background:var(--surface-2)}
+.kind.entry>svg:last-child{width:14px;height:14px;color:var(--text-muted);transition:rotate var(--dur-fast) var(--ease)}
+.kind.entry[aria-expanded=true]>svg:last-child{rotate:90deg}
+.sub{display:flex;flex-direction:column;gap:var(--space-1);padding-left:var(--space-4)}
+.sub h4{margin:var(--space-3) 0 var(--space-1);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.sub h4 button{text-transform:inherit;letter-spacing:inherit;font-weight:var(--weight-bold)}
+.kind.unread b{font-weight:400;opacity:.7}
+#total i{width:1px;height:16px;background:var(--border)}
+#total .gi{width:22px;height:22px;margin:-3px}
 /* map quality */
 #packs{list-style:none;margin:0 0 var(--space-3);padding:0;display:flex;flex-direction:column;gap:var(--space-2)}
 #packs li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface-2);font-size:var(--text-m)}

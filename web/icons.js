@@ -7,6 +7,7 @@ const P = {
   settlement: '<path d="M3 20 12 5l9 15Z"/><path d="M9.500 20 12 14l2.500 6M10.500 3l3 4M13.500 3l-3 4"/>',
   restart: '<path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 4v5h-5"/>',
   power: '<path d="M12 3v9"/><path d="M6.500 6.500a8 8 0 1 0 11 0"/>',
+  chevron: '<path d="M9 5l7 7-7 7"/>',
   logo: '<path d="M12 3 21 12 12 21 3 12Z"/><path d="M12 9 15 12 12 15 9 12Z"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   check: '<path d="M4 12.5 9.5 18 20 6.5"/>',
@@ -38,22 +39,12 @@ const P = {
 
 export const icon = (name) => `<svg class="ui" viewBox="0 0 24 24" aria-hidden="true">${P[name] || P.logo}</svg>`;
 
-// datapoint kind -> icon, first match wins
-const KINDS = [[/audio/i, "audio"], [/hologram/i, "hologram"], [/glyph/i, "glyph"], [/black box/i, "blackbox"],
-  [/rcc/i, "chip"], [/relic/i, "ruin"], [/museum/i, "museum"], [/salvage/i, "wrench"], [/companion/i, "people"],
-  [/mission control/i, "antenna"], [/side quest/i, "flag"], [/- quests$|^burning shores - quests$/i, "flag"],
-  [/world/i, "globe"], [/text/i, "text"]];
-const kindName = (kind) => (KINDS.find(([re]) => re.test(kind)) || [0, "text"])[1];
-
-// The game's own map symbols (web/icons/, see README); the line icons above stand in for any that are missing.
-// The game draws text, glyph, RCC and relic data with the same data symbol.
-const GAME = { audio: "dp_audio", hologram: "dp_holo", glyph: "dp_glyph", blackbox: "black_box", chip: "dp_rcc",
-  ruin: "dp_relic", wrench: "salvage", campfire: "campfire", settlement: "settlement" };
+// The game's own symbols, one per type (web/icons/<type>.png, see README); the line icons above stand in for any
+// that are missing. The game draws text, glyph, RCC and relic data with the same data symbol.
+const FALLBACK = { dp_text: "text", dp_audio: "audio", dp_holo: "hologram", dp_glyph: "glyph", dp_relic: "ruin",
+  dp_rcc: "chip", black_box: "blackbox", campfire: "campfire", settlement: "settlement" };
 let available = new Set();
 export const useGameIcons = (names) => { available = new Set(names); };
-const picture = (file, fallback) => (available.has(file)
-  ? `<img class="gi" src="/icons/${file}.png" alt="">` : icon(fallback));
-
-export const kindIcon = (kind) => { const name = kindName(kind); return picture(GAME[name] || "dp_text", name); };
-export const placeIcon = (place) => picture(place, place);
-export const hasGameIcon = (kind) => available.has(GAME[kindName(kind)] || "dp_text");
+export const hasGameIcon = (type) => available.has(type);
+export const typeIcon = (type) => (available.has(type)
+  ? `<img class="gi" src="/icons/${type}.png" alt="">` : icon(FALLBACK[type] || "logo"));

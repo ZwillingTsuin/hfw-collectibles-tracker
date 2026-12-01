@@ -1,4 +1,4 @@
-"""The hard rule: only datapoints of group "site" become map markers. No save files needed."""
+"""Done rules, counting, and the hard rule: only group "site" becomes a map marker. No save files needed."""
 import hashlib
 import json
 import sys
@@ -12,33 +12,89 @@ import mappacks  # noqa: E402
 import server  # noqa: E402
 
 
-class Rules(unittest.TestCase):
-    data = server.load_datapoints()
+def everything(data):
+    """A made-up save state in which every readable rule is fulfilled."""
+    done = {"fact": set(), "quest": set(), "container": set()}
+    rules = [i["done"] for i in data["items"]]
+    rules += [e["done"] for t in data["types"] for e in (t.get("unmatched") or {}).get("entries", [])]
+    for rule in filter(None, rules):
+        done[rule["by"]].update(rule.get("ids") or [rule["id"]])
+    return done
 
-    def check(self, collected):
-        shown = server.view(self.data, collected)
-        by_id = {d["id"]: d for d in self.data["datapoints"]}
+
+class Rules(unittest.TestCase):
+    data = server.load_collectables()
+    by_id = {d["id"]: d for d in data["items"]}
+
+    def check(self, done):
+        shown = server.view(self.data, done)
         self.assertTrue(shown["markers"])
         for m in shown["markers"]:
-            self.assertEqual(by_id[m["id"]]["group"], "site")
+            self.assertEqual(self.by_id[m["id"]]["group"], "site")
         for q in shown["quests"]:
             self.assertNotIn("pos", q)
-        sites = sum(d["group"] == "site" and bool(d["pos"]) for d in by_id.values())
+            self.assertEqual(self.by_id[q["id"]]["group"], "quest")
+        sites = sum(d["group"] == "site" and bool(d["pos"]) for d in self.by_id.values())
         self.assertEqual(len(shown["markers"]), sites)
         listed = sum(len(shown[k]) for k in ("markers", "quests", "unclear"))
-        self.assertEqual(listed, len(by_id))
-        self.assertEqual(sum(c[0] for c in shown["counts"].values()),
-                         sum(d["fact"] in collected for d in by_id.values()))
+        self.assertEqual(listed, len(self.by_id))
+        return shown
 
-    def test_nothing_collected(self):
-        self.check(set())
+    def test_nothing_done(self):
+        shown = self.check(server.NOTHING_DONE)
+        self.assertEqual([c[0] for c in shown["counts"].values()], [0, 0, 0, 0])
 
-    def test_everything_collected(self):
-        self.check({d["fact"] for d in self.data["datapoints"]})
+    def test_everything_done(self):
+        shown = self.check(everything(self.data))
+        for key, (have, total) in shown["counts"].items():
+            self.assertEqual(have, total, key)  # 100 % must be reachable
+        for t in shown["types"]:
+            self.assertEqual(t["done"], t["total"], t["id"])
+        for group in ("markers", "quests", "unclear"):
+            for item in shown[group]:
+                self.assertEqual(item["collected"], item["readable"], item["id"])
+
+    def test_totals(self):
+        types = {t["id"]: t for t in server.view(self.data, server.NOTHING_DONE)["types"]}
+        self.assertEqual((types["aerial"]["total"], types["aerial"]["items"]), (6, 12))  # 12 spots, 6 captures
+        self.assertEqual((types["pangea"]["total"], types["pangea"]["items"]), (5, 5))
+        for name in ("barrier", "metal_flower", "firegleam"):
+            self.assertEqual((types[name]["readable"], types[name]["total"]), (False, 0), name)
+        self.assertEqual(sum(t["total"] for t in types.values() if t["group"] == "datapoints"),
+                         sum(d["type"].startswith("dp_") for d in self.data["items"]))
 
     def test_unknown_group_is_never_a_marker(self):
-        data = {"datapoints": [{"id": "a", "fact": "f", "kind": "k", "group": "new", "pos": [1, 2], "name": "n"}]}
-        self.assertEqual(server.view(data, set())["markers"], [])
+        data = {"types": [{"id": "t", "title": "T", "group": "collectibles"}],
+                "items": [{"id": "a", "type": "t", "name": "n", "group": "new", "pos": [1, 2], "done": None}]}
+        self.assertEqual(server.view(data, server.NOTHING_DONE)["markers"], [])
+
+
+class DoneRules(unittest.TestCase):
+    done = {"fact": {"f"}, "quest": {"q"}, "container": {"c"}}
+
+    def test_each_rule_reads_its_own_set(self):
+        self.assertTrue(server.is_done({"by": "fact", "id": "f"}, self.done))
+        self.assertTrue(server.is_done({"by": "quest", "id": "q"}, self.done))
+        self.assertTrue(server.is_done({"by": "container", "ids": ["x", "c"]}, self.done))
+        for rule in ({"by": "fact", "id": "q"}, {"by": "quest", "id": "f"}, {"by": "container", "ids": ["f"]}):
+            self.assertFalse(server.is_done(rule, self.done), rule)
+
+    def test_no_or_unknown_rule_is_never_done(self):
+        for rule in (None, {}, {"by": "map_state", "id": "f"}):
+            self.assertFalse(server.is_done(rule, self.done))
+            self.assertFalse(server.readable(rule))
+
+    def test_ticks_from_a_decoded_tree(self):
+        tree = {
+            "FactDatabase": {"ctx": {"bool": [("yes", True), ("no", False)], "int": [("number", 3)]}, "_tail": {}},
+            "QuestSystem": {"Story": {"Representations": [], "QuestSaves": [
+                {"QuestResourceUUID": name, "State": state, "StartTime": 0, "LastProgressTime": 0, "RunState": 0,
+                 "Sections": []} for name, state in (("won", "Succeeded"), ("open", "Active"))]}},
+            "EconomyManagerRestoreState": {"LootContainerStates": [
+                {"LootEntityUUID": "emptied", "Items": []},
+                {"LootEntityUUID": "full", "Items": [{"InventoryItemResourceUUID": "i", "InventoryItemUUID": "u",
+                                                      "Amount": 1}]}]}}
+        self.assertEqual(server.ticks(tree), {"fact": {"yes"}, "quest": {"won"}, "container": {"emptied"}})
 
 
 class Saves(unittest.TestCase):

@@ -1,23 +1,37 @@
-# hfw-datapoint-tracker
+# hfw-collectibles-tracker
 
-Track your Horizon Forbidden West (PC) datapoints from your own save files. Runs locally, reads saves without ever
-changing them, and updates live when the game saves. Shows collected and missing datapoints on a map, plus the ones
-that come from quests.
+Track your Horizon Forbidden West (PC) collectibles from your own save files: datapoints, black boxes, vista points,
+survey drones, Greenshine and more. Runs locally and offline, reads saves without ever changing them, and updates
+live when the game saves.
 
 Prototype. The only thing you give it is a save file or your save folder.
 
 ## What it does
 
 - You choose a save file or the save folder. With a folder, the page updates by itself when the game writes a new save.
-- **Map spots:** collected and missing datapoints, plus a dot for your position at save time (autosaves may keep the
-  position of the last save point).
-- **From quests:** datapoints that arrive with a quest are listed with that quest (and section, if known) instead of
+- **Map spots:** collected and missing collectibles, plus a dot for your position at save time (autosaves may keep
+  the position of the last save point).
+- **From quests:** things that arrive with a quest are listed with that quest (and section, if known) instead of
   being put on the map. If the source quest is not known, the list says so.
-- **Unclear:** datapoints whose place is not confirmed have their own list. You can show such a spot on demand; it
-  is drawn differently and marked as unconfirmed.
-- Only datapoints with a confirmed place become map spots. The server enforces this: it never sends a position for
-  a quest datapoint.
-- Filters per datapoint type, and counters "collected / total" for map spots, quests and each type.
+- **Unclear:** things whose place is not confirmed have their own list. You can show such a spot on demand; it is
+  drawn differently and marked as unconfirmed.
+- Only things with a confirmed place become map spots. The server enforces this: it never sends a position for a
+  quest item.
+- One row per type, each click shows or hides it: **Datapoints** (expands to base game and Burning Shores
+  categories), black boxes, vista points, survey drones, signal lenses, ornaments, war totems, aerial captures,
+  Pangea figurines, Delvers' trinkets, sunken barriers, metal flowers, firegleam, Greenshine and Brimshine.
+  Greenshine and Brimshine start switched off.
+- Counters "done / total" for map spots, quests, each type, and in the top bar everything plus datapoints.
+
+### What the save can and cannot tell
+
+An item is ticked by a fact in the save, by a finished quest, or by an emptied loot container.
+
+- **Not readable:** sunken barriers, metal flowers and firegleam. Their spots are shown, never as collected; their
+  rows show "– / n" and they are left out of the counters.
+- **Aerial captures** and **Pangea figurines** are counted from the save (6 and 5), but not every one can be tied to
+  a map spot. Such spots are shown and never ticked.
+
 - Campfires and settlements for orientation, and an optional "where you have been" layer made from your save's
   fog of war. All three can be switched off.
 
@@ -50,7 +64,7 @@ playthrough: if the folder holds several, the most recently written save wins.
 The map images **come from the game** (its in-game world map) and are included for convenience. Rights to them
 belong to the game's owners; the GPL-3.0 license of this project covers its code, not these images.
 
-The **map symbols** for datapoints, campfires and settlements in `web/icons/` also come from the game and are
+The **symbols** for the collectible types, campfires and settlements in `web/icons/` also come from the game and are
 included for the same reason, under the same note. Like the game, they use one data symbol for text, glyph, RCC and
 relic data. `tools/copy_icons.py` copies them from a local export; without them the page uses its own line icons.
 
@@ -71,7 +85,7 @@ A pack is downloaded only when you click **Download**, accepted only if its size
 in free space. **Remove** deletes it again.
 
 Packs are meant to be attached to this project's GitHub releases
-(`https://github.com/ZwillingTsuin/hfw-datapoint-tracker/releases/download/maps-v1/<file>`). **No release exists
+(`https://github.com/ZwillingTsuin/hfw-collectibles-tracker/releases/download/maps-v1/<file>`). **No release exists
 yet**, so downloading fails until one does. Another source can be set with `--pack-source` or `"pack_source"` in the
 settings file: an `https://` or `file://` address of a folder, or a server on this PC. The page cannot change it.
 
@@ -105,10 +119,10 @@ reconnects by itself, on the same port. After a stop, start it again with `start
 
 ## Where the data comes from
 
-`data/datapoints.json` is an extract from the game's data: for each datapoint its id, the save fact that marks it as
-collected, name, type, world position or source quest, and notes on why it was sorted into its group. Some quest
-hints were also checked against community wiki pages. The list is currently marked as a draft and may contain
-mistakes; "Unclear" means just that. It was made for game version 1.5.80.0.
+`data/collectables.json` is an extract from the game's data: for each item its type, name, world position or source
+quest, the rule that ticks it, and notes on why it was sorted into its group. Some quest hints were also checked
+against community wiki pages. The list may contain mistakes; "Unclear" means that its place is not confirmed. Some
+positions are the game's own map markers rather than the exact pickup spot. It was made for game version 1.5.80.0.
 
 `data/places.json` holds the positions of campfires and settlements (with settlement names), for orientation. It
 was extracted from the game's data with the author's own map tooling and reduced by `tools/extract_places.py`.
@@ -126,7 +140,7 @@ PC saves of game version 1.5.80.0; saves from old game versions without an embed
 server.py             local server: reads saves, serves the page, the fog layer and the map tiles
 mappacks.py           optional map packs: download, check, unpack, remove
 web/                  the page (plain HTML, CSS, JavaScript; no build step)
-data/                 datapoint list and places
+data/                 collectibles list and places
 map/                  tiles (zoom 0-6) and packs.json
 tools/                build data/places.json, the map packs and web/icons/
 vendor/hfwsave/       save decoder (unchanged copy of v0.3.0)

@@ -17,7 +17,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-DEFAULT_SOURCE = "https://github.com/ZwillingTsuin/hfw-datapoint-tracker/releases/download/{tag}/"
+DEFAULT_SOURCE = "https://github.com/ZwillingTsuin/hfw-collectibles-tracker/releases/download/{tag}/"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 SPARE = 100 * 1024 ** 2  # disk space to keep free beyond what a pack needs
 CHUNK = 1 << 20
@@ -162,7 +162,7 @@ class Packs:
     def _fetch(self, url, target, pack):
         if not allowed_url(url):
             raise ValueError("The pack source must be https (or a local file or server).")
-        request = urllib.request.Request(url, headers={"User-Agent": "hfw-datapoint-tracker"})
+        request = urllib.request.Request(url, headers={"User-Agent": "hfw-collectibles-tracker"})
         digest, done = hashlib.sha256(), 0
         with urllib.request.urlopen(request, timeout=30) as response, open(target, "wb") as out:
             final = response.geturl()

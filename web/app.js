@@ -1,4 +1,4 @@
-import { icon, kindIcon, placeIcon, hasGameIcon, useGameIcons } from "./icons.js";
+import { icon, typeIcon, hasGameIcon, useGameIcons } from "./icons.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -14,7 +14,9 @@ const store = {
 };
 const ui = {
   collected: store.get("collected", true),
-  off: new Set(store.get("off", [])),        // switched-off kinds
+  // switched-off rows: "type:<id>" or "kind:<datapoint kind>"; the two resources start switched off
+  off: new Set(store.get("hidden", ["type:loot_greenshine", "type:loot_brimshine"])),
+  open: store.get("open", false),            // the Datapoints entry is expanded
   tab: store.get("tab", "quests"),
   campfires: store.get("campfires", true),
   settlements: store.get("settlements", true),
@@ -83,7 +85,7 @@ function drawPlaces() {
       placeLayers[kind] = L.layerGroup((S.places || []).filter((p) => p.kind === kind).map((p) => {
         const size = kind === "campfire" ? 26 : 32;
         const m = L.marker(toLatLng(...p.pos), { zIndexOffset: -1000, keyboard: false,
-          icon: L.divIcon({ className: `pin-box place ${kind}`, html: `<div class="pin">${placeIcon(kind)}</div>`, iconSize: [size, size] }) });
+          icon: L.divIcon({ className: `pin-box place ${kind}`, html: `<div class="pin">${typeIcon(kind)}</div>`, iconSize: [size, size] }) });
         return m.bindTooltip(esc(p.name || "Campfire"), { direction: "top", offset: [0, -8] });
       }));
     }
@@ -91,24 +93,32 @@ function drawPlaces() {
   }
 }
 
-const label = (d) => d.name || "Unnamed datapoint";
-const visible = (d) => !ui.off.has(d.kind) && (ui.collected || !d.collected);
+const typeOf = (id) => S.types.find((t) => t.id === id);
+// datapoints are filtered by their kind (the sub-rows), everything else by its type
+const rowKey = (d) => (typeOf(d.type)?.group === "datapoints" ? "kind:" + d.kind : "type:" + d.type);
+const label = (d) => d.name || "Unnamed";
+const category = (d) => d.kind || typeOf(d.type)?.title || d.type;
+const shownRow = (d) => !ui.off.has(rowKey(d));
+const visible = (d) => shownRow(d) && (ui.collected || !d.collected);
+// what to say about a thing the save cannot tick
+const unknown = (d) => (typeOf(d.type)?.extra ? "The save does not tell whether this spot is done" : "Progress not readable from the save");
+const status = (d) => (!d.readable ? unknown(d) : d.collected ? "Collected" : "Missing");
 
 function pinIcon(d) {
-  const game = hasGameIcon(d.kind); // the symbols have air around them, so their box is larger
+  const game = hasGameIcon(d.type); // the symbols have air around them, so their box is larger
   if (d.collected) {
     return L.divIcon({ className: "pin-box", iconSize: game ? [34, 34] : [18, 18],
-      html: game ? `<div class="pin game have">${kindIcon(d.kind)}<b>${icon("check")}</b></div>` : `<div class="pin have">${icon("check")}</div>` });
+      html: game ? `<div class="pin game have">${typeIcon(d.type)}<b>${icon("check")}</b></div>` : `<div class="pin have">${icon("check")}</div>` });
   }
   return L.divIcon({ className: "pin-box", iconSize: game ? [44, 44] : [28, 28],
-    html: `<div class="pin ${game ? "game " : ""}miss">${kindIcon(d.kind)}</div>` });
+    html: `<div class="pin ${game ? "game " : ""}miss">${typeIcon(d.type)}</div>` });
 }
 
-const popup = (d, status) => `<div class="mp-h">${kindIcon(d.kind)}<span>${esc(label(d))}</span></div>
-  <div class="mp-n">${esc(d.kind)}\n${esc(status)}</div>`;
+const popup = (d, text) => `<div class="mp-h">${typeIcon(d.type)}<span>${esc(label(d))}</span></div>
+  <div class="mp-n">${esc(category(d))}\n${esc(text)}</div>`;
 
 function drawMarkers() {
-  // the server only ever sends markers for datapoints of group "site"
+  // the server only ever sends markers for items of group "site"
   const keep = new Set();
   for (const d of S.markers) {
     if (!S.save || !visible(d)) continue;
@@ -118,7 +128,7 @@ function drawMarkers() {
     if (m?.sig === sig) continue;
     if (m) markerLayer.removeLayer(m);
     m = L.marker(toLatLng(...d.pos), { icon: pinIcon(d), zIndexOffset: d.collected ? 0 : 300, title: label(d) })
-      .bindPopup(popup(d, d.collected ? "Collected" : "Missing"));
+      .bindPopup(popup(d, status(d)));
     m.sig = sig;
     markers.set(d.id, m.addTo(markerLayer));
   }
@@ -160,34 +170,63 @@ function drawPlayer() {
 
 // ---------------------------------------------------------------- panels
 const all = () => [...S.markers, ...S.quests, ...S.unclear];
-const count = (list) => `${list.filter((d) => d.collected).length} / ${list.length}`;
+const datapoints = () => all().filter((d) => typeOf(d.type)?.group === "datapoints");
+const tally = (done, total) => (S.save ? `${done} / ${total}` : total);
+
+// one clickable row: icon, name, done / total. A type the save cannot tick shows "– / n" and says so on hover.
+function row(key, iconHtml, name, text, tip = "", cls = "") {
+  return `<button class="kind ${cls}" data-row="${esc(key)}" aria-pressed="${!ui.off.has(key)}"${tip ? ` title="${esc(tip)}"` : ""}>${
+    iconHtml}<span>${esc(name)}</span><b>${text}</b></button>`;
+}
+
+function typeRow(t) {
+  if (!t.readable) return row("type:" + t.id, typeIcon(t.id), t.title, `– / ${t.items}`, "Progress not readable from the save", "unread");
+  return row("type:" + t.id, typeIcon(t.id), t.title, tally(t.done, t.total),
+    t.extra ? "Counted from the save; not every one of them can be tied to a map spot" : "");
+}
+
+function datapointEntry() {
+  const types = S.types.filter((t) => t.group === "datapoints");
+  if (!types.length) return "";
+  const total = types.reduce((n, t) => n + t.total, 0);
+  let html = `<button class="kind entry" data-open aria-expanded="${ui.open}">${typeIcon("dp_text")}<span>Datapoints</span><b>${
+    tally(S.counts.datapoints[0], total)}</b>${icon("chevron")}</button>`;
+  if (!ui.open) return html;
+  const kinds = new Map();
+  for (const d of datapoints()) (kinds.get(d.kind) || kinds.set(d.kind, []).get(d.kind)).push(d);
+  html += '<div class="sub">';
+  for (const [title, burning] of [["Base game", false], ["Burning Shores", true]]) {
+    const names = [...kinds.keys()].filter((k) => k.startsWith(BS) === burning).sort();
+    if (!names.length) continue;
+    html += `<h4><button data-region="${burning}" title="Show or hide all of ${title}">${title}</button></h4>${names.map((k) => {
+      const list = kinds.get(k);
+      return row("kind:" + k, typeIcon(list[0].type), shortKind(k), tally(list.filter((d) => d.collected).length, list.length));
+    }).join("")}`;
+  }
+  return html + "</div>";
+}
 
 function drawFilters() {
-  const kinds = new Map();
-  for (const d of all()) (kinds.get(d.kind) || kinds.set(d.kind, []).get(d.kind)).push(d);
-  const groups = [["site", "Map spots", "pin", "Datapoints with a confirmed place: these are on the map"],
+  const groups = [["site", "Map spots", "pin", "Collectibles with a confirmed place: these are on the map"],
     ["quest", "From quests", "flag", "They arrive with a quest: listed, not on the map"]];
   const layers = [["campfires", "campfire", "Campfires"], ["settlements", "settlement", "Settlements"],
     ["fog", "fog", "Where you have been"]];
   let html = `<div class="groups">${groups.map(([g, name, ic, tip]) => {
-    const [have, total] = S.save ? S.counts[g] || [0, 0] : ["–", S.counts[g]?.[1] ?? 0];
+    const [have, total] = S.save ? S.counts[g] : ["–", S.counts[g][1]];
     return `<div class="stat" title="${esc(tip)}">${icon(ic)}<span>${name}</span><b>${have} / ${total}</b>
       <i style="--p:${S.save && total ? (100 * have) / total : 0}%"></i></div>`;
   }).join("")}</div>`;
-  for (const [title, burning] of [["Base game", false], ["Burning Shores", true]]) {
-    const names = [...kinds.keys()].filter((k) => k.startsWith(BS) === burning).sort();
-    if (!names.length) continue;
-    html += `<section><h3><button data-region="${burning}" title="Show or hide all of ${title}">${title}</button></h3>${names.map((k) =>
-      `<button class="kind" data-kind="${esc(k)}" aria-pressed="${!ui.off.has(k)}">${kindIcon(k)}<span>${esc(shortKind(k))}</span><b>${
-        S.save ? count(kinds.get(k)) : kinds.get(k).length}</b></button>`).join("")}</section>`;
+  html += `<section>${datapointEntry()}</section>`;
+  for (const [group, title] of [["collectibles", "Collectibles"], ["resources", "Resources"]]) {
+    const rows = S.types.filter((t) => t.group === group);
+    if (rows.length) html += `<section><h3>${title}</h3>${rows.map(typeRow).join("")}</section>`;
   }
   html += `<section><h3>Map</h3>${layers.map(([key, ic, name]) =>
     `<button class="kind quiet" data-layer="${key}" aria-pressed="${ui[key]}"${key === "fog" ? ' title="Darkens what your save has not uncovered (fog of war)"' : ""}>${
-      ic === "fog" ? icon(ic) : placeIcon(ic)}<span>${name}</span></button>`).join("")}</section>`;
-  const sample = S.icons.includes("dp_text") ? kindIcon("Text") : "";
+      ic === "fog" ? icon(ic) : typeIcon(ic)}<span>${name}</span></button>`).join("")}</section>`;
+  const sample = hasGameIcon("dp_text") ? typeIcon("dp_text") : "";
   html += `<div class="legend"><span><i class="pin ${sample ? "game " : ""}miss">${sample}</i>Missing</span><span><i class="pin ${
     sample ? "game " : ""}have">${sample}${sample ? `<b>${icon("check")}</b>` : ""}</i>Collected</span></div>`;
-  if (S.draft) html += `<p class="fine">Datapoint list: draft${S.game_version ? ", game " + esc(S.game_version) : ""}.</p>`;
   $("#filters").innerHTML = html;
 }
 
@@ -203,16 +242,16 @@ function drawLists() {
     b.setAttribute("aria-selected", ui.tab === g);
     b.querySelector("small").textContent = S.save ? S[g].filter((d) => !d.collected).length : "";
   }
-  const open = S.save ? S[ui.tab].filter((d) => !d.collected && !ui.off.has(d.kind)) : [];
-  const key = (d) => `${ui.tab === "quests" ? d.quest?.name || "￿" : ""}|${d.kind}|${d.name}`;
+  const open = S.save ? S[ui.tab].filter((d) => !d.collected && shownRow(d)) : [];
+  const key = (d) => `${ui.tab === "quests" ? d.quest?.name || "￿" : ""}|${category(d)}|${d.name}`;
   open.sort((a, b) => key(a).localeCompare(key(b)));
   const rows = open.map((d) => {
-    const name = `<div class="li-h">${kindIcon(d.kind)}<span>${esc(label(d))}</span></div>`;
+    const name = `<div class="li-h">${typeIcon(d.type)}<span>${esc(label(d))}</span></div>`;
     if (ui.tab === "quests") {
-      return `<li>${name}<p>${esc(questLine(d))}</p>${d.quest?.how ? `<p>${esc(d.quest.how)}</p>` : ""}<small>${esc(d.kind)}</small></li>`;
+      return `<li>${name}<p>${esc(questLine(d))}</p>${d.quest?.how ? `<p>${esc(d.quest.how)}</p>` : ""}<small>${esc(category(d))}${d.readable ? "" : " · " + esc(unknown(d))}</small></li>`;
     }
     const on = shownUnclear.has(d.id);
-    return `<li>${name}<small>${esc(d.kind)}</small>${d.pos
+    return `<li>${name}<small>${esc(category(d))}${d.readable ? "" : " · " + esc(unknown(d))}</small>${d.pos
       ? `<button class="btn small" data-show="${esc(d.id)}" aria-pressed="${on}">${icon("pin")}${on ? "Hide spot" : "Show unconfirmed spot"}</button>`
       : "<p>No place known</p>"}</li>`;
   });
@@ -238,9 +277,10 @@ function drawBar() {
     const hms = s.playtime_s != null ? `${Math.floor(s.playtime_s / 3600)} h ${Math.floor((s.playtime_s % 3600) / 60)} min` : "";
     chip.title = `${s.file}\n${s.title}\nPlayed: ${hms}\n${S.source_is_file ? "Following this file" : "Following the folder"}`;
     chip.innerHTML = `<i class="live"></i><b>${esc(s.kind)}</b><span>${esc([s.quest, s.level && "Level " + s.level].filter(Boolean).join(" · "))}</span><small>${ago(s.mtime)}</small>`;
-    const have = Object.values(S.counts).reduce((n, c) => n + c[0], 0);
-    const total = Object.values(S.counts).reduce((n, c) => n + c[1], 0);
-    $("#total").innerHTML = `${icon("logo")}<b>${have} / ${total}</b><span>collected</span>`;
+    const { all: every, datapoints: data } = S.counts;
+    $("#total").title = "Everything the save can tell about. Types it cannot read are not counted.";
+    $("#total").innerHTML = `${icon("logo")}<b>${every[0]} / ${every[1]}</b><span>collected</span><i></i>${typeIcon("dp_text")}<b>${
+      data[0]} / ${data[1]}</b><span>datapoints</span>`;
   }
   $("#notice").hidden = !S.error;
   $("#notice").textContent = S.error || "";
@@ -429,23 +469,27 @@ $("#a-stop").onclick = () => power("stop");
 $("#b-collected").onclick = () => { store.set("collected", (ui.collected = !ui.collected)); render(); };
 $("#b-player").onclick = () => player && map.flyTo(player.getLatLng(), Math.max(map.getZoom(), 5.5), { duration: 0.6 });
 
-const saveOff = () => { store.set("off", [...ui.off]); render(); };
+const saveOff = () => { store.set("hidden", [...ui.off]); render(); };
 $("#filters").onclick = (e) => {
   const layer = e.target.closest("[data-layer]")?.dataset.layer;
   if (layer) {
     store.set(layer, (ui[layer] = !ui[layer]));
     return render();
   }
-  const kind = e.target.closest("[data-kind]")?.dataset.kind;
-  if (kind) {
-    if (!ui.off.delete(kind)) ui.off.add(kind);
+  if (e.target.closest("[data-open]")) {
+    store.set("open", (ui.open = !ui.open));
+    return drawFilters();
+  }
+  const key = e.target.closest("[data-row]")?.dataset.row;
+  if (key) {
+    if (!ui.off.delete(key)) ui.off.add(key);
     return saveOff();
   }
   const region = e.target.closest("[data-region]")?.dataset.region;
   if (region) {
-    const names = [...new Set(all().map((d) => d.kind))].filter((k) => String(k.startsWith(BS)) === region);
-    const hide = names.some((k) => !ui.off.has(k));
-    for (const k of names) ui.off[hide ? "add" : "delete"](k);
+    const keys = [...new Set(datapoints().filter((d) => String(d.kind.startsWith(BS)) === region).map(rowKey))];
+    const hide = keys.some((k) => !ui.off.has(k));
+    for (const k of keys) ui.off[hide ? "add" : "delete"](k);
     saveOff();
   }
 };
