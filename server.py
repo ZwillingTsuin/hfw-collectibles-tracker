@@ -1,10 +1,11 @@
 """
-HFW Data Point Map: a local page that shows which datapoints a Horizon Forbidden West (PC) save has collected.
+hfw-datapoint-tracker: a local page that shows which datapoints a Horizon Forbidden West (PC) save has collected.
 
-  python server.py [--port 4790] [--no-browser] [--folder SAVES] [--tiles TILE_DIR] [--settings FILE]
+  python server.py [--port 4790] [--no-browser] [--folder SAVES] [--settings FILE] [--pack-source URL]
 
 Standard library only. The server binds 127.0.0.1. Save files are opened for reading only; nothing is written
-into the save folder. The only file this program writes is its settings file.
+into the save folder. This program writes only its settings file and, if you download a map pack, map/extra/.
+It goes online only for such a download.
 
 GPL-3.0, see LICENSE.
 """
@@ -26,10 +27,16 @@ from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "vendor"))
+sys.path.insert(1, str(ROOT))
 import hfwsave  # noqa: E402
 from hfwsave import decoder, ggds, progress  # noqa: E402
+import mappacks  # noqa: E402
+
+NAME = "hfw-datapoint-tracker"
 
 DATA_FILE = ROOT / "data" / "datapoints.json"
+PLACES_FILE = ROOT / "data" / "places.json"
+MAP_DIR = ROOT / "map"
 WEB = ROOT / "web"
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/app.css": ("app.css", "text/css"), "/icons.js": ("icons.js", "text/javascript")}
@@ -87,6 +94,14 @@ def view(data, collected_facts):
     return out
 
 
+def load_places(path=PLACES_FILE):
+    """Campfires and settlements, for orientation only."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))["places"]
+    except (OSError, ValueError, KeyError):
+        return []
+
+
 # ---------------------------------------------------------------- saves (read-only)
 def is_save_name(name):
     stem, ext = os.path.splitext(name)
@@ -123,28 +138,22 @@ def png_chunk(kind, data):
     return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
 
 
-def png_indexed(width, height, pixels, palette):
-    """8-bit palette PNG. pixels: width*height bytes, palette: up to 256 (r, g, b)."""
+def png_indexed(width, height, pixels, palette, alphas=b""):
+    """8-bit palette PNG. pixels: width*height bytes, palette: up to 256 (r, g, b), alphas: opacity per colour."""
     rows = b"".join(b"\0" + pixels[y * width:(y + 1) * width] for y in range(height))
     return (b"\x89PNG\r\n\x1a\n"
             + png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 3, 0, 0, 0))
             + png_chunk(b"PLTE", bytes(c for rgb in palette for c in rgb))
+            + (png_chunk(b"tRNS", alphas) if alphas else b"")
             + png_chunk(b"IDAT", zlib.compress(rows, 9))
             + png_chunk(b"IEND", b""))
 
 
-def _ramp():
-    """Fog value -> colour: 0 never seen, about 94 uncovered by a Tallneck, 255 walked there."""
-    stops = [(0, (19, 15, 19)), (94, (50, 43, 62)), (255, (92, 80, 118))]
-    out = []
-    for v in range(256):
-        (a, ca), (b, cb) = (stops[0], stops[1]) if v <= 94 else (stops[1], stops[2])
-        t = (v - a) / (b - a)
-        out.append(tuple(round(x + (y - x) * t) for x, y in zip(ca, cb)))
-    return out
-
-
-FOG_PALETTE = _ramp()
+# The fog is laid over the map as a dark veil. Fog values: 0 never seen, about 94 uncovered by a Tallneck,
+# 255 walked there; from FOG_CLEAR on the veil is fully transparent.
+FOG_CLEAR, FOG_ALPHA = 200, 0.72
+FOG_PALETTE = [(11, 8, 12)] * 256
+FOG_ALPHAS = bytes(round(255 * FOG_ALPHA * (1 - min(v, FOG_CLEAR) / FOG_CLEAR)) for v in range(256))
 
 
 def fog_png(result):
@@ -158,7 +167,7 @@ def fog_png(result):
         return None
     for _, slot, side, pixels in reveal["Tiles"]:
         if slot == FOG_SLOT and side == FOG_SIDE:
-            return png_indexed(side, side, pixels, FOG_PALETTE)
+            return png_indexed(side, side, pixels, FOG_PALETTE, FOG_ALPHAS)
     return None
 
 
@@ -179,7 +188,7 @@ def read_save(path):
 
 # ---------------------------------------------------------------- state + watcher
 class App:
-    def __init__(self, settings_file):
+    def __init__(self, settings_file, pack_source=None):
         self.settings_file = Path(settings_file)
         try:
             self.settings = json.loads(self.settings_file.read_text(encoding="utf-8"))
@@ -191,6 +200,8 @@ class App:
         self.work = threading.Lock()  # one refresh at a time
         self.dialog = threading.Lock()
         self.data, self.data_mtime = None, None
+        self.places = load_places()
+        self.packs = mappacks.Packs(MAP_DIR, pack_source or self.settings.get("pack_source"), self.bump)
         self.reset()
 
     def reset(self):
@@ -228,14 +239,6 @@ class App:
             self.store("source", path)
             self.reset()
         self.refresh()
-        self.bump()
-
-    def set_tiles(self, path):
-        if path:
-            path = str(Path(path).expanduser())
-            if not tile_levels(path):
-                raise ValueError("No tiles found there (expected numbered zoom folders such as 0, 1, 2 ...).")
-        self.store("tiles", path)
         self.bump()
 
     def refresh(self):
@@ -316,24 +319,15 @@ class App:
             shown = view(self.data, self.facts) if self.data else {"markers": [], "quests": [], "unclear": [], "counts": {}}
             source = self.settings.get("source")
             default = hfwsave.default_save_dir()
-            tiles = self.settings.get("tiles")
             return shown | {
                 "version": self.version, "source": source,
                 "source_is_file": bool(source) and os.path.isfile(source),
                 "default_dir": str(default), "default_exists": default.is_dir(),
-                "tiles_dir": tiles, "tiles": bool(tiles and tile_levels(tiles)),
+                "map": self.packs.status(), "places": self.places,
                 "save": self.save, "fog": self.fog is not None, "error": self.error,
                 "draft": bool(self.data and self.data.get("draft")),
                 "game_version": self.data and self.data.get("game_version"),
             }
-
-
-def tile_levels(folder):
-    try:
-        with os.scandir(folder) as it:
-            return sorted(int(e.name) for e in it if e.is_dir() and e.name.isdigit())
-    except OSError:
-        return []
 
 
 # ---------------------------------------------------------------- native "choose" dialog
@@ -348,8 +342,7 @@ if what == "file":
     out = filedialog.askopenfilename(parent=root, initialdir=start, title="Choose a save file",
                                      filetypes=[("Horizon save", "*.dat"), ("All files", "*.*")])
 else:
-    title = "Choose the map tile folder" if what == "tiles" else "Choose the save folder"
-    out = filedialog.askdirectory(parent=root, initialdir=start, title=title, mustexist=True)
+    out = filedialog.askdirectory(parent=root, initialdir=start, title="Choose the save folder", mustexist=True)
 sys.stdout.buffer.write((out or "").encode("utf-8"))
 """
 
@@ -365,7 +358,7 @@ def ask_path(what, start):
 # ---------------------------------------------------------------- HTTP
 class Handler(BaseHTTPRequestHandler):
     app = None
-    server_version = "HFWDataPointMap"
+    server_version = NAME
     sys_version = ""
 
     def log_message(self, *args):
@@ -423,10 +416,12 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/api/fog.png":
             fog = app.fog
             return self.send(fog, "image/png") if fog else self.refuse(404)
+        if url.path == "/api/packs":
+            return self.send(app.packs.status())
         m = re.fullmatch(r"/tiles/(\d{1,2})/(\d{1,6})/(\d{1,6})\.png", url.path)
-        if m and app.settings.get("tiles"):
-            try:  # only digits reach the path, so it stays inside the tile folder
-                data = Path(app.settings["tiles"], m[1], m[2], f"{m[3]}.png").read_bytes()
+        if m:
+            try:  # only numbers reach the path, so it stays inside the map folder
+                data = app.packs.tile_path(*map(int, m.groups())).read_bytes()
             except OSError:
                 return self.refuse(404)
             return self.send(data, "image/png", cache="max-age=3600")
@@ -452,25 +447,30 @@ class Handler(BaseHTTPRequestHandler):
             app = self.app
             if self.path == "/api/source":
                 app.set_source(path or str(hfwsave.default_save_dir()))
-            elif self.path == "/api/tiles":
-                app.set_tiles(path)
+            elif self.path in ("/api/packs/download", "/api/packs/remove"):
+                level = body.get("level")
+                if not isinstance(level, int):
+                    raise ValueError("level must be a number")
+                (app.packs.download if self.path.endswith("download") else app.packs.remove)(level)
+            elif self.path == "/api/packs/cancel":
+                app.packs.cancel()
             elif self.path == "/api/pick":
                 what = body.get("what")
-                if what not in ("folder", "file", "tiles"):
+                if what not in ("folder", "file"):
                     return self.refuse(400)
                 if not app.dialog.acquire(blocking=False):
                     raise ValueError("A file dialog is already open.")
                 try:
-                    start = app.settings.get("tiles" if what == "tiles" else "source")
+                    start = app.settings.get("source")
                     if start and os.path.isfile(start):
                         start = os.path.dirname(start)
-                    if not start and what != "tiles" and hfwsave.default_save_dir().is_dir():
+                    if not start and hfwsave.default_save_dir().is_dir():
                         start = str(hfwsave.default_save_dir())
                     chosen = ask_path(what, start)
                 finally:
                     app.dialog.release()
                 if chosen:
-                    (app.set_tiles if what == "tiles" else app.set_source)(chosen)
+                    app.set_source(chosen)
             else:
                 return self.refuse(404)
             self.send({"ok": True})
@@ -492,26 +492,25 @@ def serve(app, port):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="HFW Data Point Map (local, read-only)")
+    ap = argparse.ArgumentParser(description=f"{NAME} (local, saves are only read)")
     ap.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"default {DEFAULT_PORT}; 0 = any free port")
     ap.add_argument("--no-browser", action="store_true", help="do not open the browser")
     ap.add_argument("--folder", help="save folder or save file (remembered)")
-    ap.add_argument("--tiles", help="folder with map tiles {z}/{x}/{y}.png (remembered)")
     ap.add_argument("--settings", default=str(ROOT / "settings.json"), help="settings file")
+    ap.add_argument("--pack-source", help="where map packs come from: https, file or a server on this PC "
+                    "(default: this project's GitHub release)")
     args = ap.parse_args()
-    app = App(args.settings)
+    app = App(args.settings, args.pack_source)
     try:
         if args.folder:
             app.set_source(args.folder)
-        if args.tiles:
-            app.set_tiles(args.tiles)
     except ValueError as e:
         sys.exit(str(e))
     app.refresh()
     httpd = serve(app, args.port)
     threading.Thread(target=app.watch, daemon=True).start()
     url = f"http://127.0.0.1:{httpd.server_address[1]}/"
-    print(f"HFW Data Point Map: {url}\nClose this window or press Ctrl+C to stop.", flush=True)
+    print(f"{NAME}: {url}\nClose this window or press Ctrl+C to stop.", flush=True)
     if not args.no_browser:
         webbrowser.open(url)
     try:

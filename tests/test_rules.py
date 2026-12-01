@@ -1,9 +1,14 @@
 """The hard rule: only datapoints of group "site" become map markers. No save files needed."""
+import hashlib
+import json
 import sys
+import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import mappacks  # noqa: E402
 import server  # noqa: E402
 
 
@@ -45,10 +50,66 @@ class Saves(unittest.TestCase):
 
 
 class Png(unittest.TestCase):
-    def test_png_header(self):
-        png = server.png_indexed(2, 2, bytes([0, 94, 200, 255]), server.FOG_PALETTE)
+    def test_fog_veil(self):
+        png = server.png_indexed(2, 2, bytes([0, 94, 200, 255]), server.FOG_PALETTE, server.FOG_ALPHAS)
         self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
-        self.assertEqual(len(server.FOG_PALETTE), 256)
+        self.assertIn(b"tRNS", png)
+        self.assertGreater(server.FOG_ALPHAS[0], server.FOG_ALPHAS[94])
+        self.assertEqual(server.FOG_ALPHAS[255], 0)
+
+
+class Packs(unittest.TestCase):
+    """Download checks, against a made-up pack in a temporary folder (file://, no network)."""
+
+    def run_pack(self, entries, **change):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "map").mkdir()
+            with zipfile.ZipFile(tmp / "p.zip", "w") as z:
+                for name in entries:
+                    z.writestr(name, b"tile")
+            data = (tmp / "p.zip").read_bytes()
+            pack = {"id": "high", "name": "High", "level": 7, "file": "p.zip", "bytes": len(data),
+                    "unpacked": 4 * len(entries), "files": len(entries),
+                    "sha256": hashlib.sha256(data).hexdigest()} | change
+            (tmp / "map" / "packs.json").write_text(json.dumps(
+                {"tag": "t", "standard": {"levels": [0, 6], "unpacked": 1}, "packs": [pack]}))
+            packs = mappacks.Packs(tmp / "map", tmp.as_uri())
+            packs.download(7)
+            packs.thread.join(20)
+            written = sorted(p.relative_to(tmp).as_posix() for p in tmp.rglob("*.png"))
+            result = packs.installed(7), packs.native_max(), written, packs.status()["rows"][1]["error"]
+            if packs.installed(7):
+                packs.remove(7)
+                self.assertEqual(packs.native_max(), 6)
+            return result
+
+    def test_good_pack(self):
+        installed, native, written, error = self.run_pack(["7/1/2.png", "7/1/3.png"])
+        self.assertEqual((installed, native, error), (True, 7, None))
+        self.assertEqual(written, ["map/extra/7/1/2.png", "map/extra/7/1/3.png"])
+
+    def test_rejected(self):
+        for entries, change in ((["7/1/2.png"], {"sha256": "0" * 64}), (["7/1/2.png"], {"bytes": 10}),
+                                (["7/1/2.png", "../evil.png"], {}), (["7/1/2.png", "8/1/2.png"], {}),
+                                (["7/1/2.png"], {"files": 2})):
+            with self.subTest(entries=entries, change=change):
+                installed, native, written, error = self.run_pack(entries, **change)
+                self.assertEqual((installed, native, written), (False, 6, []))
+                self.assertTrue(error)
+
+    def test_sources(self):
+        for url in ("https://example.org/a.zip", "file:///c/a.zip", "http://127.0.0.1:8000/a.zip"):
+            self.assertTrue(mappacks.allowed_url(url), url)
+        for url in ("http://example.org/a.zip", "ftp://example.org/a.zip", "file://server/share/a.zip"):
+            self.assertFalse(mappacks.allowed_url(url), url)
+
+
+class Places(unittest.TestCase):
+    def test_places(self):
+        places = server.load_places()
+        self.assertEqual({p["kind"] for p in places}, {"campfire", "settlement"})
+        self.assertTrue(all(p["name"] is None for p in places if p["kind"] == "campfire"))
 
 
 if __name__ == "__main__":

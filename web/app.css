@@ -6,7 +6,7 @@
   --border:#342f3a; --text:#e7e6e9; --text-muted:#9a979d;
   --accent:#926ff3; --on-accent:#160d2b; --ok:#7ad37a; --warn:#f0b44a; --on-warn:#14100a; --danger:#f26b6b;
   --black:#000; --overlay-medium:#0009; --overlay-light:#0008; --overlay-faint:#0007;
-  --marker-ink:#fff; --marker-outline:#0d1218;
+  --place:#d9a066; --marker-ink:#fff; --marker-outline:#0d1218;
   --space-1:2px; --space-2:4px; --space-3:8px; --space-4:12px; --space-5:16px; --space-6:24px;
   --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-round:50%;
   --font:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
@@ -108,7 +108,6 @@ main{display:grid;grid-template-columns:250px 1fr 310px;min-height:0}
 /* map */
 .leaflet-container{background:var(--surface-0);font:inherit}
 .leaflet-container img.leaflet-tile{filter:brightness(1.3) contrast(.9) saturate(1.08)} /* the raw map texture is very dark */
-.fogimg{border:1px solid var(--border)}
 .pin-box{background:none;border:0}
 .pin{display:grid;place-items:center;width:100%;height:100%;border-radius:var(--radius-round);font-style:normal;font-weight:var(--weight-bold);transition:scale var(--dur-fast) var(--ease)}
 .pin.miss{background:var(--accent);border:2px solid var(--marker-ink);color:var(--marker-ink);filter:var(--drop-pin)}
@@ -117,6 +116,23 @@ main{display:grid;grid-template-columns:250px 1fr 310px;min-height:0}
 .pin.have svg{width:10px;height:10px;stroke-width:3.5}
 .pin.doubt{background:var(--surface-0);border:2px dashed var(--warn);color:var(--warn);filter:var(--drop-pin)}
 .pin-box:hover .pin{scale:1.18;opacity:1}
+/* campfires and settlements: orientation, quieter than datapoints */
+.place .pin{background:color-mix(in srgb,var(--surface-0) 85%,transparent);border:1px solid color-mix(in srgb,var(--place) 60%,transparent);color:var(--place);opacity:.95}
+.place .pin svg{width:13px;height:13px}
+.place.settlement .pin{border-radius:var(--radius-sm);border-color:color-mix(in srgb,var(--text) 45%,transparent);color:var(--text)}
+.place.settlement .pin svg{width:15px;height:15px}
+.overview .place.campfire{display:none}
+.kind.quiet svg{color:var(--text-muted)}
+/* map quality */
+#packs{list-style:none;margin:0 0 var(--space-3);padding:0;display:flex;flex-direction:column;gap:var(--space-2)}
+#packs li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface-2);font-size:var(--text-m)}
+#packs li>div{flex:1;display:flex;flex-direction:column}
+#packs small{color:var(--text-muted);font-size:var(--text-xs)}
+#packs .btn{background:var(--bg)}
+#packs .error{width:100%;margin:0;font-size:var(--text-s)}
+.have-it{display:flex;align-items:center;gap:var(--space-2);color:var(--ok);font-size:var(--text-s)}
+.have-it svg{width:14px;height:14px}
+.job{color:var(--accent);font-size:var(--text-s);font-variant-numeric:tabular-nums}
 .far .pin-box .pin{scale:.72}
 .far .pin-box:hover .pin{scale:1}
 .player{width:22px;height:22px;border-radius:var(--radius-round);display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 30%,transparent);animation:pulse 2s ease-out infinite}

@@ -1,7 +1,10 @@
-# HFW Data Point Map
+# hfw-datapoint-tracker
 
-A small local web page for **Horizon Forbidden West (PC)**: it reads your save and shows on a map which datapoints
-you have collected and which are still missing. Prototype; the name may still change.
+Track your Horizon Forbidden West (PC) datapoints from your own save files. Runs locally, reads saves without ever
+changing them, and updates live when the game saves. Shows collected and missing datapoints on a map, plus the ones
+that come from quests.
+
+Prototype. The only thing you give it is a save file or your save folder.
 
 ## What it does
 
@@ -16,6 +19,8 @@ you have collected and which are still missing. Prototype; the name may still ch
   a quest datapoint.
 - Names of missing datapoints (and quest hints) are hidden until you switch them on. Quest names are always shown.
 - Filters per datapoint type, counters "collected / total".
+- Campfires and settlements for orientation, and an optional "where you have been" layer made from your save's
+  fog of war. All three can be switched off.
 
 ## Start
 
@@ -34,37 +39,55 @@ one is taken). Close the console window to stop.
 | `--port N` | port to use (`0` = any free port) |
 | `--no-browser` | do not open the browser |
 | `--folder PATH` | save folder or save file (remembered) |
-| `--tiles PATH` | folder with map tiles (remembered) |
 | `--settings FILE` | settings file (default `settings.json` next to `server.py`) |
+| `--pack-source URL` | where map packs come from (see below) |
 
 The default save folder is `Documents\Horizon Forbidden West Complete Edition` (override with the environment
 variable `HFWSAVE_SAVE_DIR`). The newest save in the folder and its direct sub-folders counts. Use it with one
 playthrough: if the folder holds several, the most recently written save wins.
 
-## Map background
+## Map and map quality
 
-The repository contains no map. Without further setup the background is the **fog-of-war image stored in your own
-save** (coarse, 64 m per pixel).
+The map images **come from the game** (its in-game world map) and are included for convenience. Rights to them
+belong to the game's owners; the GPL-3.0 license of this project covers its code, not these images.
 
-If you have map tiles locally, point the app at their folder (folder button > Map tiles, or `--tiles`). Expected
-layout: `{z}/{x}/{y}.png`, 256 px tiles, zoom 0-9 (zoom 2 and up is used), Leaflet `CRS.Simple`; at zoom 9, pixel
-`x = (worldX + 5632) * 8`, `y = (9216 - worldY) * 8` (metres, world y points north). Missing tiles are simply left
-empty. This project does not provide or create tiles.
+Zoom levels 0-6 ship with the repository. Above the highest level you have, the map is scaled up. In the settings
+(folder button) you can download sharper levels:
+
+| Level | Zoom | Download | On disk |
+|---|---|---|---|
+| Standard | 0-6 | included | about 84 MB |
+| High | + 7 | about 241 MB | about 240 MB |
+| Very high | + 8 (includes High) | about 968 MB more | about 970 MB more |
+
+A pack is downloaded only when you click **Download**, accepted only if its size, SHA-256 and file list match
+`map/packs.json`, and unpacked into `map/extra/` (ignored by git). While it installs it needs about twice its size
+in free space. **Remove** deletes it again.
+
+Packs are meant to be attached to this project's GitHub releases
+(`https://github.com/ZwillingTsuin/hfw-datapoint-tracker/releases/download/maps-v1/<file>`). **No release exists
+yet**, so downloading fails until one does. Another source can be set with `--pack-source` or `"pack_source"` in the
+settings file: an `https://` or `file://` address of a folder, or a server on this PC. The page cannot change it.
+
+To build the archives from a tile folder: `python tools/make_packs.py <tile folder>` (writes to `dist/packs/` and
+updates `map/packs.json`). Tile layout: `{z}/{x}/{y}.png`, 256 px, Leaflet `CRS.Simple`; at zoom 9, pixel
+`x = (worldX + 5632) * 8`, `y = (9216 - worldY) * 8` (metres, world y points north). All-black tiles are left out.
 
 ## Privacy and safety
 
 - **Read-only.** Save files are only opened for reading. Nothing is written to the save folder. The only file the
-  app writes is its own settings file (chosen save path and tile folder). The browser stores view preferences in
-  `localStorage`.
+  app writes are its own settings file (the chosen save path) and, if you download a map pack, `map/extra/`. The
+  browser stores view preferences in `localStorage`.
 - **Local.** The server binds `127.0.0.1` only, so other devices cannot reach it. It rejects requests with a
   foreign `Host` or `Origin` header, so other web sites cannot use it through your browser. It has no accounts and
   no authentication: other programs on the same PC can talk to it.
-- **No upload.** The server makes no network connections. Your save data is not sent anywhere.
-- **One external request, from the page:** this prototype loads the map library [Leaflet](https://leafletjs.com/)
-  1.9.4 from `cdnjs.cloudflare.com` (pinned with a subresource integrity hash, no referrer). Like any web request
-  it shows cdnjs your IP address and browser; it carries no save data. A Content-Security-Policy limits the page to
-  this server and cdnjs. Without internet the lists and counters work, the map does not.
-- It is short: `server.py`, `web/`, and the decoder in `vendor/hfwsave/`. Read it before you run it if you like.
+- **When it goes online:** only for two things. The server connects to the internet **only when you click Download
+  on a map pack** (by default to GitHub). The page loads the map library [Leaflet](https://leafletjs.com/) 1.9.4
+  from `cdnjs.cloudflare.com` for now (pinned with a subresource integrity hash, no referrer). Like any web request,
+  each shows that service your IP address and what is fetched. Neither carries anything from your save; your save
+  data is not sent anywhere. A Content-Security-Policy limits the page to this server and cdnjs. Without internet
+  the lists and counters work, the map does not.
+- It is short: `server.py`, `mappacks.py`, `web/`, and the decoder in `vendor/hfwsave/`. Read it before you run it if you like.
 
 ## Where the data comes from
 
@@ -73,7 +96,11 @@ collected, name, type, world position or source quest, and notes on why it was s
 hints were also checked against community wiki pages. The list is currently marked as a draft and may contain
 mistakes; "Unclear" means just that. It was made for game version 1.5.80.0.
 
-The repository contains **no game graphics, map tiles, icons or save files**. The icons are drawn for this tool.
+`data/places.json` holds the positions of campfires and settlements (with settlement names), for orientation. It
+was extracted from the game's data with the author's own map tooling and reduced by `tools/extract_places.py`.
+
+The map tiles in `map/tiles/` come from the game (see above). The repository contains **no game icons and no save
+files**; the markers and icons are drawn for this tool.
 
 Saves are read with [hfwsave](vendor/hfwsave) v0.3.0 (a copy of the author's save decoder, GPL-3.0, including a
 type description from [odradek](https://github.com/ShadelessFox/odradek) by ShadelessFox, GPL-3.0). It was tested on
@@ -82,9 +109,12 @@ PC saves of game version 1.5.80.0; saves from old game versions without an embed
 ## Layout
 
 ```
-server.py             local server: reads saves, serves the page, the fog image and local tiles
+server.py             local server: reads saves, serves the page, the fog layer and the map tiles
+mappacks.py           optional map packs: download, check, unpack, remove
 web/                  the page (plain HTML, CSS, JavaScript; no build step)
-data/datapoints.json  the datapoint list
+data/                 datapoint list and places
+map/                  tiles (zoom 0-6) and packs.json
+tools/                build data/places.json and the map packs
 vendor/hfwsave/       save decoder (unchanged copy of v0.3.0)
 tests/                python -m unittest
 ```

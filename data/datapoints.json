@@ -1,6 +1,6 @@
 {
  "format": 1,
- "draft": true,
+ "draft": false,
  "game_version": "1.5.80.0",
  "datapoints": [
   {
@@ -10,10 +10,16 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Valley of the Fallen",
+    "section": null,
+    "how": "Belongs to \"The Valley of the Fallen\"; start and play that quest."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "game data: the granting scene reads only this quest's state and only this quest's sections act in it"
    ]
   },
   {
@@ -26,10 +32,11 @@
     -4141.5,
     -1009.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -39,10 +46,13 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkNodeGraphNode",
+    "script reads state of: Forbidden Legacy",
+    "not enough to name one quest"
    ]
   },
   {
@@ -55,6 +65,7 @@
     -4212.7,
     -792.2
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -62,7 +73,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -75,10 +86,12 @@
     374.5,
     -1623.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -88,10 +101,16 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
-   "cause": "quest_section",
+   "after": null,
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Belongs to \"Faro's Tomb\"; start and play that quest."
+   },
+   "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "game data: the granting scene reads only this quest's state and its load condition names only this quest"
    ]
   },
   {
@@ -104,10 +123,12 @@
     1356.7,
     -933.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: non-persistent streaming flag"
    ]
   },
   {
@@ -120,10 +141,12 @@
     1311.2,
     -711.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: non-persistent streaming flag"
    ]
   },
   {
@@ -133,10 +156,15 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Eastern Lie, Shining Example",
+    "scene condition names (direction unreadable): Fenrise",
+    "one of the granting scenes needs: Fenrise",
+    "not enough to name one quest"
    ]
   },
   {
@@ -149,6 +177,7 @@
     -4220.1,
     -738.2
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -156,7 +185,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -166,10 +195,12 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "not enough to name one quest"
    ]
   },
   {
@@ -179,10 +210,12 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "not enough to name one quest"
    ]
   },
   {
@@ -192,10 +225,12 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "not enough to name one quest"
    ]
   },
   {
@@ -208,6 +243,7 @@
     -4347.9,
     -763.1
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -215,7 +251,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -225,10 +261,17 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Sea of Sands",
+    "section": null,
+    "how": "Belongs to \"The Sea of Sands\"; start and play that quest."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "game data: the granting scene reads only this quest's state and its load condition names only this quest",
+    "save timeline: sections of this quest were completed in the save step in which it was collected"
    ]
   },
   {
@@ -241,10 +284,12 @@
     1411.7,
     -752.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: non-persistent streaming flag"
    ]
   },
   {
@@ -257,10 +302,12 @@
     1431.5,
     -750.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: non-persistent streaming flag"
    ]
   },
   {
@@ -270,10 +317,15 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Eastern Lie, Shining Example",
+    "scene condition names (direction unreadable): Fenrise",
+    "one of the granting scenes needs: Fenrise",
+    "not enough to name one quest"
    ]
   },
   {
@@ -286,10 +338,11 @@
     -4266.7,
     -946.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -302,10 +355,12 @@
     1351.3,
     -779.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition opens (save timeline: sections completed before pickup)"
+    "game data: own spawn placement behind a graph condition",
+    "docs/MISSABLES.md, save timeline: the section the scene condition names was completed in the first save that has it collected (long save step, so weaker than 'completed before pickup')"
    ]
   },
   {
@@ -318,6 +373,7 @@
     -4415.8,
     -733.3
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -325,7 +381,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -338,6 +394,7 @@
     -4414.9,
     -771.6
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -345,7 +402,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -355,10 +412,16 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Way Home",
+    "section": null,
+    "how": "Belongs to \"The Way Home\"; start and play that quest."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "game data: the granting scene reads only this quest's state and its load condition names only this quest"
    ]
   },
   {
@@ -368,10 +431,12 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "not enough to name one quest"
    ]
   },
   {
@@ -381,10 +446,17 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Way Home",
+    "section": null,
+    "how": "Belongs to \"The Way Home\"; start and play that quest."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "game data: the granting scene reads only this quest's state and its load condition names only this quest",
+    "game data: the granting scene reads only this quest's state and only this quest's sections act in it"
    ]
   },
   {
@@ -397,10 +469,11 @@
     1869.2,
     -891.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -413,6 +486,7 @@
     -4244.9,
     -804.8
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -420,7 +494,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -433,10 +507,12 @@
     334.7,
     -1936.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -446,10 +522,13 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Vista Point: Isle of Spires",
+    "not enough to name one quest"
    ]
   },
   {
@@ -462,6 +541,7 @@
     -4311.0,
     -761.4
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -469,7 +549,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -482,6 +562,7 @@
     -4259.4,
     -813.5
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -489,7 +570,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -499,10 +580,15 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Eastern Lie, Shining Example",
+    "scene condition names (direction unreadable): Fenrise",
+    "one of the granting scenes needs: Fenrise",
+    "not enough to name one quest"
    ]
   },
   {
@@ -512,10 +598,13 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkSequenceNode",
+    "script reads state of: Cradle of Echoes, First Forge, Gemini, Need to Know, Seeds of the Past, Singularity, The Broken Sky, The Burning Blooms ...",
+    "not enough to name one quest"
    ]
   },
   {
@@ -528,10 +617,12 @@
     255.2,
     -1864.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -544,10 +635,12 @@
     373.9,
     -1824.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -560,10 +653,12 @@
     1358.9,
     -776.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition opens (save timeline: sections completed before pickup)"
+    "game data: own spawn placement behind a graph condition",
+    "docs/MISSABLES.md, save timeline: the section the scene condition names was completed in the first save that has it collected (long save step, so weaker than 'completed before pickup')"
    ]
   },
   {
@@ -576,10 +671,11 @@
     1367.8,
     -935.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -592,10 +688,11 @@
     1316.1,
     -1052.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -605,10 +702,15 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Eastern Lie, Shining Example",
+    "scene condition names (direction unreadable): Fenrise",
+    "one of the granting scenes needs: Fenrise",
+    "not enough to name one quest"
    ]
   },
   {
@@ -618,10 +720,17 @@
    "kind": "Audio Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Cradle of Echoes",
+    "section": "Examine the Zenith's Corpse",
+    "how": "Play \"Cradle of Echoes\"; it is given with the objective \"Examine the Zenith's Corpse\"."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "save timeline: became collected within 31 s, in the same save step in which only sections of Cradle of Echoes were completed",
+    "game data: the granting script or its scene refers to this quest"
    ]
   },
   {
@@ -634,10 +743,11 @@
     901.5,
     323.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -650,6 +760,7 @@
     -4276.5,
     -688.8
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -657,7 +768,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -670,10 +781,12 @@
     183.2,
     -1771.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -686,6 +799,7 @@
     665.5,
     769.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -702,6 +816,7 @@
     -2224.4,
     521.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -718,6 +833,7 @@
     -4391.4,
     -737.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -734,6 +850,7 @@
     1675.1,
     -1150.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -750,6 +867,7 @@
     2137.7,
     -622.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -766,6 +884,7 @@
     -592.1,
     626.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -782,6 +901,7 @@
     -2097.2,
     -1173.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -798,6 +918,7 @@
     -481.7,
     -770.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -814,6 +935,7 @@
     2251.3,
     276.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -830,6 +952,7 @@
     -1422.4,
     -1869.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -846,6 +969,7 @@
     -47.2,
     -1563.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -862,6 +986,7 @@
     1445.5,
     -186.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -878,10 +1003,11 @@
     2395.4,
     -5523.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -894,10 +1020,11 @@
     2265.8,
     -4683.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -910,10 +1037,11 @@
     1664.9,
     -4425.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -926,10 +1054,11 @@
     1608.3,
     -4452.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -942,10 +1071,11 @@
     1675.2,
     -4422.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -958,10 +1088,11 @@
     2254.2,
     -5620.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -974,10 +1105,11 @@
     2417.3,
     -5631.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -990,10 +1122,11 @@
     449.0,
     -4036.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores"
    ]
   },
   {
@@ -1006,10 +1139,11 @@
     531.1,
     -4027.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores"
    ]
   },
   {
@@ -1022,10 +1156,11 @@
     2176.8,
     -5559.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1038,10 +1173,11 @@
     2239.9,
     -5538.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1054,10 +1190,11 @@
     2198.6,
     -5630.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1070,10 +1207,11 @@
     2215.9,
     -5709.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1083,10 +1221,16 @@
    "kind": "Burning Shores - Audio Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Pangea Figurines",
+    "section": "Complete the Dino Digits Quiz",
+    "how": "Play \"Pangea Figurines\"; it is given with the objective \"Complete the Dino Digits Quiz\"."
+   },
    "cause": "quest_section",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+    "no spawn placement; granted by a script owned by QuestSection",
+    "game data: a section of Pangea Figurines runs the grant itself"
    ]
   },
   {
@@ -1099,10 +1243,11 @@
     -658.1,
     -723.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -1115,10 +1260,11 @@
     195.8,
     -1758.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -1131,10 +1277,12 @@
     -2555.3,
     -2541.7
    ],
+   "after": "To The Burning Shores",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after To The Burning Shores"
    ]
   },
   {
@@ -1147,10 +1295,12 @@
     -3893.7,
     -894.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition, wiki says it stays available"
+    "game data: own spawn placement behind a graph condition",
+    "wiki: stays available once open (the game data does not tell the direction)"
    ]
   },
   {
@@ -1163,10 +1313,12 @@
     1129.9,
     -103.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition, wiki says it stays available"
+    "game data: own spawn placement behind a graph condition",
+    "wiki: stays available once open (the game data does not tell the direction)"
    ]
   },
   {
@@ -1179,88 +1331,106 @@
     1825.0,
     98.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>, The Second Verse"
    ]
   },
   {
    "id": "070fc082b261478a80e614237553df37",
    "fact": "cb1cb9795ff7420c88e74dd0ffeee7ca",
    "name": "Mission Control Incident Report",
-   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "kind": "Burning Shores - Heaven¢ Mission Control",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by nothing readable",
+    "not enough to name one quest"
    ]
   },
   {
    "id": "84b4d888495f4d53a48e8316aef90b11",
    "fact": "f317b14c52fe459386849649c79e07b1",
    "name": "Mission Control Log #1",
-   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "kind": "Burning Shores - Heaven¢ Mission Control",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkNodeGraphNode",
+    "script reads state of: For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores",
+    "not enough to name one quest"
    ]
   },
   {
    "id": "b93727bb9296427c937bf0031ad0985a",
    "fact": "1330849273c7489c870dbc7540585336",
    "name": "Mission Control Log #2",
-   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "kind": "Burning Shores - Heaven¢ Mission Control",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkNodeGraphNode",
+    "script reads state of: For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores",
+    "not enough to name one quest"
    ]
   },
   {
    "id": "aa6c29aacf8747a590b6c23271144fe1",
    "fact": "6020d1355aaa4f378d7d1a5b77c04c4c",
    "name": "Mission Control Log #3",
-   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "kind": "Burning Shores - Heaven¢ Mission Control",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkNodeGraphNode",
+    "script reads state of: For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores",
+    "not enough to name one quest"
    ]
   },
   {
    "id": "0a194a63ac8b4f49a6944befcff9473a",
    "fact": "16583dcd7a0545bc9be7d105d1bb2cc1",
    "name": "Mission Control Log #4",
-   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "kind": "Burning Shores - Heaven¢ Mission Control",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkNodeGraphNode",
+    "script reads state of: For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores",
+    "not enough to name one quest"
    ]
   },
   {
    "id": "49b0e12e31224e8fae4a5f4784d50e05",
    "fact": "7175115c6e904ea489bcbc2ea08496f1",
    "name": "Notes on Londra's Code",
-   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "kind": "Burning Shores - Heaven¢ Mission Control",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: For His Amusement, Heaven and Earth, His Final Act, Lofty Ambitions, The Splinter Within, The Stars in Their Eyes, To The Burning Shores",
+    "not enough to name one quest"
    ]
   },
   {
@@ -1270,10 +1440,13 @@
    "kind": "Burning Shores - Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: For His Amusement, Heaven and Earth, His Final Act, Lofty Ambitions, The Splinter Within, The Stars in Their Eyes, To The Burning Shores",
+    "not enough to name one quest"
    ]
   },
   {
@@ -1283,10 +1456,16 @@
    "kind": "Burning Shores - Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Stars in Their Eyes",
+    "section": null,
+    "how": "Play \"The Stars in Their Eyes\"; it is given during the quest."
+   },
    "cause": "quest_section",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by QuestSection, SequenceNetworkNodeGraphNode",
+    "game data: a section of The Stars in Their Eyes runs the grant itself"
    ]
   },
   {
@@ -1296,10 +1475,16 @@
    "kind": "Burning Shores - Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Stars in Their Eyes",
+    "section": null,
+    "how": "Play \"The Stars in Their Eyes\"; it is given during the quest."
+   },
    "cause": "quest_section",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by QuestSection, SequenceNetworkNodeGraphNode",
+    "game data: a section of The Stars in Their Eyes runs the grant itself"
    ]
   },
   {
@@ -1309,10 +1494,16 @@
    "kind": "Burning Shores - Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Stars in Their Eyes",
+    "section": "Go to the Ascension Hall",
+    "how": "Play \"The Stars in Their Eyes\"; it is given with the objective \"Go to the Ascension Hall\"."
+   },
    "cause": "quest_section",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by QuestSection, SequenceNetworkNodeGraphNode",
+    "game data: a section of The Stars in Their Eyes runs the grant itself"
    ]
   },
   {
@@ -1325,10 +1516,11 @@
     706.4,
     -4190.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1341,10 +1533,11 @@
     2389.6,
     -5654.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1357,10 +1550,11 @@
     2226.3,
     -5465.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1373,10 +1567,11 @@
     1725.4,
     -4431.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1389,10 +1584,11 @@
     2402.2,
     -5631.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1405,10 +1601,11 @@
     2182.3,
     -5674.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1418,10 +1615,13 @@
    "kind": "Burning Shores - Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "scene condition names (direction unreadable): Epilogue, His Final Act",
+    "not enough to name one quest"
    ]
   },
   {
@@ -1431,10 +1631,16 @@
    "kind": "Burning Shores - Quests",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "For His Amusement",
+    "section": null,
+    "how": "Play \"For His Amusement\"; it is given during the quest."
+   },
    "cause": "quest_section",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by QuestSection, SequenceNetworkNodeGraphNode",
+    "game data: a section of For His Amusement runs the grant itself"
    ]
   },
   {
@@ -1447,10 +1653,11 @@
     1627.7,
     -4452.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1463,10 +1670,11 @@
     1702.4,
     -4430.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1479,10 +1687,11 @@
     1684.3,
     -4419.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1492,10 +1701,12 @@
    "kind": "Burning Shores - Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by nothing readable",
+    "not enough to name one quest"
    ]
   },
   {
@@ -1508,10 +1719,11 @@
     1622.3,
     -4427.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1524,10 +1736,11 @@
     1681.9,
     -4426.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1540,10 +1753,11 @@
     2473.8,
     -5542.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1556,10 +1770,11 @@
     2422.6,
     -5657.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1569,10 +1784,13 @@
    "kind": "Burning Shores - Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Heaven and Earth",
+    "not enough to name one quest"
    ]
   },
   {
@@ -1585,10 +1803,11 @@
     2184.9,
     -5745.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1601,10 +1820,11 @@
     596.9,
     -4094.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores"
    ]
   },
   {
@@ -1617,10 +1837,11 @@
     2473.5,
     -5489.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1633,10 +1854,11 @@
     1468.5,
     -5522.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1649,10 +1871,11 @@
     1466.2,
     -5518.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1665,10 +1888,11 @@
     1866.7,
     -5107.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1681,10 +1905,11 @@
     771.5,
     -5279.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1697,10 +1922,11 @@
     1979.9,
     -4575.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1713,10 +1939,11 @@
     840.9,
     -5252.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1729,10 +1956,11 @@
     849.7,
     -5218.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1745,10 +1973,11 @@
     1535.6,
     -4138.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1761,10 +1990,11 @@
     817.6,
     -5301.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1777,10 +2007,11 @@
     813.0,
     -5391.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1793,10 +2024,11 @@
     1459.0,
     -4127.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores"
    ]
   },
   {
@@ -1809,10 +2041,11 @@
     1655.3,
     -5394.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores"
    ]
   },
   {
@@ -1825,10 +2058,11 @@
     1050.2,
     -4672.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names For His Amusement, Heaven and Earth, His Final Act, The Stars in Their Eyes, To The Burning Shores"
    ]
   },
   {
@@ -1841,10 +2075,11 @@
     1345.3,
     -5538.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1857,10 +2092,11 @@
     1391.5,
     -5579.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1873,10 +2109,11 @@
     1338.5,
     -5558.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1889,10 +2126,11 @@
     466.3,
     -5429.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1902,10 +2140,16 @@
    "kind": "Burning Shores - Side Quests",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Splinter Within",
+    "section": "Examine the Corpses",
+    "how": "Play \"The Splinter Within\"; it is given with the objective \"Examine the Corpses\"."
+   },
    "cause": "quest_section",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+    "no spawn placement; granted by a script owned by QuestSection",
+    "game data: a section of The Splinter Within runs the grant itself"
    ]
   },
   {
@@ -1918,10 +2162,11 @@
     455.1,
     -5392.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1934,10 +2179,12 @@
     742.6,
     -4524.9
    ],
+   "after": "In His Wake",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after In His Wake"
    ]
   },
   {
@@ -1950,10 +2197,11 @@
     901.2,
     -4387.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1966,10 +2214,11 @@
     421.6,
     -5644.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1982,10 +2231,11 @@
     1988.8,
     -5976.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -1998,10 +2248,11 @@
     570.3,
     -4709.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2014,10 +2265,11 @@
     1266.3,
     -4502.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2030,10 +2282,11 @@
     1275.9,
     -5230.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2046,10 +2299,11 @@
     1387.8,
     -5392.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2062,10 +2316,11 @@
     1168.7,
     -5541.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2078,10 +2333,11 @@
     1723.8,
     -5980.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2094,10 +2350,11 @@
     1417.7,
     -4839.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2110,10 +2367,11 @@
     2259.0,
     -4672.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2123,10 +2381,12 @@
    "kind": "Burning Shores - World",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "pickup_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by PickUpGraphComponentResource, Scene"
+    "no spawn placement; granted by a script owned by PickUpGraphComponentResource, Scene",
+    "not enough to name one quest"
    ]
   },
   {
@@ -2139,10 +2399,11 @@
     1539.6,
     -5214.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2155,10 +2416,11 @@
     1184.0,
     -5006.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2171,10 +2433,11 @@
     2161.4,
     -5629.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2187,10 +2450,11 @@
     439.7,
     -5958.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2203,10 +2467,11 @@
     21.0,
     -5198.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2219,10 +2484,11 @@
     478.9,
     -5006.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2235,10 +2501,11 @@
     1629.6,
     -4747.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2251,10 +2518,11 @@
     284.6,
     -6076.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2267,10 +2535,11 @@
     2076.7,
     -4754.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2283,10 +2552,11 @@
     2181.4,
     -4915.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2299,10 +2569,11 @@
     1921.2,
     -4827.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2315,10 +2586,11 @@
     1074.2,
     -4683.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2331,10 +2603,11 @@
     1517.7,
     -5289.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2347,10 +2620,11 @@
     1278.6,
     -5685.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2363,10 +2637,11 @@
     1052.3,
     -5029.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2379,10 +2654,11 @@
     1319.9,
     -5430.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2395,10 +2671,11 @@
     1733.1,
     -5067.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2411,10 +2688,11 @@
     656.2,
     -4237.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2427,10 +2705,11 @@
     2058.4,
     -4635.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2443,10 +2722,11 @@
     1000.4,
     -5889.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2459,10 +2739,11 @@
     410.8,
     -5989.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2475,10 +2756,11 @@
     979.0,
     -4288.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2491,10 +2773,11 @@
     1697.5,
     -4848.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2507,10 +2790,11 @@
     300.6,
     -5191.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2523,10 +2807,11 @@
     263.3,
     -5473.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2539,10 +2824,11 @@
     1445.9,
     -4488.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2555,10 +2841,11 @@
     416.5,
     -5406.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2571,10 +2858,11 @@
     1579.3,
     -5622.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2587,10 +2875,11 @@
     256.1,
     -4992.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2603,10 +2892,11 @@
     376.0,
     -5198.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2619,10 +2909,11 @@
     678.5,
     -4679.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2635,10 +2926,11 @@
     1808.5,
     -5193.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2651,10 +2943,11 @@
     1595.9,
     -6024.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -2664,10 +2957,16 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Seeds of the Past",
+    "section": null,
+    "how": "Belongs to \"Seeds of the Past\"; start and play that quest."
+   },
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "game data: the granting scene reads only this quest's state and its load condition names only this quest"
    ]
   },
   {
@@ -2677,10 +2976,17 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Cradle of Echoes",
+    "section": "Prepare for Battle / Kill the Specter",
+    "how": "Play \"Cradle of Echoes\"; it is given with the objective \"Prepare for Battle / Kill the Specter\"."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "save timeline: became collected within 158 s, in the same save step in which only sections of Cradle of Echoes were completed",
+    "the game data names no quest here; the proof is the save timeline"
    ]
   },
   {
@@ -2690,10 +2996,17 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Broken Sky",
+    "section": "Watch the Visions",
+    "how": "Play \"The Broken Sky\"; it is given with the objective \"Watch the Visions\"."
+   },
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "save timeline: became collected within 93 s, in the same save step in which only sections of The Broken Sky were completed",
+    "game data: the granting script or its scene refers to this quest"
    ]
   },
   {
@@ -2703,10 +3016,14 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "script reads state of: The Broken Sky, The Kulrut",
+    "scene condition names (direction unreadable): The Kulrut",
+    "not enough to name one quest"
    ]
   },
   {
@@ -2716,10 +3033,17 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Broken Sky",
+    "section": "Watch the Visions",
+    "how": "Play \"The Broken Sky\"; it is given with the objective \"Watch the Visions\"."
+   },
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "same granting scene as 'Colombia Drop', whose quest the save timeline shows",
+    "save timeline: collected while that section of The Broken Sky was active (completed later)"
    ]
   },
   {
@@ -2729,10 +3053,14 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "script reads state of: The Broken Sky, The Kulrut",
+    "scene condition names (direction unreadable): The Kulrut",
+    "not enough to name one quest"
    ]
   },
   {
@@ -2742,10 +3070,13 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "script reads state of: Death's Door",
+    "not enough to name one quest"
    ]
   },
   {
@@ -2755,10 +3086,16 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Forbidden Legacy",
+    "section": null,
+    "how": "Belongs to \"Forbidden Legacy\"; start and play that quest."
+   },
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "game data: readable condition: the granting scene exists only once this quest has started"
    ]
   },
   {
@@ -2768,10 +3105,16 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Belongs to \"Faro's Tomb\"; start and play that quest."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "game data: the granting scene reads only this quest's state and its load condition names only this quest"
    ]
   },
   {
@@ -2781,10 +3124,17 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Broken Sky",
+    "section": "Watch the Visions",
+    "how": "Play \"The Broken Sky\"; it is given with the objective \"Watch the Visions\"."
+   },
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "same granting scene as 'Colombia Drop', whose quest the save timeline shows",
+    "save timeline: collected while that section of The Broken Sky was active (completed later)"
    ]
   },
   {
@@ -2794,10 +3144,14 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "script reads state of: The Broken Sky, The Kulrut",
+    "scene condition names (direction unreadable): The Kulrut",
+    "not enough to name one quest"
    ]
   },
   {
@@ -2807,10 +3161,17 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Broken Sky",
+    "section": "Watch the Visions",
+    "how": "Play \"The Broken Sky\"; it is given with the objective \"Watch the Visions\"."
+   },
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "same granting scene as 'Colombia Drop', whose quest the save timeline shows",
+    "save timeline: collected while that section of The Broken Sky was active (completed later)"
    ]
   },
   {
@@ -2820,10 +3181,14 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "script reads state of: The Broken Sky, The Kulrut",
+    "scene condition names (direction unreadable): The Kulrut",
+    "not enough to name one quest"
    ]
   },
   {
@@ -2833,6 +3198,7 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": {
     "name": "Reach For The Stars",
     "section": null,
@@ -2840,7 +3206,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+    "game data and wiki: separate map region outside the playable map; wiki Reach For The Stars",
+    "no spawn placement; granted by a script owned by Scene"
    ]
   },
   {
@@ -2850,6 +3217,7 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": {
     "name": "Reach For The Stars",
     "section": null,
@@ -2857,7 +3225,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+    "game data and wiki: separate map region outside the playable map; wiki Reach For The Stars",
+    "no spawn placement; granted by a script owned by Scene"
    ]
   },
   {
@@ -2867,6 +3236,7 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": {
     "name": "Reach For The Stars",
     "section": null,
@@ -2874,7 +3244,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+    "game data and wiki: separate map region outside the playable map; wiki Reach For The Stars",
+    "no spawn placement; granted by a script owned by Scene"
    ]
   },
   {
@@ -2884,6 +3255,7 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": {
     "name": "Reach For The Stars",
     "section": null,
@@ -2891,7 +3263,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+    "game data and wiki: separate map region outside the playable map; wiki Reach For The Stars",
+    "no spawn placement; granted by a script owned by Scene"
    ]
   },
   {
@@ -2901,10 +3274,16 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Seeds of the Past",
+    "section": null,
+    "how": "Belongs to \"Seeds of the Past\"; start and play that quest."
+   },
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "game data: the granting scene reads only this quest's state and its load condition names only this quest"
    ]
   },
   {
@@ -2914,10 +3293,16 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Seeds of the Past",
+    "section": null,
+    "how": "Belongs to \"Seeds of the Past\"; start and play that quest."
+   },
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "game data: the granting scene reads only this quest's state and its load condition names only this quest"
    ]
   },
   {
@@ -2927,10 +3312,13 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkSequenceNode",
+    "script reads state of: Death's Door",
+    "not enough to name one quest"
    ]
   },
   {
@@ -2940,10 +3328,19 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Kulrut",
+    "section": "Talk to Dekka / Return to the Base",
+    "how": "Play \"The Kulrut\"; it is given with the objective \"Talk to Dekka / Return to the Base\"."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "save timeline: became collected within 246 s, in the same save step in which only sections of The Kulrut were completed",
+    "game data: the granting script or its scene refers to this quest",
+    "the granting scene reads only this quest's state and its load condition names only this quest",
+    "the granting scene reads only this quest's state and only this quest's sections act in it"
    ]
   },
   {
@@ -2956,10 +3353,12 @@
     1347.9,
     -768.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition opens (save timeline: sections completed before pickup)"
+    "game data: own spawn placement behind a graph condition",
+    "docs/MISSABLES.md, save timeline: the section the scene condition names was completed in the first save that has it collected (long save step, so weaker than 'completed before pickup')"
    ]
   },
   {
@@ -2969,6 +3368,7 @@
    "kind": "Hologram Datapoints",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": {
     "name": "Reach For The Stars",
     "section": null,
@@ -2976,7 +3376,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+    "game data and wiki: separate map region outside the playable map; wiki Reach For The Stars",
+    "no spawn placement; granted by a script owned by NodeGraphComponentResource, Scene"
    ]
   },
   {
@@ -2989,10 +3390,11 @@
     1127.8,
     -182.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3005,10 +3407,11 @@
     1118.0,
     -78.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -3021,10 +3424,11 @@
     1123.2,
     -105.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -3037,10 +3441,11 @@
     1136.4,
     -64.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -3053,10 +3458,11 @@
     1154.2,
     -107.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -3069,10 +3475,11 @@
     1106.6,
     -184.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3085,10 +3492,11 @@
     1131.0,
     -191.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3101,10 +3509,11 @@
     1127.9,
     -195.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3117,10 +3526,11 @@
     1132.4,
     -198.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3133,10 +3543,11 @@
     1128.9,
     -192.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3149,10 +3560,11 @@
     1129.0,
     -197.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3165,10 +3577,11 @@
     1111.0,
     -164.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -3178,10 +3591,14 @@
    "kind": "RCC",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Gemini, The Eye of the Earth",
+    "quest sections acting in the scene: Cradle of Echoes, Gemini, The Eye of the Earth",
+    "not enough to name one quest"
    ]
   },
   {
@@ -3191,10 +3608,13 @@
    "kind": "RCC",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Gemini",
+    "not enough to name one quest"
    ]
   },
   {
@@ -3207,10 +3627,11 @@
     1107.6,
     -169.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -3223,10 +3644,11 @@
     -4269.4,
     -1050.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3239,10 +3661,11 @@
     1375.6,
     403.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3255,10 +3678,11 @@
     -4270.8,
     -1053.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3271,10 +3695,11 @@
     -4275.0,
     -1047.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3287,10 +3712,11 @@
     1374.8,
     402.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3303,10 +3729,11 @@
     2552.3,
     -294.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3319,10 +3746,11 @@
     3424.6,
     317.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3332,10 +3760,17 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Alarm Antennas",
+    "section": null,
+    "how": "Complete the salvage contract \"Alarm Antennas\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it",
+    "save timeline: became collected in the save step in which that contract succeeded"
    ]
   },
   {
@@ -3345,10 +3780,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Ancient Relics",
+    "section": null,
+    "how": "Complete the salvage contract \"Ancient Relics\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3358,10 +3799,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Colleague and Key",
+    "section": null,
+    "how": "Complete the salvage contract \"Colleague and Key\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3371,10 +3818,17 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Convoy Ambush",
+    "section": null,
+    "how": "Complete the salvage contract \"Convoy Ambush\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it",
+    "save timeline: became collected in the save step in which that contract succeeded"
    ]
   },
   {
@@ -3384,10 +3838,17 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Elusive Fanghorn",
+    "section": null,
+    "how": "Complete the salvage contract \"Elusive Fanghorn\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it",
+    "save timeline: became collected in the save step in which that contract succeeded"
    ]
   },
   {
@@ -3397,10 +3858,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Lost Supplies",
+    "section": null,
+    "how": "Complete the salvage contract \"Lost Supplies\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3410,10 +3877,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Mine Launchers",
+    "section": null,
+    "how": "Complete the salvage contract \"Mine Launchers\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3423,10 +3896,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Missing Gear",
+    "section": null,
+    "how": "Complete the salvage contract \"Missing Gear\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3436,10 +3915,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Plowhorns and Plants",
+    "section": null,
+    "how": "Complete the salvage contract \"Plowhorns and Plants\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3449,10 +3934,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Pristine Bellowback",
+    "section": null,
+    "how": "Complete the salvage contract \"Pristine Bellowback\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3462,10 +3953,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Property Retrieval",
+    "section": null,
+    "how": "Complete the salvage contract \"Property Retrieval\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3475,10 +3972,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Ravager Cannon",
+    "section": null,
+    "how": "Complete the salvage contract \"Ravager Cannon\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3488,10 +3991,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Reinforced Components",
+    "section": null,
+    "how": "Complete the salvage contract \"Reinforced Components\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3501,10 +4010,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Rollerback Salvage",
+    "section": null,
+    "how": "Complete the salvage contract \"Rollerback Salvage\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3514,10 +4029,17 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Scavengers",
+    "section": null,
+    "how": "Complete the salvage contract \"Scavengers\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it",
+    "save timeline: became collected in the save step in which that contract succeeded"
    ]
   },
   {
@@ -3527,10 +4049,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Speedy Lancehorns",
+    "section": null,
+    "how": "Complete the salvage contract \"Speedy Lancehorns\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3540,10 +4068,16 @@
    "kind": "Salvage Contracts",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Underwater Salvage",
+    "section": null,
+    "how": "Complete the salvage contract \"Underwater Salvage\"."
+   },
    "cause": "contract",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "game data: a contract quest of the same name exists; the record belongs to it"
    ]
   },
   {
@@ -3556,10 +4090,11 @@
     1315.7,
     -1125.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3572,6 +4107,7 @@
     -1810.4,
     150.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -3588,10 +4124,11 @@
     -3871.6,
     -880.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3604,10 +4141,11 @@
     647.8,
     -423.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3620,10 +4158,11 @@
     -3851.6,
     -928.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3636,10 +4175,11 @@
     -1724.7,
     -443.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3652,10 +4192,11 @@
     3877.7,
     855.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3668,10 +4209,11 @@
     822.0,
     -872.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3684,10 +4226,11 @@
     2674.9,
     -194.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3700,10 +4243,11 @@
     -3881.2,
     -953.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3716,10 +4260,12 @@
     726.0,
     -1298.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -3732,10 +4278,11 @@
     -1266.7,
     -1517.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3748,10 +4295,11 @@
     -1465.4,
     -1962.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3764,10 +4312,11 @@
     -1462.1,
     -1954.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3780,10 +4329,12 @@
     705.7,
     -1355.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -3796,10 +4347,11 @@
     3530.9,
     720.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3812,10 +4364,11 @@
     2987.2,
     -4.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3828,10 +4381,11 @@
     2383.9,
     -1013.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3844,10 +4398,11 @@
     3467.2,
     618.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3860,10 +4415,11 @@
     1463.4,
     -940.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3876,10 +4432,12 @@
     1175.5,
     -1188.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: non-persistent streaming flag"
    ]
   },
   {
@@ -3892,10 +4450,11 @@
     3177.2,
     314.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3908,10 +4467,11 @@
     3422.3,
     529.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3924,10 +4484,11 @@
     3438.1,
     572.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3940,10 +4501,11 @@
     -535.5,
     623.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3956,10 +4518,11 @@
     95.8,
     -91.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3972,10 +4535,11 @@
     472.7,
     378.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -3988,10 +4552,11 @@
     -1313.3,
     555.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4004,10 +4569,11 @@
     3711.6,
     784.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4020,10 +4586,12 @@
     -626.9,
     -645.1
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4036,10 +4604,11 @@
     -1764.6,
     325.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4052,10 +4621,11 @@
     2685.7,
     -184.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4068,10 +4638,12 @@
     -607.8,
     -682.6
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4084,10 +4656,11 @@
     475.4,
     375.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4100,10 +4673,11 @@
     -2306.8,
     -1832.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4116,10 +4690,11 @@
     -2546.1,
     -847.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4132,10 +4707,11 @@
     229.1,
     -1029.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4148,10 +4724,11 @@
     -3882.6,
     -861.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4164,10 +4741,11 @@
     3071.0,
     204.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4180,10 +4758,12 @@
     -570.2,
     -725.9
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4196,10 +4776,12 @@
     -617.0,
     -683.6
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4212,10 +4794,12 @@
     -615.9,
     -634.0
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4228,10 +4812,12 @@
     -615.7,
     -659.8
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4244,10 +4830,12 @@
     -668.0,
     -715.0
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4260,10 +4848,12 @@
     -548.6,
     -682.9
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4276,10 +4866,12 @@
     -672.8,
     -747.4
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4292,10 +4884,12 @@
     -639.3,
     -674.1
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4308,10 +4902,12 @@
     -637.2,
     -714.6
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4324,10 +4920,12 @@
     -631.8,
     -668.3
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4340,10 +4938,12 @@
     -605.0,
     -755.0
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4356,10 +4956,12 @@
     -634.6,
     -746.4
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4372,10 +4974,12 @@
     -701.4,
     -706.9
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4388,10 +4992,12 @@
     -595.5,
     -616.9
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4404,10 +5010,12 @@
     -633.2,
     -617.0
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4420,10 +5028,12 @@
     -588.0,
     -713.2
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4436,10 +5046,12 @@
     -557.2,
     -688.9
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4452,10 +5064,12 @@
     -647.9,
     -712.9
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -4468,10 +5082,11 @@
     -2438.8,
     -179.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4484,10 +5099,11 @@
     1381.1,
     -1033.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4500,10 +5116,11 @@
     1372.9,
     -942.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4516,10 +5133,11 @@
     556.7,
     1114.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4532,10 +5150,12 @@
     268.5,
     -1864.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -4548,6 +5168,7 @@
     6348.6,
     -3140.9
    ],
+   "after": null,
    "quest": {
     "name": "Reach For The Stars",
     "section": null,
@@ -4555,7 +5176,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+    "game data and wiki: separate map region outside the playable map; wiki Reach For The Stars",
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4565,10 +5187,13 @@
    "kind": "Text Datapoints - Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Cradle of Echoes, Survey Drone Modules, Survey Drone: Isle of Spires, Survey Drone: No Man's Land, Survey Drone: Plainsong, Survey Drone: Stand of the Sentinels, Survey Drone: The Dry Yearn, Survey Drone: The Graypeak ...",
+    "not enough to name one quest"
    ]
   },
   {
@@ -4581,6 +5206,7 @@
     -4381.1,
     -799.7
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -4588,7 +5214,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -4601,10 +5227,12 @@
     -2461.0,
     -114.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition, wiki says it stays available"
+    "game data: own spawn placement behind a graph condition",
+    "wiki: stays available once open (the game data does not tell the direction)"
    ]
   },
   {
@@ -4617,6 +5245,7 @@
     -4235.2,
     -821.7
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -4624,7 +5253,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -4637,10 +5266,11 @@
     -2438.7,
     -307.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4653,10 +5283,12 @@
     379.5,
     -1604.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -4666,10 +5298,12 @@
    "kind": "Text Datapoints - Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "not enough to name one quest"
    ]
   },
   {
@@ -4679,14 +5313,17 @@
    "kind": "Text Datapoints - Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": {
     "name": "Reach For The Stars",
-    "section": null,
+    "section": "Examine the Console",
     "how": "Only during Reach For The Stars (launch facility)."
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+    "game data and wiki: separate map region outside the playable map; wiki Reach For The Stars",
+    "no spawn placement; granted by a script owned by QuestSection",
+    "game data: a section of Reach For The Stars runs the grant itself"
    ]
   },
   {
@@ -4699,10 +5336,11 @@
     1875.3,
     -910.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4715,10 +5353,12 @@
     365.1,
     -1909.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -4731,10 +5371,11 @@
     1316.2,
     -1038.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4747,10 +5388,11 @@
     -2330.2,
     -212.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names Seeds of the Past"
    ]
   },
   {
@@ -4763,10 +5405,11 @@
     -2477.3,
     -147.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names Seeds of the Past"
    ]
   },
   {
@@ -4779,10 +5422,11 @@
     524.6,
     1167.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4795,10 +5439,11 @@
     514.5,
     1152.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4811,6 +5456,7 @@
     -4417.5,
     -730.9
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -4818,7 +5464,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -4831,10 +5477,11 @@
     -2580.0,
     -2552.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -4844,10 +5491,17 @@
    "kind": "Text Datapoints - Quests",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Cradle of Echoes",
+    "section": "Investigate the Battlefield",
+    "how": "Play \"Cradle of Echoes\"; it is given with the objective \"Investigate the Battlefield\"."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "save timeline: became collected within 132 s, in the same save step in which only sections of Cradle of Echoes were completed",
+    "game data: the granting script or its scene refers to this quest"
    ]
   },
   {
@@ -4860,10 +5514,11 @@
     524.0,
     1198.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -4876,10 +5531,12 @@
     180.0,
     -1750.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -4892,10 +5549,11 @@
     -2590.8,
     -2531.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -4908,10 +5566,12 @@
     346.2,
     -1860.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)"
    ]
   },
   {
@@ -4924,6 +5584,7 @@
     -4377.0,
     -773.3
    ],
+   "after": null,
    "quest": {
     "name": "Faro's Tomb",
     "section": null,
@@ -4931,7 +5592,7 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+    "game data and wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
    ]
   },
   {
@@ -4941,10 +5602,17 @@
    "kind": "Text Datapoints - Quests",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Cradle of Echoes",
+    "section": "Investigate the Battlefield",
+    "how": "Play \"Cradle of Echoes\"; it is given with the objective \"Investigate the Battlefield\"."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "save timeline: became collected within 132 s, in the same save step in which only sections of Cradle of Echoes were completed",
+    "game data: the granting script or its scene refers to this quest"
    ]
   },
   {
@@ -4954,10 +5622,17 @@
    "kind": "Text Datapoints - Quests",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "Death's Door",
+    "section": null,
+    "how": "Belongs to \"Death's Door\"; start and play that quest."
+   },
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "game data: readable condition: the granting scene exists only once this quest has started",
+    "save timeline: sections of this quest were completed in the save step in which it was collected"
    ]
   },
   {
@@ -4967,10 +5642,15 @@
    "kind": "Text Datapoints - Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: Gemini, The Eye of the Earth",
+    "scene condition names (direction unreadable): The Dying Lands",
+    "quest sections acting in the scene: The Eye of the Earth",
+    "not enough to name one quest"
    ]
   },
   {
@@ -4980,13 +5660,16 @@
    "kind": "Text Datapoints - Quests",
    "group": "site",
    "pos": [
-    311.3,
-    -1798.4
+    304.2,
+    -1847.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: race-mode debug flag (set only by debug presets, never true in any save)",
+    "the game data places it 2 times; pos is the first placement"
    ]
   },
   {
@@ -4999,6 +5682,7 @@
     6732.1,
     -3000.9
    ],
+   "after": null,
    "quest": {
     "name": "Reach For The Stars",
     "section": null,
@@ -5006,7 +5690,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+    "game data and wiki: separate map region outside the playable map; wiki Reach For The Stars",
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5019,6 +5704,7 @@
     6237.2,
     -3062.4
    ],
+   "after": null,
    "quest": {
     "name": "Reach For The Stars",
     "section": null,
@@ -5026,7 +5712,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+    "game data and wiki: separate map region outside the playable map; wiki Reach For The Stars",
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5039,10 +5726,11 @@
     -2404.6,
     -168.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5055,6 +5743,7 @@
     -2403.4,
     -262.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -5071,10 +5760,11 @@
     -2520.2,
     -204.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5087,10 +5777,11 @@
     -2417.4,
     12.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names Seeds of the Past"
    ]
   },
   {
@@ -5103,10 +5794,11 @@
     375.1,
     -1875.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -5116,10 +5808,14 @@
    "kind": "Text Datapoints - Side Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "conversation",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+    "no spawn placement; granted by a script owned by Scene, SequenceNetworkNodeGraphNode",
+    "script reads state of: Breaking Even, The Burning Blooms",
+    "scene condition names (direction unreadable): Breaking Even",
+    "not enough to name one quest"
    ]
   },
   {
@@ -5132,10 +5828,11 @@
     216.2,
     -1794.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names Lofty Ambitions"
    ]
   },
   {
@@ -5145,10 +5842,16 @@
    "kind": "Text Datapoints - Side Quests",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Valley of the Fallen",
+    "section": "Override the Lure",
+    "how": "Play \"The Valley of the Fallen\"; it is given with the objective \"Override the Lure\"."
+   },
    "cause": "quest_section",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+    "no spawn placement; granted by a script owned by QuestSection",
+    "game data: a section of The Valley of the Fallen runs the grant itself"
    ]
   },
   {
@@ -5158,10 +5861,16 @@
    "kind": "Text Datapoints - Side Quests",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Valley of the Fallen",
+    "section": "Override the Lure",
+    "how": "Play \"The Valley of the Fallen\"; it is given with the objective \"Override the Lure\"."
+   },
    "cause": "quest_section",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+    "no spawn placement; granted by a script owned by QuestSection",
+    "game data: a section of The Valley of the Fallen runs the grant itself"
    ]
   },
   {
@@ -5171,10 +5880,16 @@
    "kind": "Text Datapoints - Side Quests",
    "group": "quest",
    "pos": null,
-   "quest": null,
+   "after": null,
+   "quest": {
+    "name": "The Valley of the Fallen",
+    "section": "Override the Lure",
+    "how": "Play \"The Valley of the Fallen\"; it is given with the objective \"Override the Lure\"."
+   },
    "cause": "quest_section",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+    "no spawn placement; granted by a script owned by QuestSection",
+    "game data: a section of The Valley of the Fallen runs the grant itself"
    ]
   },
   {
@@ -5187,10 +5902,11 @@
     3386.3,
     -347.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names Shadow from the Past"
    ]
   },
   {
@@ -5203,10 +5919,11 @@
     2397.6,
     -565.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5219,6 +5936,7 @@
     -1722.4,
     145.7
    ],
+   "after": null,
    "quest": {
     "name": "A Soldier's March",
     "section": null,
@@ -5226,7 +5944,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "wiki: wiki A Soldier's March, Missable; no condition in the game data"
+    "wiki only: wiki A Soldier's March, Missable; no condition in the game data",
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5239,6 +5958,7 @@
     -1664.2,
     9.0
    ],
+   "after": null,
    "quest": {
     "name": "A Soldier's March",
     "section": null,
@@ -5246,7 +5966,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "wiki: wiki A Soldier's March, Missable; no condition in the game data"
+    "wiki only: wiki A Soldier's March, Missable; no condition in the game data",
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5259,6 +5980,7 @@
     -1575.6,
     35.6
    ],
+   "after": null,
    "quest": {
     "name": "A Soldier's March",
     "section": null,
@@ -5266,7 +5988,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "wiki: wiki A Soldier's March, Missable; no condition in the game data"
+    "wiki only: wiki A Soldier's March, Missable; no condition in the game data",
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5276,10 +5999,13 @@
    "kind": "Text Datapoints - Side Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: The Blood Choke",
+    "not enough to name one quest"
    ]
   },
   {
@@ -5292,10 +6018,11 @@
     203.8,
     -1809.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names Lofty Ambitions"
    ]
   },
   {
@@ -5308,6 +6035,7 @@
     354.5,
     -1925.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
@@ -5324,10 +6052,13 @@
     3512.6,
     610.8
    ],
+   "after": "The Bristlebacks + The Twilight Path",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition, wiki says it stays available"
+    "game data: own spawn placement behind a graph condition",
+    "docs/MISSABLES.md: the readable spawn condition opens after two quests; the additional scene graph condition naming one of them is not readable",
+    "readable spawn condition: opens after The Bristlebacks + The Twilight Path"
    ]
   },
   {
@@ -5340,10 +6071,11 @@
     -4136.3,
     -998.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5356,10 +6088,11 @@
     353.4,
     -1809.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition with unreadable direction"
+    "placed spawn; graph condition with unreadable direction: names <main quest progress>"
    ]
   },
   {
@@ -5372,10 +6105,11 @@
     887.4,
     -1171.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5385,10 +6119,14 @@
    "kind": "Text Datapoints - Side Quests",
    "group": "quest",
    "pos": null,
+   "after": null,
    "quest": null,
    "cause": "scene_script",
    "evidence": [
-    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+    "no spawn placement; granted by a script owned by Scene",
+    "script reads state of: The Bristlebacks, To The Brink",
+    "quest sections acting in the scene: The Bristlebacks",
+    "not enough to name one quest"
    ]
   },
   {
@@ -5401,10 +6139,12 @@
     1251.8,
     -1164.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+    "game data: own spawn placement",
+    "closing-looking condition refuted: non-persistent streaming flag"
    ]
   },
   {
@@ -5417,10 +6157,11 @@
     -4129.1,
     -1007.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5433,10 +6174,12 @@
     3422.4,
     605.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; graph condition, wiki says it stays available"
+    "game data: own spawn placement behind a graph condition",
+    "wiki: stays available once open (the game data does not tell the direction)"
    ]
   },
   {
@@ -5449,10 +6192,11 @@
     -4706.9,
     -519.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5465,10 +6209,11 @@
     194.1,
     -2012.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5481,10 +6226,11 @@
     90.5,
     -115.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5497,10 +6243,12 @@
     -661.5,
     -620.8
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -5513,10 +6261,11 @@
     -1411.4,
     419.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5529,10 +6278,11 @@
     -2041.9,
     -551.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5545,10 +6295,11 @@
     106.6,
     -1559.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5561,10 +6312,11 @@
     2395.9,
     -210.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5577,10 +6329,11 @@
     235.8,
     -1364.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5593,10 +6346,11 @@
     181.2,
     -1753.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5609,10 +6363,11 @@
     -4526.7,
     -810.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5625,10 +6380,11 @@
     -3946.8,
     -1238.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5641,10 +6397,11 @@
     1844.0,
     -792.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5657,6 +6414,7 @@
     -2225.4,
     -1386.5
    ],
+   "after": null,
    "quest": {
     "name": "Need to Know",
     "section": null,
@@ -5664,7 +6422,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "wiki: wiki Need to Know, Missable; no condition in the game data"
+    "wiki only: wiki Need to Know, Missable; no condition in the game data",
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5677,10 +6436,11 @@
     341.5,
     -1841.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5693,10 +6453,11 @@
     -1356.2,
     -358.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5709,10 +6470,11 @@
     -595.7,
     1007.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5725,10 +6487,12 @@
     -673.0,
     -597.8
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -5741,10 +6505,11 @@
     -4417.7,
     -1340.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5757,10 +6522,11 @@
     -4564.4,
     -1358.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5773,10 +6539,11 @@
     -4020.7,
     -908.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5789,10 +6556,11 @@
     -4795.9,
     -671.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5805,10 +6573,11 @@
     -1714.2,
     295.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5821,10 +6590,11 @@
     193.3,
     -1500.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5837,10 +6607,11 @@
     -100.9,
     -585.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5853,10 +6624,11 @@
     2100.8,
     -170.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5869,10 +6641,11 @@
     2002.4,
     -273.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5885,10 +6658,11 @@
     -4203.9,
     -1274.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5901,10 +6675,11 @@
     -4257.7,
     -673.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5917,10 +6692,11 @@
     339.0,
     -1772.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5933,10 +6709,11 @@
     -382.7,
     1158.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5949,10 +6726,11 @@
     194.2,
     -1927.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5965,10 +6743,11 @@
     117.9,
     -1703.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5981,10 +6760,11 @@
     368.2,
     -1751.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -5997,10 +6777,11 @@
     -1624.8,
     -1556.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6013,10 +6794,11 @@
     1944.1,
     -3.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6029,10 +6811,11 @@
     -177.7,
     467.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6045,10 +6828,11 @@
     -1468.9,
     -59.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6061,10 +6845,11 @@
     -597.6,
     -12.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6077,10 +6862,11 @@
     220.5,
     -1610.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6093,10 +6879,11 @@
     -4457.7,
     -445.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6109,10 +6896,11 @@
     -4177.8,
     -273.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6125,10 +6913,11 @@
     420.1,
     -1529.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6141,10 +6930,11 @@
     1456.5,
     -17.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6157,10 +6947,11 @@
     319.8,
     -1678.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6173,10 +6964,11 @@
     372.1,
     539.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6189,10 +6981,11 @@
     -4653.6,
     -848.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6205,10 +6998,11 @@
     -1762.7,
     -737.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6221,10 +7015,12 @@
     -667.5,
     -667.9
    ],
+   "after": "The Kulrut",
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up",
+    "readable spawn condition: opens after The Kulrut"
    ]
   },
   {
@@ -6237,10 +7033,11 @@
     -4206.3,
     -976.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6253,10 +7050,11 @@
     347.0,
     -1568.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6269,10 +7067,11 @@
     1419.2,
     510.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6285,10 +7084,11 @@
     -3001.4,
     -1945.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6301,10 +7101,11 @@
     -4034.8,
     -896.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6317,10 +7118,11 @@
     -1688.1,
     -1938.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6333,6 +7135,7 @@
     356.2,
     -780.4
    ],
+   "after": null,
    "quest": {
     "name": "Rebel Camp: The Hive",
     "section": null,
@@ -6340,7 +7143,8 @@
    },
    "cause": "quest_window",
    "evidence": [
-    "wiki: wiki Rebel Camp: The Hive, Missable; no condition in the game data"
+    "wiki only: wiki Rebel Camp: The Hive, Missable; no condition in the game data",
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6353,10 +7157,11 @@
     2696.4,
     -426.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6369,10 +7174,11 @@
     3252.3,
     -260.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6385,10 +7191,11 @@
     389.7,
     561.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6401,10 +7208,11 @@
     102.8,
     -72.5
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6417,10 +7225,11 @@
     -4393.4,
     -1053.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6433,10 +7242,11 @@
     314.0,
     -1510.0
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6449,10 +7259,11 @@
     -98.7,
     -933.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6465,10 +7276,11 @@
     -3838.0,
     -652.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6481,10 +7293,11 @@
     -4136.3,
     -623.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6497,10 +7310,11 @@
     -1195.5,
     -172.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6513,10 +7327,11 @@
     833.2,
     -332.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6529,10 +7344,11 @@
     -4726.1,
     -1098.4
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6545,10 +7361,11 @@
     1061.5,
     334.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6561,10 +7378,11 @@
     -4402.9,
     -631.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6577,10 +7395,11 @@
     -2538.2,
     297.9
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6593,10 +7412,11 @@
     -3671.1,
     -1570.8
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6609,10 +7429,11 @@
     -4090.9,
     -1104.7
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6625,10 +7446,11 @@
     -4701.9,
     -1372.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6641,10 +7463,11 @@
     -1103.4,
     -1821.1
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6657,10 +7480,11 @@
     205.8,
     -1848.3
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6673,10 +7497,11 @@
     2476.0,
     -358.6
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   },
   {
@@ -6689,10 +7514,11 @@
     2101.4,
     -171.2
    ],
+   "after": null,
    "quest": null,
    "cause": null,
    "evidence": [
-    "placed spawn; no closing scene/spawn condition"
+    "game data: own spawn placement; no closing scene or spawn condition on the way up"
    ]
   }
  ]

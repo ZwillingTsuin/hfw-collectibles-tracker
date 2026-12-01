@@ -4,6 +4,7 @@ settings.json
 settings.tmp
 *.dat
 cache/
-tiles/
+map/extra/
+dist/
 .claude/
 *.log

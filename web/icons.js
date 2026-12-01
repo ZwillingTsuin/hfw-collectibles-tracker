@@ -1,5 +1,10 @@
 // Own line icons, 24 x 24, drawn for this tool.
 const P = {
+  download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
+  fog: '<path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 11 3.5 3.5 0 0 0 7 18Z"/>',
+  campfire: '<path d="M12 3c1 3.500 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2.300 2 2.500C11 8 11 5.500 12 3Z"/><path d="M5 21h14"/>',
+  settlement: '<path d="M3 20 12 5l9 15Z"/><path d="M9.500 20 12 14l2.500 6M10.500 3l3 4M13.500 3l-3 4"/>',
   logo: '<path d="M12 3 21 12 12 21 3 12Z"/><path d="M12 9 15 12 12 15 9 12Z"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><path d="M4 20 20 4"/>',

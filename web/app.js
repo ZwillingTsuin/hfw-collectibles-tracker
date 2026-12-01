@@ -9,14 +9,17 @@ for (const el of document.querySelectorAll("[data-icon]")) el.insertAdjacentHTML
 
 // per-viewer conveniences only; the page works without storage
 const store = {
-  get(key, fallback) { try { return JSON.parse(localStorage.getItem("hfwdpm." + key)) ?? fallback; } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem("hfwdpm." + key, JSON.stringify(value)); } catch { /* private window */ } },
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem("hfwdt." + key)) ?? fallback; } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem("hfwdt." + key, JSON.stringify(value)); } catch { /* private window */ } },
 };
 const ui = {
   names: store.get("names", false),          // names of missing datapoints (spoilers), hidden by default
   collected: store.get("collected", true),
   off: new Set(store.get("off", [])),        // switched-off kinds
   tab: store.get("tab", "quests"),
+  campfires: store.get("campfires", true),
+  settlements: store.get("settlements", true),
+  fog: store.get("fog", false),              // "where you have been", over the map
 };
 let S = null;                // last state from the server
 const shownUnclear = new Set();
@@ -25,6 +28,7 @@ const shownUnclear = new Set();
 // Tiles at zoom 9: px = (x + 5632) * 8, py = (9216 - y) * 8, so one Leaflet unit (512 px) is 64 m.
 const L = window.L;
 let map = null, markerLayer = null, unclearLayer = null, player = null, tiles = null, fog = null;
+const placeLayers = {};
 const markers = new Map();
 const toLatLng = (x, y) => L.latLng((y - 9216) / 64, (x + 5632) / 64);
 const TILE_BOUNDS = [[-256, 0], [-48, 208]];
@@ -33,36 +37,54 @@ function initMap() {
   map = L.map("map", { crs: L.CRS.Simple, attributionControl: false, zoomSnap: 0.5, wheelPxPerZoomLevel: 90,
     minZoom: 1.5, maxZoom: 10, maxBoundsViscosity: 0.8, zoomControl: false });
   L.control.zoom({ position: "bottomright" }).addTo(map);
-  map.createPane("fog").style.zIndex = 250;
+  const fogPane = map.createPane("fog");
+  fogPane.style.zIndex = 250; // above the tiles, below every marker
+  fogPane.style.pointerEvents = "none";
   markerLayer = L.layerGroup().addTo(map);
   unclearLayer = L.layerGroup().addTo(map);
   map.setMaxBounds(L.latLngBounds(TILE_BOUNDS).pad(0.4));
   map.fitBounds(TILE_BOUNDS);
-  const far = () => $("#mapwrap").classList.toggle("far", map.getZoom() < 4);
+  const far = () => {
+    $("#mapwrap").classList.toggle("far", map.getZoom() < 4);
+    $("#mapwrap").classList.toggle("overview", map.getZoom() < 4.5); // like the game: no campfires on the overview
+  };
   map.on("zoomend", far);
   far();
 }
 
 let fitted = false;
 function drawBase() {
-  if (S.tiles) {
-    fog?.remove();
-    fog = null;
-    if (!tiles || tiles.key !== S.tiles_dir) {
-      tiles?.remove();
-      tiles = L.tileLayer("/tiles/{z}/{x}/{y}.png", { minZoom: 1.5, minNativeZoom: 2, maxNativeZoom: 9, maxZoom: 10,
-        bounds: TILE_BOUNDS, noWrap: true, keepBuffer: 4,
-        errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" }).addTo(map); // empty tiles are not on disk
-      tiles.key = S.tiles_dir;
-    }
-  } else {
+  // zoom 0-6 ship with the app, packs add more; above the highest installed level Leaflet scales it up
+  const native = S.map.max_native;
+  if (!tiles || tiles.native !== native) {
     tiles?.remove();
-    tiles = null;
+    tiles = L.tileLayer("/tiles/{z}/{x}/{y}.png", { minZoom: 1.5, maxNativeZoom: native, maxZoom: 10,
+      bounds: TILE_BOUNDS, noWrap: true, keepBuffer: 4,
+      errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" }).addTo(map); // empty tiles are not on disk
+    tiles.native = native;
+  }
+  const key = ui.fog && S.fog ? JSON.stringify(S.save) : "";
+  if (fog?.key !== key) {
     fog?.remove();
-    fog = null;
     // the fog image: 256 px, 64 m per pixel, top-left = world (-8192, 8192)
-    if (S.fog) fog = L.imageOverlay(`/api/fog.png?v=${S.version}`, L.latLngBounds(toLatLng(-8192, -8192), toLatLng(8192, 8192)),
-      { pane: "fog", interactive: false, className: "fogimg" }).addTo(map);
+    fog = key ? L.imageOverlay(`/api/fog.png?v=${S.version}`, L.latLngBounds(toLatLng(-8192, -8192), toLatLng(8192, 8192)),
+      { pane: "fog", interactive: false }).addTo(map) : null;
+    if (fog) fog.key = key;
+  }
+}
+
+// campfires and settlements: orientation only, quieter than datapoints and underneath them
+function drawPlaces() {
+  for (const kind of ["campfire", "settlement"]) {
+    if (!placeLayers[kind]) {
+      placeLayers[kind] = L.layerGroup((S.places || []).filter((p) => p.kind === kind).map((p) => {
+        const size = kind === "campfire" ? 19 : 22;
+        const m = L.marker(toLatLng(...p.pos), { zIndexOffset: -1000, keyboard: false,
+          icon: L.divIcon({ className: `pin-box place ${kind}`, html: `<div class="pin">${icon(kind)}</div>`, iconSize: [size, size] }) });
+        return m.bindTooltip(esc(p.name || "Campfire"), { direction: "top", offset: [0, -8] });
+      }));
+    }
+    placeLayers[kind][ui[kind + "s"] ? "addTo" : "remove"](map);
   }
 }
 
@@ -138,6 +160,8 @@ function drawFilters() {
   const groups = [["site", "Map spots", "pin", "Datapoints with a confirmed place: these are on the map"],
     ["quest", "From quests", "flag", "They arrive with a quest: listed, not on the map"],
     ["unclear", "Unclear", "unclear", "Place not confirmed: listed, shown on the map only on demand"]];
+  const layers = [["campfires", "campfire", "Campfires"], ["settlements", "settlement", "Settlements"],
+    ["fog", "fog", "Where you have been"]];
   let html = `<div class="groups">${groups.map(([g, name, ic, tip]) => {
     const [have, total] = S.save ? S.counts[g] || [0, 0] : ["–", S.counts[g]?.[1] ?? 0];
     return `<div class="stat" title="${esc(tip)}">${icon(ic)}<span>${name}</span><b>${have} / ${total}</b>
@@ -150,6 +174,9 @@ function drawFilters() {
       `<button class="kind" data-kind="${esc(k)}" aria-pressed="${!ui.off.has(k)}">${icon(kindIcon(k))}<span>${esc(shortKind(k))}</span><b>${
         S.save ? count(kinds.get(k)) : kinds.get(k).length}</b></button>`).join("")}</section>`;
   }
+  html += `<section><h3>Map</h3>${layers.map(([key, ic, name]) =>
+    `<button class="kind quiet" data-layer="${key}" aria-pressed="${ui[key]}"${key === "fog" ? ' title="Darkens what your save has not uncovered (fog of war)"' : ""}>${
+      icon(ic)}<span>${name}</span></button>`).join("")}</section>`;
   html += `<div class="legend"><span><i class="pin miss"></i>Missing</span><span><i class="pin have"></i>Collected</span><span><i class="pin doubt">?</i>Unclear</span></div>`;
   if (S.draft) html += `<p class="fine">Datapoint list: draft${S.game_version ? ", game " + esc(S.game_version) : ""}.</p>`;
   $("#filters").innerHTML = html;
@@ -217,10 +244,48 @@ function drawSource() {
   $("#source-now").textContent = S.source ? `Open: ${S.source}`
     : S.default_exists ? `Default folder: ${S.default_dir}` : "The default save folder was not found. Choose your folder.";
   $("#s-default").disabled = !S.default_exists;
-  $("#tiles-now").textContent = S.tiles_dir
-    ? (S.tiles ? `Using tiles from ${S.tiles_dir}` : `No tiles found in ${S.tiles_dir}`)
-    : "Without tiles, the background is your save's own fog-of-war image.";
-  $("#t-clear").disabled = !S.tiles_dir;
+}
+
+const size = (bytes) => (bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : `${Math.round(bytes / 1e6)} MB`);
+let packsDrawn = "";
+function drawPacks() {
+  const { rows, busy } = S.map;
+  const btn = (action, level, ic, text, title, off) =>
+    `<button class="btn small" data-pack="${action}" data-level="${level}" title="${esc(title)}"${off ? " disabled" : ""}>${icon(ic)}${text}</button>`;
+  const html = rows.map((r, i) => {
+    // what a download fetches: this level plus the missing ones below it
+    const fetch = rows.slice(1, i + 1).filter((x) => !x.installed).reduce((n, x) => n + x.bytes, 0);
+    let right;
+    if (r.job) {
+      const pct = Math.floor((100 * r.job.done) / Math.max(1, r.job.total));
+      right = `<span class="job">${r.job.step} ${pct} %</span>${btn("cancel", r.level, "close", "Cancel", "Stop the download")}`;
+    } else if (r.queued) right = '<span class="job">Waiting</span>';
+    else if (r.included) right = `<span class="have-it">${icon("check")}Included</span>`;
+    else if (r.installed) {
+      const above = rows.slice(i + 1).some((x) => x.installed);
+      right = `<span class="have-it">${icon("check")}Installed</span>${btn("remove", r.level, "trash", "Remove",
+        above ? "Also removes the levels above it" : "Delete this level from your disk", busy)}`;
+    } else right = btn("download", r.level, "download", "Download", `Downloads ${size(fetch)}`, busy);
+    const note = r.installed || r.included ? `${size(r.disk || r.bytes)} on disk` : fetch > r.bytes ? `${size(fetch)} with the level below` : size(r.bytes);
+    return `<li><div><b>${esc(r.name)}</b><small>${note}</small></div>${right}${r.error ? `<p class="error">${esc(r.error)}</p>` : ""}</li>`;
+  }).join("");
+  if (html !== packsDrawn) $("#packs").innerHTML = packsDrawn = html; // unchanged rows keep hover and focus
+}
+
+let watching = false;
+async function watchPacks() { // while a download runs, ask for its progress
+  if (watching) return;
+  watching = true;
+  try {
+    while (S.map.busy) {
+      await new Promise((done) => setTimeout(done, 500));
+      const r = await fetch("/api/packs");
+      if (r.ok) S.map = await r.json();
+      drawPacks();
+    }
+    drawBase();
+  } catch { /* the long poll reports a stopped server */ }
+  watching = false;
 }
 
 function render() {
@@ -228,8 +293,11 @@ function render() {
   drawFilters();
   drawLists();
   drawSource();
+  drawPacks();
+  if (S.map.busy) watchPacks();
   if (map) {
     drawBase();
+    drawPlaces();
     drawMarkers();
     drawUnclear();
     drawPlayer();
@@ -301,8 +369,10 @@ async function act(url, body, closes = true) {
 $("#s-default").onclick = () => act("/api/source", { path: "" });
 $("#s-folder").onclick = () => act("/api/pick", { what: "folder" });
 $("#s-file").onclick = () => act("/api/pick", { what: "file" });
-$("#t-pick").onclick = () => act("/api/pick", { what: "tiles" }, false);
-$("#t-clear").onclick = () => act("/api/tiles", { path: "" }, false);
+$("#packs").onclick = (e) => {
+  const b = e.target.closest("[data-pack]");
+  if (b) act(`/api/packs/${b.dataset.pack}`, { level: Number(b.dataset.level) }, false);
+};
 $("#s-form").onsubmit = (e) => {
   e.preventDefault();
   const path = $("#s-path").value.trim().replace(/^"|"$/g, "");
@@ -315,6 +385,11 @@ $("#b-player").onclick = () => player && map.flyTo(player.getLatLng(), Math.max(
 
 const saveOff = () => { store.set("off", [...ui.off]); render(); };
 $("#filters").onclick = (e) => {
+  const layer = e.target.closest("[data-layer]")?.dataset.layer;
+  if (layer) {
+    store.set(layer, (ui[layer] = !ui[layer]));
+    return render();
+  }
   const kind = e.target.closest("[data-kind]")?.dataset.kind;
   if (kind) {
     if (!ui.off.delete(kind)) ui.off.add(kind);
