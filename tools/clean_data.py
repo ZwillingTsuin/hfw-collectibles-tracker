@@ -80,7 +80,10 @@ def main():
         sys.exit(__doc__)
     source = Path(sys.argv[1]) if len(sys.argv) == 2 else OUT
     data = clean(json.loads(source.read_text(encoding="utf-8-sig")))
-    OUT.write_text(dump(data), encoding="utf-8", newline="\n")
+    text = dump(data)
+    if "gamehub" in text.lower():     # the private working tool's name must not ship
+        sys.exit("the shipped list still names GameHub: add own wording in clean()")
+    OUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"{len(data['items'])} items -> data/collectables.json")
 
 
