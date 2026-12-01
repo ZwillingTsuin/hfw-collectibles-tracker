@@ -17,21 +17,24 @@ Prototype. The only thing you give it is a save file or your save folder.
   drawn differently and marked as unconfirmed.
 - Only things with a confirmed place become map spots. The server enforces this: it never sends a position for a
   quest item.
-- One row per type, each click shows or hides it: **Datapoints** (expands to base game and Burning Shores
-  categories), black boxes, vista points, survey drones, signal lenses, ornaments, war totems, aerial captures,
+- One row per type, each click shows or hides it: **Datapoints** (the row switches all of them, the arrow opens the
+  base game and Burning Shores categories), black boxes, vista points, survey drones, signal lenses, ornaments, war totems, aerial captures,
   Pangea figurines, Delvers' trinkets, sunken barriers, metal flowers, firegleam, Greenshine and Brimshine.
   Greenshine and Brimshine start switched off.
-- Counters "done / total" for map spots, quests, each type, and in the top bar everything plus datapoints.
+- Counters "done / total" for map spots, quests, each type, and in the top bar everything together.
+- A quest card shows the name and the quest; click it for the hint, the quest section and the category.
 
 ### What the save can and cannot tell
 
 An item is ticked by a fact in the save, by a finished quest, or by an emptied loot container.
 
-- **Not tracked:** the save does not record sunken barriers, metal flowers and firegleam, so they can never be
-  ticked. Their rows show only how many there are, with a "not tracked" mark, and they are left out of the counters.
-- **Aerial captures** and **Pangea figurines** are counted from the save (6 and 5, shown as "x / y tracked"), but
-  the save does not tell what is at most (aerial) or any (Pangea) of their map spots.
-- Spots that cannot be ticked have their own plain marker with the same mark, and their popup says so.
+- **Not tracked:** where no map spot of a type can ever be ticked (sunken barriers, metal flowers, firegleam,
+  Pangea figurines), its row shows only how many there are, with a "not tracked" mark. Barriers, flowers and
+  firegleam are left out of the counters. The save does count the 5 Pangea figurines, so they are part of the total
+  in the top bar, but it does not tell which spot is which.
+- **Aerial captures** are partly tracked: the row counts the 6 the save can tell about; 8 of the 12 map spots
+  cannot be ticked.
+- Spots that cannot be ticked have a plain marker (no glow, no check mark), and their popup says so.
 
 - Campfires and settlements for orientation, and an optional "where you have been" layer made from your save's
   fog of war. All three can be switched off.

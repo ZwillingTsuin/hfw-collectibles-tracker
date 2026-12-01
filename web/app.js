@@ -2,6 +2,8 @@ import { icon, typeIcon, hasGameIcon, useGameIcons } from "./icons.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// the game writes a company name as "Heaven<sup>¢</sup>"; the list carries it without markup
+const rich = (s) => esc(s).replace(/¢/g, "<sup>¢</sup>");
 const BS = "Burning Shores - ";
 const shortKind = (k) => k.replace(BS, "").replace("Text Datapoints - ", "Text: ").replace(" Datapoints", "");
 
@@ -105,13 +107,12 @@ const NOT_RECORDED = "Your save does not record these, so they cannot be ticked"
 // for types that are counted from the save although (some of) their map spots cannot be ticked
 const unknown = (d) => (typeOf(d.type)?.extra ? "Your save does not record what is at this spot, so it cannot be ticked" : NOT_RECORDED);
 const status = (d) => (!d.readable ? unknown(d) : d.collected ? "Collected" : "Missing");
-const badge = () => `<b>${icon("untracked")}</b>`;
 
 function pinIcon(d) {
   const game = hasGameIcon(d.type); // the symbols have air around them, so their box is larger
   if (!d.readable) { // neither missing nor collected: the save cannot tell
     return L.divIcon({ className: "pin-box", iconSize: game ? [36, 36] : [24, 24],
-      html: `<div class="pin ${game ? "game " : ""}untracked">${typeIcon(d.type)}${badge()}</div>` });
+      html: `<div class="pin ${game ? "game " : ""}untracked">${typeIcon(d.type)}</div>` });
   }
   if (d.collected) {
     return L.divIcon({ className: "pin-box", iconSize: game ? [34, 34] : [18, 18],
@@ -122,7 +123,7 @@ function pinIcon(d) {
 }
 
 const popup = (d, text) => `<div class="mp-h">${typeIcon(d.type)}<span>${esc(label(d))}</span></div>
-  <div class="mp-n">${esc(category(d))}\n${esc(text)}</div>`;
+  <div class="mp-n">${rich(category(d))}\n${esc(text)}</div>`;
 
 function drawMarkers() {
   // the server only ever sends markers for items of group "site"
@@ -181,32 +182,37 @@ const all = () => [...S.markers, ...S.quests, ...S.unclear];
 const datapoints = () => all().filter((d) => typeOf(d.type)?.group === "datapoints");
 const tally = (done, total) => (S.save ? `${done} / ${total}` : total);
 
-// one clickable row: icon, name, done / total. A "not tracked" mark says why something can never be ticked.
-function row(key, iconHtml, name, text, tip = "") {
-  const mark = tip ? `<i class="nt" role="img" aria-label="${esc(tip)}">${icon("untracked")}</i>` : "";
-  return `<button class="kind" data-row="${esc(key)}" aria-pressed="${!ui.off.has(key)}"${tip ? ` title="${esc(tip)}"` : ""}>${
-    iconHtml}<span>${esc(name)}</span>${mark}<b>${text}</b></button>`;
+// one clickable row: icon, name, done / total. Only a type the save cannot tick at all carries the "not tracked" mark.
+function row(key, iconHtml, name, text, { tip = "", mark = false, cls = "" } = {}) {
+  const sign = mark ? `<i class="nt" role="img" aria-label="Not tracked">${icon("untracked")}</i>` : "";
+  return `<button class="kind ${cls}" data-row="${esc(key)}" aria-pressed="${!ui.off.has(key)}"${tip ? ` title="${esc(tip)}"` : ""}>${
+    iconHtml}<span>${rich(name)}</span>${sign}<b>${text}</b></button>`;
 }
 
 function typeRow(t) {
-  const key = "type:" + t.id;
-  if (!t.readable) return row(key, typeIcon(t.id), t.title, t.items, NOT_RECORDED); // only how many there are
+  const key = "type:" + t.id, cls = "boxed";
   const spots = all().filter((d) => d.type === t.id);
   const blind = spots.filter((d) => !d.readable).length;
-  if (!blind) return row(key, typeIcon(t.id), t.title, tally(t.done, t.total));
-  return row(key, typeIcon(t.id), t.title, `${tally(t.done, t.total)} <small>tracked</small>`,
-    `The ${t.total} in this count are read from your save. ${
-    blind === spots.length ? `None of the ${blind} map spots can be ticked` : `${blind} of the ${spots.length} map spots cannot be ticked`
-    }: your save does not record what is there`);
+  if (spots.length && blind === spots.length) { // none of its spots can ever be ticked: only how many there are
+    const counted = t.total ? `. The ${t.total} you can collect are counted in the total at the top${
+      S.save ? ` (${t.done} of ${t.total})` : ""}, but the save does not tell which spot is which` : "";
+    return row(key, typeIcon(t.id), t.title, t.items, { tip: NOT_RECORDED + counted, mark: true, cls });
+  }
+  const tip = blind ? `${t.total} can be tracked. ${blind} of the ${spots.length} map spots cannot be ticked: your save does not record what is there` : "";
+  return row(key, typeIcon(t.id), t.title, tally(t.done, t.total), { tip, cls });
 }
 
+// Datapoints: one box. Its row shows or hides all of them, the arrow opens the categories.
+const datapointKeys = () => [...new Set(datapoints().map(rowKey))];
 function datapointEntry() {
   const types = S.types.filter((t) => t.group === "datapoints");
   if (!types.length) return "";
   const total = types.reduce((n, t) => n + t.total, 0);
-  let html = `<button class="kind entry" data-open aria-expanded="${ui.open}">${typeIcon("dp_text")}<span>Datapoints</span><b>${
-    tally(S.counts.datapoints[0], total)}</b>${icon("chevron")}</button>`;
-  if (!ui.open) return html;
+  const keys = datapointKeys();
+  let html = `<div class="dpbox"><div class="dphead"><button class="kind" data-all aria-pressed="${keys.some((k) => !ui.off.has(k))}" title="Show or hide all datapoints">${
+    typeIcon("dp_text")}<span>Datapoints</span><b>${tally(S.counts.datapoints[0], total)}</b></button><button class="arrow" data-open aria-expanded="${
+    ui.open}" title="${ui.open ? "Hide" : "Show"} the categories" aria-label="Datapoint categories">${icon("chevron")}</button></div>`;
+  if (!ui.open) return html + "</div>";
   const kinds = new Map();
   for (const d of datapoints()) (kinds.get(d.kind) || kinds.set(d.kind, []).get(d.kind)).push(d);
   html += '<div class="sub">';
@@ -218,7 +224,7 @@ function datapointEntry() {
       return row("kind:" + k, typeIcon(list[0].type), shortKind(k), tally(list.filter((d) => d.collected).length, list.length));
     }).join("")}`;
   }
-  return html + "</div>";
+  return html + "</div></div>";
 }
 
 function drawFilters() {
@@ -242,14 +248,20 @@ function drawFilters() {
   const sample = hasGameIcon("dp_text") ? typeIcon("dp_text") : "";
   html += `<div class="legend"><span><i class="pin ${sample ? "game " : ""}miss">${sample}</i>Missing</span><span><i class="pin ${
     sample ? "game " : ""}have">${sample}${sample ? `<b>${icon("check")}</b>` : ""}</i>Collected</span><span title="${esc(NOT_RECORDED)}"><i class="pin ${
-    sample ? "game " : ""}untracked">${sample}${badge()}</i>Not tracked</span></div>`;
+    sample ? "game " : ""}untracked">${sample}</i>Not tracked</span></div>`;
   $("#filters").innerHTML = html;
 }
 
-function questLine(d) {
-  const q = d.quest;
-  if (!q?.name) return "Not yet received · source quest unknown";
-  return `Not yet received · comes with quest ${q.name}${q.section ? ` (section ${q.section})` : ""}`;
+const openCards = new Set(); // quest cards showing their details
+
+// a short card: name and quest. A click opens the details.
+function questCard(d, name) {
+  const q = d.quest, on = openCards.has(d.id);
+  const line = q?.name ? `comes with quest ${q.name}` : "source quest unknown";
+  const details = !on ? "" : `<div class="more">${q?.how ? `<p>${esc(q.how)}</p>` : ""}${
+    q?.section ? `<p>Section: ${esc(q.section)}</p>` : ""}<small>${rich(category(d))}${d.readable ? "" : " · " + esc(unknown(d))}</small></div>`;
+  return `<li class="card${on ? " open" : ""}"><button data-card="${esc(d.id)}" aria-expanded="${on}">${name}<span class="line"${
+    on ? "" : ` title="${esc(line)}"`}>${esc(line)}</span></button>${details}</li>`;
 }
 
 function drawLists() {
@@ -262,12 +274,10 @@ function drawLists() {
   const key = (d) => `${ui.tab === "quests" ? d.quest?.name || "￿" : ""}|${category(d)}|${d.name}`;
   open.sort((a, b) => key(a).localeCompare(key(b)));
   const rows = open.map((d) => {
-    const name = `<div class="li-h">${typeIcon(d.type)}<span>${esc(label(d))}</span></div>`;
-    if (ui.tab === "quests") {
-      return `<li>${name}<p>${esc(questLine(d))}</p>${d.quest?.how ? `<p>${esc(d.quest.how)}</p>` : ""}<small>${esc(category(d))}${d.readable ? "" : " · " + esc(unknown(d))}</small></li>`;
-    }
+    const name = `<span class="li-h">${typeIcon(d.type)}<span>${esc(label(d))}</span></span>`;
+    if (ui.tab === "quests") return questCard(d, name);
     const on = shownUnclear.has(d.id);
-    return `<li>${name}<small>${esc(category(d))}${d.readable ? "" : " · " + esc(unknown(d))}</small>${d.pos
+    return `<li>${name}<small>${rich(category(d))}${d.readable ? "" : " · " + esc(unknown(d))}</small>${d.pos
       ? `<button class="btn small" data-show="${esc(d.id)}" aria-pressed="${on}">${icon("pin")}${on ? "Hide spot" : "Show unconfirmed spot"}</button>`
       : "<p>No place known</p>"}</li>`;
   });
@@ -293,10 +303,9 @@ function drawBar() {
     const hms = s.playtime_s != null ? `${Math.floor(s.playtime_s / 3600)} h ${Math.floor((s.playtime_s % 3600) / 60)} min` : "";
     chip.title = `${s.file}\n${s.title}\nPlayed: ${hms}\n${S.source_is_file ? "Following this file" : "Following the folder"}`;
     chip.innerHTML = `<i class="live"></i><b>${esc(s.kind)}</b><span>${esc([s.quest, s.level && "Level " + s.level].filter(Boolean).join(" · "))}</span><small>${ago(s.mtime)}</small>`;
-    const { all: every, datapoints: data } = S.counts;
+    const every = S.counts.all;
     $("#total").title = "Everything the save can tell about. Types it cannot read are not counted.";
-    $("#total").innerHTML = `${icon("logo")}<b>${every[0]} / ${every[1]}</b><span>collected</span><i></i>${typeIcon("dp_text")}<b>${
-      data[0]} / ${data[1]}</b><span>datapoints</span>`;
+    $("#total").innerHTML = `${icon("logo")}<b>${every[0]} / ${every[1]}</b><span>collected</span>`;
   }
   $("#notice").hidden = !S.error;
   $("#notice").textContent = S.error || "";
@@ -492,6 +501,12 @@ $("#filters").onclick = (e) => {
     store.set(layer, (ui[layer] = !ui[layer]));
     return render();
   }
+  if (e.target.closest("[data-all]")) {
+    const keys = datapointKeys();
+    const hide = keys.some((k) => !ui.off.has(k));
+    for (const k of keys) ui.off[hide ? "add" : "delete"](k);
+    return saveOff();
+  }
   if (e.target.closest("[data-open]")) {
     store.set("open", (ui.open = !ui.open));
     return drawFilters();
@@ -512,6 +527,12 @@ $("#filters").onclick = (e) => {
 $("#lists").onclick = (e) => {
   const tab = e.target.closest("[data-tab]")?.dataset.tab;
   if (tab) { store.set("tab", (ui.tab = tab)); return drawLists(); }
+  const card = e.target.closest("[data-card]")?.dataset.card;
+  if (card) {
+    if (!openCards.delete(card)) openCards.add(card);
+    drawLists();
+    return document.querySelector(`[data-card="${CSS.escape(card)}"]`)?.focus({ preventScroll: true });
+  }
   const id = e.target.closest("[data-show]")?.dataset.show;
   if (!id || !map) return;
   const on = !shownUnclear.delete(id);
