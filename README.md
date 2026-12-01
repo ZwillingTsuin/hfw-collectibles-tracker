@@ -4,79 +4,116 @@ Track your Horizon Forbidden West (PC) collectibles from your own save files: da
 survey drones, Greenshine and more. Runs locally and offline, reads saves without ever changing them, and updates
 live when the game saves.
 
-Prototype. The only thing you give it is a save file or your save folder.
+![The map with collected and missing collectibles, the type list on the left and the quest list on the right](docs/screenshots/map.png)
+
+A small web page that runs on your own PC. The only thing you give it is a save file or your save folder. It is an
+early version.
 
 ## What it does
 
-- You choose a save file or the save folder. With a folder, the page updates by itself when the game writes a new save.
-- **Map spots:** collected and missing collectibles, plus a dot for your position at save time (autosaves may keep
-  the position of the last save point).
-- **From quests:** things that arrive with a quest are listed with that quest (and section, if known) instead of
-  being put on the map. If the source quest is not known, the list says so.
-- **Unclear:** things whose place is not confirmed have their own list. You can show such a spot on demand; it is
-  drawn differently and marked as unconfirmed.
-- Only things with a confirmed place become map spots. The server enforces this: it never sends a position for a
-  quest item.
-- One row per type, each click shows or hides it: **Datapoints** (the row switches all of them, the arrow opens the
-  base game and Burning Shores categories), black boxes, vista points, survey drones, signal lenses, ornaments, war totems, aerial captures,
-  Pangea figurines, Delvers' trinkets, sunken barriers, metal flowers, firegleam, Greenshine and Brimshine.
-  Greenshine and Brimshine start switched off.
-- Counters "done / total" for map spots, quests, each type, and in the top bar everything together.
-- A quest card shows the name and the quest; click it for the hint, the quest section and the category.
+- Shows on a map what you have **collected** and what is **missing**, and where you were when you saved (autosaves
+  may keep the position of the last save point).
+- With a save **folder** it follows the game: each new save updates the page by itself.
+- Puts only things with a confirmed place on the map. Things that **come with a quest** are listed with that quest
+  instead; things whose place is **unclear** have their own list, and you can show such a spot on demand.
+- Counts "done / total" for map spots, quests, each type and everything together.
+- Shows campfires and settlements for orientation, and can darken what your save has not uncovered yet.
 
-### What the save can and cannot tell
+| | Type | Entries | Ticked from your save by |
+|---|---|---|---|
+| ![](docs/screenshots/types/dp_text.png) | Datapoints (text, audio, holograms, glyphs, relic data, RCC) | 416 | a game fact |
+| ![](docs/screenshots/types/black_box.png) | Black Boxes | 12 | a game fact |
+| ![](docs/screenshots/types/vista.png) | Vista Points | 9 | the finished quest |
+| ![](docs/screenshots/types/drone.png) | Survey Drones | 10 | the finished quest |
+| ![](docs/screenshots/types/lens.png) | Signal Lenses | 6 | a game fact |
+| ![](docs/screenshots/types/ornament.png) | Ornaments | 10 | a game fact |
+| ![](docs/screenshots/types/totem.png) | War Totems | 3 | a game fact |
+| ![](docs/screenshots/types/trinket.png) | Delvers' Trinkets | 7 | a game fact |
+| ![](docs/screenshots/types/aerial.png) | Aerial Captures | 6 | facts and quests; 8 of 12 map spots cannot be ticked |
+| ![](docs/screenshots/types/pangea.png) | Pangea Figurines | 5 | facts count them; **not tracked per map spot** |
+| ![](docs/screenshots/types/loot_greenshine.png) | Greenshine | 272 | the emptied loot container |
+| ![](docs/screenshots/types/loot_brimshine.png) | Brimshine | 98 | the emptied loot container |
+| ![](docs/screenshots/types/barrier.png) | Sunken Barriers | 9 spots | **not tracked** |
+| ![](docs/screenshots/types/metal_flower.png) | Metal Flowers | 42 spots | **not tracked** |
+| ![](docs/screenshots/types/firegleam.png) | Firegleam | 42 spots | **not tracked** |
 
-An item is ticked by a fact in the save, by a finished quest, or by an emptied loot container.
+**Not tracked** means the save does not record it. Those spots are shown with a plain marker and can never turn
+into "collected"; their rows in the list show a "not tracked" mark.
 
-- **Not tracked:** where no map spot of a type can ever be ticked (sunken barriers, metal flowers, firegleam,
-  Pangea figurines), its row shows only how many there are, with a "not tracked" mark. Barriers, flowers and
-  firegleam are left out of the counters. The save does count the 5 Pangea figurines, so they are part of the total
-  in the top bar, but it does not tell which spot is which.
-- **Aerial captures** are partly tracked: the row counts the 6 the save can tell about; 8 of the 12 map spots
-  cannot be ticked.
-- Spots that cannot be ticked have a plain marker (no glow, no check mark), and their popup says so.
+## What it touches
 
-- Campfires and settlements for orientation, and an optional "where you have been" layer made from your save's
-  fog of war. All three can be switched off.
+> 1. **Reads** your save files, opened for reading only. It writes nothing into the save folder.
+> 2. **Writes** only inside its own folder: `settings.json`, `logs/` and, if you download a map pack, `map/extra/`
+>    (Python itself may add `__pycache__` folders).
+> 3. **Listens** on `127.0.0.1` only: other devices cannot reach it.
+> 4. **Goes online** only when you click **Download** on a higher map quality. (The GitHub link under "Report a
+>    problem" opens in your browser if you click it.)
+> 5. **Sends nothing** by itself: no account, no statistics, no automatic reports.
 
-## Start
+## Install and start
 
-Needs Python 3 with tkinter (included in the python.org installer for Windows; only used for the "choose folder"
-dialog). Developed and tried with Python 3.13 on Windows 11; other versions are untested. No packages to install.
+You need **Windows** and **Python 3.9 or newer** (tested with 3.13 on Windows 11 only). There are no packages to
+install and there is no installer. Download this repository (green **Code** button > **Download ZIP**) and unpack
+it, or clone it.
+
+If you do not have Python: get it from [python.org](https://www.python.org/downloads/) and keep the option
+"tcl/tk" on (it is on by default; it is only used for the "choose folder" window).
+
+### A) With Python, from a terminal
+
+Open a terminal in the unpacked folder and run:
 
 ```
 python server.py
 ```
 
-or double-click `start.bat`. The page opens in your browser (`http://127.0.0.1:4790/`, or another free port if that
-one is taken). Close the console window to stop.
+Your browser opens the page (`http://127.0.0.1:4790/`, or another free port if that one is taken). To stop, press
+Ctrl+C, close the terminal window or use **menu > Stop server**. If the app is already running, a second start just
+opens it.
 
 | Option | Meaning |
 |---|---|
-| `--port N` | port to use (`0` = any free port) |
+| `--port N` | port to use, 0 to 65535 (`0` = any free port) |
 | `--no-browser` | do not open the browser |
 | `--folder PATH` | save folder or save file (remembered) |
-| `--settings FILE` | settings file (default `settings.json` next to `server.py`) |
-| `--pack-source URL` | where map packs come from (see below) |
+| `--settings FILE` | settings file (default `settings.json` in the app folder) |
+| `--log-dir DIR` | folder for the log (default `logs/` in the app folder) |
+| `--pack-source URL` | where map packs come from (see "Map quality") |
 
-The default save folder is `Documents\Horizon Forbidden West Complete Edition` (override with the environment
-variable `HFWSAVE_SAVE_DIR`). The newest save in the folder and its direct sub-folders counts. Use it with one
-playthrough: if the folder holds several, the most recently written save wins.
+### B) With a double click on `start.bat`
 
-## Map and map quality
+`start.bat` is a few lines you can read: it looks for Python 3.9 or newer (the `py` launcher first, then `python`),
+starts `server.py` with it and keeps the window open if something fails. It installs and downloads nothing. The
+empty Microsoft Store placeholder for `python` is skipped; without a suitable Python you get a message that says so.
 
-The map images **come from the game** (its in-game world map) and are included for convenience. Rights to them
-belong to the game's owners; the GPL-3.0 license of this project covers its code, not these images.
+If the ZIP came from the internet, Windows may warn before running the file ("Windows protected your PC" or an
+"Open File - Security Warning"), because it does not know it. Read `start.bat` first; then either choose
+**More info > Run anyway**, or, before unpacking, right-click the ZIP > **Properties** > **Unblock**. If you would
+rather not, use way A. (How the warning looks has not been tried on a second PC.)
 
-The **symbols** for the collectible types, campfires and settlements in `web/icons/` also come from the game and are
-included for the same reason, under the same note. Like the game, they use one data symbol for text, glyph, RCC and
-relic data. `tools/copy_icons.py` copies them from a local export; without them the page uses its own line icons.
+## First steps
 
-A soft black border (`map/edge.png`, a mask made from the game's map data, see `tools/copy_edge.py`) hides the
-ragged square outline of the tiles and untextured filler squares.
+![The card shown on the first start](docs/screenshots/first-start.png)
 
-Zoom levels 0-6 ship with the repository. Above the highest level you have, the map is scaled up. Under
-**menu > Settings** you can download sharper levels:
+1. **Pick your saves.** Choose **Default save folder**, or **Folder…** / **Single file…**, or paste a path. Later:
+   **menu > Save**. The game keeps saves in `Documents\Horizon Forbidden West Complete Edition`; the app asks
+   Windows where your Documents folder is, so it also looks there if you moved it to OneDrive or another drive. The
+   environment variable `HFWSAVE_SAVE_DIR` overrides it. The newest save in the folder and its direct sub-folders
+   counts, so use a folder with one playthrough.
+2. **Use the list on the left.** A click shows or hides a type. **Datapoints** switches all datapoints; its arrow
+   opens the categories. Greenshine and Brimshine start switched off. Paths on screen are shown without your user
+   folder.
+3. **Look right.** "From quests" lists what comes with which quest; click a card for the hint. "Unclear" lists
+   what has no confirmed place.
+4. **Map quality** (optional): **menu > Settings**.
+
+![Datapoint categories on the left, an opened quest card on the right](docs/screenshots/datapoints-and-quests.png)
+
+### Map quality
+
+![The map quality settings](docs/screenshots/map-quality.png)
+
+Zoom levels 0-6 ship with the app. Zoomed in further, the map is scaled up. Sharper levels are optional:
 
 | Level | Zoom | Download | On disk |
 |---|---|---|---|
@@ -85,23 +122,14 @@ Zoom levels 0-6 ship with the repository. Above the highest level you have, the 
 | Very high | + 8 (includes High) | about 968 MB more | about 970 MB more |
 
 A pack is downloaded only when you click **Download**, accepted only if its size, SHA-256 and file list match
-`map/packs.json`, and unpacked into `map/extra/` (ignored by git). While it installs it needs about twice its size
-in free space. **Remove** deletes it again.
+`map/packs.json`, and unpacked into `map/extra/`. While it installs it needs about twice its size in free space.
+**Remove** deletes it again.
 
 Packs are meant to be attached to this project's GitHub releases
-(`https://github.com/ZwillingTsuin/hfw-collectibles-tracker/releases/download/maps-v1/<file>`). **No release exists
-yet**, so downloading fails until one does. Another source can be set with `--pack-source` or `"pack_source"` in the
-settings file: an `https://` or `file://` address of a folder, or a server on this PC. The page cannot change it.
-
-To build the archives from a tile folder: `python tools/make_packs.py <tile folder>` (writes to `dist/packs/` and
-updates `map/packs.json`). Tile layout: `{z}/{x}/{y}.png`, 256 px, Leaflet `CRS.Simple`; at zoom 9, pixel
-`x = (worldX + 5632) * 8`, `y = (9216 - worldY) * 8` (metres, world y points north). All-black tiles are left out.
-
-## Restart and stop
-
-The menu button at the top right holds **Save** (choose the save folder or file), **Settings** (map quality),
-**About**, and **Restart server** / **Stop server** (stopping asks once more). After a restart the page
-reconnects by itself, on the same port. After a stop, start it again with `start.bat` or `python server.py`.
+(`https://github.com/ZwillingTsuin/hfw-collectibles-tracker/releases/download/maps-v1/<file>`). **Until such a
+release exists, Download fails with a message.** Another source can be set with `--pack-source` or `"pack_source"`
+in the settings file: an `https://` address, a `file://` folder on this PC, or a server on this PC. The page cannot
+change it.
 
 ## Something does not work?
 
@@ -109,52 +137,73 @@ Open the menu > **Report a problem** (or **Show details** next to an error messa
 **Copy** button and a link that opens a new issue on GitHub. Paste the log there and say what you did and what you
 expected. **Nothing is sent automatically.**
 
-The log is also in `logs/tracker.log` in the app folder (at most three files of 512 KB; ignored by git). It records
-versions, file and folder names, save file sizes and build, decode times, counts, map pack downloads, restarts and
-errors with their tracebacks. Your user profile folder, your user name and the account number in the save folder
-are replaced before anything is written. It never holds save contents, your position or the list of what you have
-collected. Error texts come from Python and from the save decoder, so read the log before you post it. If the page
-does not open at all, the console window shows what went wrong.
+The log is also in `logs/tracker.log` (at most three files of 512 KB). It records versions, file and folder names,
+save file sizes and game build, decode times, counts, map pack downloads, restarts and errors with their
+tracebacks. Before anything is written, your user profile folder, other `Users\<name>` folders, your Windows user
+name (if it has at least three characters) and the account number in the save folder's path are replaced. It does
+not record save contents, your position or the list of what you have collected. The replacing is pattern matching,
+and error texts come from Python and the save decoder, so **read the log before you post it**. Other folder names
+stay as they are.
+
+- **The page does not open:** the console window says why.
+- **"... could not be read; showing an older one":** a newer save is damaged, still being written, or a kind the
+  decoder cannot read. The details are in the log.
+- **"Parts of this save could not be read":** some of it was readable. What was not is marked "not readable in this
+  save" and is never shown as missing.
+- **The default folder is not found:** use **Folder…** or paste the path.
 
 ## Privacy and safety
 
-- **Read-only.** Save files are only opened for reading. Nothing is written to the save folder. The only file the
-  app writes are its own settings file (the chosen save path), its log (`logs/`) and, if you download a map pack,
-  `map/extra/`. The
-  browser stores view preferences in `localStorage`.
-- **No user name on screen.** Paths are shown without your user profile folder (for example
-  `Documents\Horizon Forbidden West Complete Edition`), so a screenshot does not carry your account name.
-- **Local.** The server binds `127.0.0.1` only, so other devices cannot reach it. It rejects requests with a
-  foreign `Host` or `Origin` header, so other web sites cannot use it through your browser. It has no accounts and
-  no authentication: other programs on the same PC can talk to it.
+- **Read-only.** Save files are only opened for reading. Nothing is written into the save folder.
+- **Local.** The server binds `127.0.0.1` only. It rejects requests with a foreign `Host` or `Origin` header, so
+  other web sites cannot use it through your browser. It has no accounts and no password: **other programs on the
+  same PC can talk to it**, for example to point it at another folder or stop it.
 - **Offline.** Everything the page needs ships with the app, including the map library
-  [Leaflet](https://leafletjs.com/) 1.9.4 (BSD-2-Clause, `web/vendor/leaflet/`, byte-identical to the cdnjs release:
-  sha256 `20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=` for leaflet.js, `p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=`
-  for leaflet.css). A Content-Security-Policy lets the page load and contact nothing but the local server.
-- **When it goes online:** only when you click **Download** on a higher map quality. Then the server fetches that
-  pack (by default from this project's GitHub releases) and checks its SHA-256 before using it. Nothing from your
-  save is sent. The link to a new GitHub issue under "Report a problem" opens in your browser only when you click it;
-  it carries a title only, nothing from the log.
-- It is short: `server.py`, `mappacks.py`, `tracklog.py`, `web/`, and the decoder in `vendor/hfwsave/`. Read it before you run it if you like.
+  [Leaflet](https://leafletjs.com/) 1.9.4 (`web/vendor/leaflet/`, byte-identical to the cdnjs release: sha256
+  `20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=` for leaflet.js, `p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=` for
+  leaflet.css). A Content-Security-Policy lets the page load and contact nothing but the local server.
+- **When it goes online:** the server only when you click **Download** on a map pack (by default from GitHub; like
+  any download this shows GitHub your IP address). Nothing from your save goes with it. The link to a new GitHub
+  issue opens in your browser only when you click it and carries a title only.
+- **On screen** the app shows paths without your user profile folder. It cannot hide a name that is part of some
+  other folder name.
+- **Do not share your app folder as it is:** `settings.json` holds the full path of your save folder, which usually
+  contains your user name.
+- **No installer, plain source.** The app is `server.py`, `mappacks.py`, `tracklog.py`, `web/` and the decoder in
+  `vendor/hfwsave/`. It starts further Python processes only for the "choose folder" window and for
+  **Restart server**. Read it before you run it if you like.
 
 ## Where the data comes from
 
-`data/collectables.json` is an extract from the game's data: for each item its type, name, world position or source
-quest, the rule that ticks it, and notes on why it was sorted into its group. Some quest hints were also checked
-against community wiki pages. The list may contain mistakes; "Unclear" means that its place is not confirmed. Some
-positions are the game's own map markers rather than the exact pickup spot. It was made for game version 1.5.80.0.
+`data/collectables.json` lists for each item its type, name, world position or source quest and the rule that ticks
+it. It was extracted from the game's data with the author's own tooling (not part of this repository). Some
+information about when something can be picked up was checked against community wiki pages; the wording of the
+hints is this project's own. `data/places.json` holds campfires and settlements. The lists can contain mistakes.
+Some positions are the game's own map markers rather than the exact pickup spot.
 
-`data/places.json` holds the positions of campfires and settlements (with settlement names), for orientation. It
-was extracted from the game's data with the author's own map tooling and reduced by `tools/extract_places.py`.
+**Game material in this repository:** the map tiles (`map/tiles/`), the map border mask (`map/edge.png`), the
+symbols (`web/icons/`, and the small copies and screenshots under `docs/screenshots/`) come from the game, and the
+names and positions in the lists are game data. They are included for convenience. Rights to them belong to the
+game's owners; **this project's license does not and cannot cover them**, and no permission from the owners has
+been obtained. A rights holder could ask for their removal, which could affect the whole repository.
 
-The map tiles in `map/tiles/` and the symbols in `web/icons/` come from the game (see above). The other icons of
-the page are drawn for this tool. The repository contains **no save files**.
+The repository contains **no save files**.
 
-Saves are read with [hfwsave](vendor/hfwsave) v0.3.0 (a copy of the author's save decoder, GPL-3.0, including a
-type description from [odradek](https://github.com/ShadelessFox/odradek) by ShadelessFox, GPL-3.0). It was tested on
-PC saves of game version 1.5.80.0; saves from old game versions without an embedded schema are not supported.
+## Limits
 
-## Layout
+- Made for and tested with **game version 1.5.80.0** on PC, with one playthrough. PlayStation saves were never
+  tried.
+- Older saves may be read only in part: of 15 saves from 2024, two cannot be read completely. What cannot be read
+  is marked. The lists were made for 1.5.80.0, so an item whose id differs in an old version would show as missing
+  without any notice.
+- The save decoder checks no checksum: a damaged file is usually rejected, but not always.
+- **Survey Drones** are counted when their quest is finished. The game may already hold a drone's module while its
+  quest is still open.
+- Saves are only looked for under their game names (`autosave0.dat`, `manualsave3.dat`, …); renamed copies are
+  ignored.
+- Not tried: Python versions other than 3.13, another PC or Windows account, a real pack download from GitHub.
+
+## For developers
 
 ```
 server.py             local server: reads saves, serves the page, the fog layer and the map tiles
@@ -162,17 +211,31 @@ mappacks.py           optional map packs: download, check, unpack, remove
 tracklog.py           the log, with the user folder and name removed
 web/                  the page (plain HTML, CSS, JavaScript; no build step)
 data/                 collectibles list and places
-map/                  tiles (zoom 0-6) and packs.json
-tools/                build data/places.json, the map packs and web/icons/
+map/                  tiles (zoom 0-6), border mask, packs.json
+tools/                prepare the data, the map packs and the symbols
 vendor/hfwsave/       save decoder (unchanged copy of v0.3.0)
 tests/                python -m unittest
 ```
 
-Built with AI assistance (Claude, through Claude Code).
+`tools/clean_data.py` prepares a new export of the list for shipping. `tools/copy_icons.py`,
+`tools/copy_edge.py`, `tools/extract_places.py` and `tools/make_packs.py` build the symbols, the border mask, the
+places and the map packs from the author's local map data; others do not have that data. Map tile layout:
+`{z}/{x}/{y}.png`, 256 px, Leaflet `CRS.Simple`; at zoom 9, pixel `x = (worldX + 5632) * 8`,
+`y = (9216 - worldY) * 8` (metres, world y points north).
 
 ## License
 
-[GPL-3.0](LICENSE).
+The code of this project is licensed under the [GNU GPL version 3](LICENSE). This does not cover the game material
+listed above.
+
+- **hfwsave** v0.3.0, the save decoder in `vendor/hfwsave/` (by the author of this project): GPL-3.0, see
+  `vendor/hfwsave/LICENSE`.
+- **odradek** by ShadelessFox: `vendor/hfwsave/data/types.json` is its Horizon Forbidden West type description
+  (`odradek-game-hfw/src/main/resources/types.json`), included unmodified under GPL-3.0.
+  <https://github.com/ShadelessFox/odradek>
+- **Leaflet** 1.9.4, © Volodymyr Agafonkin and CloudMade: BSD 2-Clause, see `web/vendor/leaflet/LICENSE`.
+
+Built with AI assistance (Claude, through Claude Code).
 
 An unofficial fan project, not affiliated with, endorsed by or connected to Guerrilla Games or Sony Interactive
 Entertainment. Horizon Forbidden West is a trademark of its owners.
