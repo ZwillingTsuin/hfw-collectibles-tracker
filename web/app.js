@@ -428,7 +428,7 @@ $("#lists").onclick = (e) => {
 };
 
 if (L) initMap();
-else $("#map").innerHTML = '<p class="nomap">The map library could not be loaded from cdnjs.cloudflare.com. Lists and counters still work.</p>';
+else $("#map").innerHTML = '<p class="nomap">The map library (web/vendor/leaflet) could not be loaded. Lists and counters still work.</p>';
 if (!store.get("intro", false)) intro.showModal();
 load().catch(() => {}).finally(follow);
 setInterval(() => S && drawBar(), 60000);

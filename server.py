@@ -40,16 +40,20 @@ MAP_DIR = ROOT / "map"
 ICON_DIR = ROOT / "web" / "icons"
 WEB = ROOT / "web"
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-          "/app.css": ("app.css", "text/css"), "/icons.js": ("icons.js", "text/javascript")}
+          "/app.css": ("app.css", "text/css"), "/icons.js": ("icons.js", "text/javascript"),
+          "/vendor/leaflet/leaflet.js": ("vendor/leaflet/leaflet.js", "text/javascript"),
+          "/vendor/leaflet/leaflet.css": ("vendor/leaflet/leaflet.css", "text/css"),
+          **{f"/vendor/leaflet/images/{n}.png": (f"vendor/leaflet/images/{n}.png", "image/png")
+             for n in ("layers", "layers-2x", "marker-icon", "marker-icon-2x", "marker-shadow")}}
 DEFAULT_PORT = 4790
 POLL_S = 3        # how often the save folder is looked at
 SETTLE_S = 1.5    # a file younger than this may still be written by the game
 LONG_POLL_S = 25
 FOG_SLOT, FOG_SIDE = 190, 256
 GROUPS = ("site", "quest", "unclear")
-# Only these hosts may be contacted by the page (the browser enforces it): this server, and cdnjs for Leaflet.
-CSP = ("default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com; "
-       "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data:; "
+# The page may load and contact nothing but this server (the browser enforces it).
+CSP = ("default-src 'none'; script-src 'self'; "
+       "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 
 

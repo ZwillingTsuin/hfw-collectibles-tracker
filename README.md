@@ -85,12 +85,13 @@ updates `map/packs.json`). Tile layout: `{z}/{x}/{y}.png`, 256 px, Leaflet `CRS.
 - **Local.** The server binds `127.0.0.1` only, so other devices cannot reach it. It rejects requests with a
   foreign `Host` or `Origin` header, so other web sites cannot use it through your browser. It has no accounts and
   no authentication: other programs on the same PC can talk to it.
-- **When it goes online:** only for two things. The server connects to the internet **only when you click Download
-  on a map pack** (by default to GitHub). The page loads the map library [Leaflet](https://leafletjs.com/) 1.9.4
-  from `cdnjs.cloudflare.com` for now (pinned with a subresource integrity hash, no referrer). Like any web request,
-  each shows that service your IP address and what is fetched. Neither carries anything from your save; your save
-  data is not sent anywhere. A Content-Security-Policy limits the page to this server and cdnjs. Without internet
-  the lists and counters work, the map does not.
+- **Offline.** Everything the page needs ships with the app, including the map library
+  [Leaflet](https://leafletjs.com/) 1.9.4 (BSD-2-Clause, `web/vendor/leaflet/`, byte-identical to the cdnjs release:
+  sha256 `20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=` for leaflet.js, `p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=`
+  for leaflet.css). A Content-Security-Policy lets the page load and contact nothing but the local server.
+- **When it goes online:** only when you click **Download** on a higher map quality. Then the server fetches that
+  pack (by default from this project's GitHub releases) and checks its SHA-256 before using it. Nothing from your
+  save is sent.
 - It is short: `server.py`, `mappacks.py`, `web/`, and the decoder in `vendor/hfwsave/`. Read it before you run it if you like.
 
 ## Where the data comes from
