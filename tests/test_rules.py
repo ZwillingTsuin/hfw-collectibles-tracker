@@ -7,6 +7,7 @@ import logging
 import os
 import sys
 import tempfile
+import time
 import unittest
 import unittest.mock
 import zipfile
@@ -266,6 +267,94 @@ class LogContents(unittest.TestCase):
                     self.assertNotIn(secret, text)
             finally:
                 quiet()
+
+
+class UnreadableBlocks(unittest.TestCase):
+    """A save of which only a part can be read (seen with two saves from 2024)."""
+
+    def test_a_missing_block_is_unknown_not_empty(self):
+        problems = {}
+        tree = {"FactDatabase": {"c": {"bool": [("yes", True)]}},
+                "QuestSystem": {"Story": {"Objectives": []}}}  # the wrong object, as after a decoder resync
+        done = server.ticks(tree, problems)
+        self.assertEqual(done, {"fact": {"yes"}, "quest": None, "container": None})
+        self.assertEqual(sorted(problems), ["container", "quest"])
+
+    def test_quests_without_objectives_still_read(self):
+        tree = {"QuestSystem": {"Story": {"QuestSaves": [{"QuestResourceUUID": "q", "State": "Succeeded"}]}}}
+        self.assertEqual(server.ticks(tree)["quest"], {"q"})
+
+    def test_lost_is_neither_done_nor_missing(self):
+        data = server.load_collectables()
+        done = everything(data) | {"quest": None, "container": None}
+        shown = server.view(data, done)
+        for have, total in shown["counts"].values():
+            self.assertEqual(have, total)  # nothing lost is counted as missing
+        types = {t["id"]: t for t in shown["types"]}
+        self.assertEqual((types["vista"]["total"], types["vista"]["lost"]), (0, 9))
+        self.assertEqual(types["loot_greenshine"]["total"], 0)
+        for item in shown["markers"] + shown["unclear"] + shown["quests"]:
+            if item["lost"]:
+                self.assertFalse(item["collected"] or item["readable"], item["id"])
+
+
+class Search(unittest.TestCase):
+    """Walking past saves that cannot be read, and coming back after the folder was gone."""
+
+    def make(self, folder, names):
+        old = time.time() - 1000
+        for age, name in enumerate(names):  # first name = newest
+            path = Path(folder, name)
+            path.write_bytes(name.encode())
+            os.utime(path, (old - age, old - age))
+
+    @staticmethod
+    def reader(path):
+        if "auto" in Path(path).name:
+            raise ValueError("broken")
+        done = {"fact": set(), "quest": set(), "container": set()}
+        return {"file": Path(path).name}, done, None, {"build": "b", "format": 1, "bytes": 1}
+
+    def test_walks_past_many_unreadable_saves(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.make(tmp, [f"autosave{i}.dat" for i in range(6)] + ["quicksave1.dat"])
+            app = server.App(Path(tmp) / "settings.json")
+            app.settings["source"] = tmp
+            with unittest.mock.patch.object(server, "read_save", self.reader):
+                for _ in range(server.TRIES + 1):
+                    app.refresh()
+            self.assertEqual(app.save, {"file": "quicksave1.dat"})
+            self.assertIn("6 newer saves could not be read", app.error)
+            self.assertIsNotNone(app.seen)
+
+    def test_says_so_when_the_shown_save_is_all_that_is_left(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.make(tmp, ["quicksave1.dat"])
+            app = server.App(Path(tmp) / "settings.json")
+            app.settings["source"] = tmp
+            with unittest.mock.patch.object(server, "read_save", self.reader):
+                app.refresh()
+                Path(tmp, "quicksave1.dat").unlink()
+                self.make(tmp, ["autosave0.dat"])
+                app.refresh()
+            self.assertEqual(app.save, {"file": "quicksave1.dat"})
+            self.assertIn("could not be read", app.error)
+
+    def test_the_banner_goes_when_the_folder_is_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp, "saves")
+            folder.mkdir()
+            self.make(folder, ["quicksave1.dat"])
+            app = server.App(Path(tmp) / "settings.json")
+            app.settings["source"] = str(folder)
+            with unittest.mock.patch.object(server, "read_save", self.reader):
+                app.refresh()
+                folder.rename(Path(tmp, "away"))
+                app.refresh()
+                self.assertTrue(app.error)
+                Path(tmp, "away").rename(folder)
+                app.refresh()
+            self.assertIsNone(app.error)
 
 
 class Places(unittest.TestCase):

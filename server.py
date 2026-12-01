@@ -55,6 +55,8 @@ STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascri
 DEFAULT_PORT = 4790
 POLL_S = 3        # how often the save folder is looked at
 SETTLE_S = 1.5    # a file younger than this may still be written by the game
+TRIES = 3         # attempts before a save that cannot be read is left alone
+SEARCH = 30       # how far back to look for a save that can be read
 RESTART = 42      # exit code of a restarted server that wants to be restarted again
 CHILD_ENV = "HFWDT_RESTARTED"
 LONG_POLL_S = 25
@@ -98,24 +100,51 @@ READABLE_RULES = ("fact", "quest", "container")
 NOTHING_DONE = {"fact": frozenset(), "quest": frozenset(), "container": frozenset()}
 
 
-def ticks(tree):
+def _facts(tree):
+    return {fact for fact, entries in progress.fact_values(tree).items()
+            if any(name == "bool" and value for _, name, value in entries)}
+
+
+def _quests(tree):
+    # not hfwsave.progress.quests: that also needs the objectives, which a damaged quest block may lack
+    return {q["QuestResourceUUID"] for q in tree["QuestSystem"]["Story"]["QuestSaves"] if q["State"] == "Succeeded"}
+
+
+def _containers(tree):
+    return {c["guid"] for c in progress.loot_containers(tree) if not c["items"]}
+
+
+BLOCKS = {"fact": ("facts", _facts), "quest": ("quests", _quests), "container": ("loot containers", _containers)}
+
+
+def ticks(tree, problems=None):
     """What a decoded save has ticked off, one id set per kind of rule:
-    fact = facts that are true, quest = quests that succeeded, container = loot containers that are empty."""
-    return {
-        "fact": {fact for fact, entries in progress.fact_values(tree).items()
-                 if any(name == "bool" and value for _, name, value in entries)},
-        "quest": {q["guid"] for q in progress.quests(tree) if q["state"] == "Succeeded"},
-        "container": {c["guid"] for c in progress.loot_containers(tree) if not c["items"]},
-    }
+    fact = facts that are true, quest = quests that succeeded, container = loot containers that are empty.
+    Each block is read on its own: one that cannot be read is None (unknown, which is not the same as "nothing
+    done"), and its error goes into problems."""
+    done = {}
+    for kind, (_, read) in BLOCKS.items():
+        try:
+            done[kind] = read(tree)
+        except Exception as e:  # the decoder leaves out or garbles what it cannot read
+            done[kind] = None
+            if problems is not None:
+                problems[kind] = e
+    return done
 
 
 def readable(rule):
     return bool(rule) and rule.get("by") in READABLE_RULES
 
 
+def is_lost(rule, done):
+    """The save records this, but the block that would say it could not be read from this save."""
+    return readable(rule) and done[rule["by"]] is None
+
+
 def is_done(rule, done):
     """Whether the save has done this. A missing or unknown rule is never done."""
-    if not readable(rule):
+    if not readable(rule) or done[rule["by"]] is None:
         return False
     ids = rule.get("ids") or [rule.get("id")]
     return any(i in done[rule["by"]] for i in ids)
@@ -131,11 +160,12 @@ def view(data, done):
     What counts: every item of a type the save can tick. A type without any readable rule has no count of done
     items. A type with "unmatched" entries (captures known to the save but not to a map spot) counts those plus
     its items with a readable rule; its other spots are only shown.
+    What this save cannot be read for ("lost") is neither done nor missing and is left out of the counts.
     -> {"markers", "quests", "unclear", "types", "counts": {"site", "quest", "all", "datapoints": [done, total]}}"""
     out = {"markers": [], "quests": [], "unclear": []}
     counts = {k: [0, 0] for k in ("site", "quest", "all", "datapoints")}
     types = {t["id"]: {"id": t["id"], "title": clean(t["title"]), "group": t["group"], "done": 0, "total": 0,
-                       "items": 0, "readable": False, "extra": bool(t.get("unmatched"))} for t in data["types"]}
+                       "items": 0, "lost": 0, "readable": False, "extra": bool(t.get("unmatched"))} for t in data["types"]}
     can_tick = {i["type"] for i in data["items"] if readable(i.get("done"))}
 
     def count(type_id, have, group=None):
@@ -150,18 +180,23 @@ def view(data, done):
     for t in data["types"]:
         for entry in (t.get("unmatched") or {}).get("entries", []):
             types[t["id"]]["readable"] |= readable(entry.get("done"))
-            count(t["id"], is_done(entry.get("done"), done))
+            if is_lost(entry.get("done"), done):
+                types[t["id"]]["lost"] += 1
+            else:
+                count(t["id"], is_done(entry.get("done"), done))
     for d in data["items"]:
         group = d["group"] if d["group"] in GROUPS else "unclear"
         t = types[d["type"]]
         known = readable(d.get("done"))
         have = is_done(d.get("done"), done)
+        lost = is_lost(d.get("done"), done)
         t["items"] += 1
+        t["lost"] += lost
         t["readable"] |= known
-        if known or (d["type"] in can_tick and not t["extra"]):
+        if not lost and (known or (d["type"] in can_tick and not t["extra"])):
             count(d["type"], have, group)
         item = {"id": d["id"], "type": d["type"], "name": clean(d.get("name")), "kind": clean(d.get("kind")),
-                "collected": have, "readable": known}
+                "collected": have, "readable": known and not lost, "lost": lost}
         if group == "site" and d.get("pos"):
             out["markers"].append(item | {"pos": d["pos"][:2]})
         elif group == "quest":
@@ -257,13 +292,15 @@ def read_save(path):
     if len(body) != header["body_size"]:
         raise ValueError("file is incomplete")
     result = hfwsave.decode(path)
-    if "FactDatabase" not in result["tree"]:
-        raise ValueError("no fact database found (saves from old game versions are not supported)")
-    done = ticks(result["tree"])
+    problems = {}
+    done = ticks(result["tree"], problems)
+    if all(block is None for block in done.values()):
+        raise ValueError("neither facts nor quests nor loot containers could be read") from problems.get("fact")
     info = {k: header.get(k) for k in ("file", "title", "kind", "quest", "level", "playtime_s", "mtime", "note")}
     info["position"] = hfwsave.player_position(body)[:2]
     # for the log: nothing about the contents
-    meta = {"build": header.get("build"), "format": header.get("version"), "bytes": os.path.getsize(path)}
+    meta = {"build": header.get("build"), "format": header.get("version"), "bytes": os.path.getsize(path),
+            "problems": problems, "gaps": [reason for _, _, reason in result.get("gaps", [])]}
     return info, done, fog_png(result), meta
 
 
@@ -375,47 +412,62 @@ class App:
         if signature != self.logged.get("signature"):
             self.logged["signature"] = signature
             log.info("scan: %d save file(s) in %s, newest %s", len(files), source, os.path.basename(files[0][2]))
-        # newest first; if it cannot be read (the game may be writing it) fall back, and try it again next round
-        for mtime_ns, size, path in files[:4]:
+        # newest first; walk past what cannot be read (the game may still be writing it: tried again next round)
+        newer = []  # keys of newer files that could not be read
+        for mtime_ns, size, path in files[:SEARCH]:
             key = (path, mtime_ns, size)
             young = 0 <= time.time() - mtime_ns / 1e9 < SETTLE_S
             if young:
                 if self.save:
                     return False
                 continue
-            if self.failed.get(key, 0) >= 3:
+            if self.failed.get(key, 0) >= TRIES:
+                newer.append(key)
                 continue
             started = time.perf_counter()
             try:
                 info, done, fog, meta = read_save(path)
             except Exception as e:  # a half written or unknown file must not stop the watcher
                 self.failed[key] = self.failed.get(key, 0) + 1
-                log.exception("could not read save %s (%d bytes, attempt %d of 3): %s: %s", Path(path).name, size,
-                              self.failed[key], type(e).__name__, e)
+                newer.append(key)
+                log.exception("could not read save %s (%d bytes, attempt %d of %d): %s: %s", Path(path).name, size,
+                              self.failed[key], TRIES, type(e).__name__, e)
                 continue
-            if self.logged.get("read") != key:  # not again while the newest save is being retried
+            if self.logged.get("read") != key:  # not again while a newer save is being retried
                 self.logged["read"] = key
                 self._log_read(Path(path).name, meta, done, fog, time.perf_counter() - started)
-            newest = path == files[0][2]
-            complete = newest or self.failed.get((files[0][2], files[0][0], files[0][1]), 0) >= 3
-            error = ("The newest save could not be read; showing an older one."
-                     if complete and not newest else None)
+            error = None
+            if newer:
+                error = (f"{len(newer)} newer save{'s' if len(newer) > 1 else ''} could not be read; "
+                         "showing an older one.")
             same = self.save == info and self.error == error and self.done == done
             self.save, self.done, self.fog, self.error = info, done, fog, error
-            if complete:
+            if all(self.failed.get(k, 0) >= TRIES for k in newer):
                 self.seen = signature
             return not same
-        return False if self.save else self._fail("No save could be read.")
+        given_up = len(newer) == len(files[:SEARCH]) and all(self.failed.get(k, 0) >= TRIES for k in newer)
+        changed = self._fail("The newer saves could not be read; showing the last one that could." if self.save
+                             else "No save could be read.")
+        if given_up and self.save:
+            self.seen = signature
+        return changed
 
     def _log_read(self, name, meta, done, fog, seconds):
         """Name, size, versions, time and counts only."""
         total = view(self.data, done)["counts"]["all"] if self.data else [0, 0]
-        log.info("save read: %s, %d bytes, game build %s, save format %s, decoded in %.2f s; ticks: %d facts, "
-                 "%d quests, %d containers; collectibles %d of %d; fog image %s", name, meta["bytes"], meta["build"],
-                 meta["format"], seconds, len(done["fact"]), len(done["quest"]), len(done["container"]), *total,
+        for kind, e in meta.get("problems", {}).items():
+            log.error("save %s: the %s could not be read: %s: %s", name, BLOCKS[kind][0], type(e).__name__, e,
+                      exc_info=e)
+        if meta.get("problems") and meta.get("gaps"):
+            log.error("save %s: the decoder skipped: %s", name, "; ".join(meta["gaps"][:6]))
+        log.info("save read: %s, %d bytes, game build %s, save format %s, decoded in %.2f s; ticks: %s facts, "
+                 "%s quests, %s containers; collectibles %d of %d; fog image %s", name, meta["bytes"], meta["build"],
+                 meta["format"], seconds,
+                 *("unreadable" if done[k] is None else len(done[k]) for k in BLOCKS), *total,
                  "yes" if fog else "no")
 
     def _fail(self, message):
+        self.seen = None  # so that the same files are read again once the folder is back
         if self.error == message:
             return False
         self.error = message
@@ -447,6 +499,15 @@ class App:
         self.bump()
         httpd.shutdown()
 
+    def notice(self):
+        """What the page should say above the map: a read problem and parts missing from the shown save."""
+        parts = [self.error] if self.error else []
+        lost = [BLOCKS[k][0] for k in BLOCKS if self.save and self.done[k] is None]
+        if lost:
+            parts.append(f"Parts of this save could not be read ({', '.join(lost)}); what depends on them is "
+                         "marked, not shown as missing.")
+        return " ".join(parts) or None
+
     def state(self):
         with self.work:
             shown = view(self.data or {"types": [], "items": []}, self.done)
@@ -458,7 +519,7 @@ class App:
                 "default_dir": pretty(str(default)), "default_exists": default.is_dir(),
                 "map": self.map_status(), "places": self.places, "edge": EDGE_FILE.is_file(),
                 "icons": sorted(p.stem for p in ICON_DIR.glob("*.png")),
-                "save": self.save, "fog": self.fog is not None, "error": pretty(self.error),
+                "save": self.save, "fog": self.fog is not None, "error": pretty(self.notice()),
                 "game_version": self.data and self.data.get("game_version"),
             }
 

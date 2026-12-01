@@ -111,7 +111,9 @@ const visible = (d) => shownRow(d) && (ui.collected || !d.collected);
 // what to say about a thing the save cannot tick
 const NOT_RECORDED = "Your save does not record these, so they cannot be ticked";
 // for types that are counted from the save although (some of) their map spots cannot be ticked
-const unknown = (d) => (typeOf(d.type)?.extra ? "Your save does not record what is at this spot, so it cannot be ticked" : NOT_RECORDED);
+const LOST = "Not readable in this save, so it is neither collected nor missing";
+const unknown = (d) => (d.lost ? LOST
+  : typeOf(d.type)?.extra ? "Your save does not record what is at this spot, so it cannot be ticked" : NOT_RECORDED);
 const status = (d) => (!d.readable ? unknown(d) : d.collected ? "Collected" : "Missing");
 
 function pinIcon(d) {
@@ -137,12 +139,12 @@ function drawMarkers() {
   for (const d of S.markers) {
     if (!S.save || !visible(d)) continue;
     keep.add(d.id);
-    const sig = `${d.collected}|${d.readable}|${label(d)}|${d.pos}`;
+    const sig = `${d.collected}|${d.readable}|${d.lost}|${label(d)}|${d.pos}`;
     let m = markers.get(d.id);
     if (m?.sig === sig) continue;
     if (m) markerLayer.removeLayer(m);
     m = L.marker(toLatLng(...d.pos), { icon: pinIcon(d), zIndexOffset: !d.readable ? 100 : d.collected ? 0 : 300,
-      title: d.readable ? label(d) : `${label(d)} (not tracked)` })
+      title: d.readable ? label(d) : `${label(d)} (${d.lost ? "not readable in this save" : "not tracked"})` })
       .bindPopup(popup(d, status(d)));
     m.sig = sig;
     markers.set(d.id, m.addTo(markerLayer));
@@ -198,7 +200,11 @@ function row(key, iconHtml, name, text, { tip = "", mark = false, cls = "" } = {
 function typeRow(t) {
   const key = "type:" + t.id, cls = "boxed";
   const spots = all().filter((d) => d.type === t.id);
-  const blind = spots.filter((d) => !d.readable).length;
+  const blind = spots.filter((d) => !d.readable && !d.lost).length; // never recorded, in any save
+  if (t.lost) { // recorded, but not readable in this save: no count that could be mistaken for "missing"
+    return row(key, typeIcon(t.id), t.title, `${t.total ? tally(t.done, t.total) : "?"} <small>+${t.lost} unread</small>`,
+      { tip: `${t.lost} cannot be read from this save: ${LOST.toLowerCase()}`, cls });
+  }
   if (spots.length && blind === spots.length) { // none of its spots can ever be ticked: only how many there are
     const counted = t.total ? `. The ${t.total} you can collect are counted in the total at the top${
       S.save ? ` (${t.done} of ${t.total})` : ""}, but the save does not tell which spot is which` : "";
@@ -227,7 +233,10 @@ function datapointEntry() {
     if (!names.length) continue;
     html += `<h4><button data-region="${burning}" title="Show or hide all of ${title}">${title}</button></h4>${names.map((k) => {
       const list = kinds.get(k);
-      return row("kind:" + k, typeIcon(list[0].type), shortKind(k), tally(list.filter((d) => d.collected).length, list.length));
+      const known = list.filter((d) => !d.lost);
+      const text = known.length ? tally(known.filter((d) => d.collected).length, known.length) : "?";
+      return row("kind:" + k, typeIcon(list[0].type), shortKind(k), text,
+        known.length < list.length ? { tip: `${list.length - known.length} cannot be read from this save` } : {});
     }).join("")}`;
   }
   return html + "</div></div>";
@@ -263,7 +272,7 @@ const openCards = new Set(); // quest cards showing their details
 // a short card: name and quest. A click opens the details.
 function questCard(d, name) {
   const q = d.quest, on = openCards.has(d.id);
-  const line = q?.name ? `comes with quest ${q.name}` : "source quest unknown";
+  const line = (d.lost ? "not readable in this save · " : "") + (q?.name ? `comes with quest ${q.name}` : "source quest unknown");
   const details = !on ? "" : `<div class="more">${q?.how ? `<p>${esc(q.how)}</p>` : ""}${
     q?.section ? `<p>Section: ${esc(q.section)}</p>` : ""}<small>${rich(category(d))}${d.readable ? "" : " · " + esc(unknown(d))}</small></div>`;
   return `<li class="card${on ? " open" : ""}"><button data-card="${esc(d.id)}" aria-expanded="${on}">${name}<span class="line"${

@@ -164,6 +164,7 @@ main{display:grid;grid-template-columns:250px 1fr 310px;min-height:0}
 .sub h4{margin:var(--space-3) var(--space-3) var(--space-1);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 .sub h4 button{text-transform:inherit;letter-spacing:inherit;font-weight:var(--weight-bold)}
 sup{font-size:.75em;line-height:0}
+.kind b small{font-size:var(--text-xs);font-weight:400}
 .kind .nt{display:grid;place-items:center;color:var(--text)}
 .kind .nt svg{width:14px;height:14px;color:inherit}
 .kind:has(.nt) span{white-space:normal;line-height:1.25}
