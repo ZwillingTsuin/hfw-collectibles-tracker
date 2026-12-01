@@ -1,4 +1,5 @@
 """Done rules, counting, and the hard rule: only group "site" becomes a map marker. No save files needed."""
+import argparse
 import contextlib
 import hashlib
 import io
@@ -172,7 +173,8 @@ class Packs(unittest.TestCase):
     def test_sources(self):
         for url in ("https://example.org/a.zip", "file:///c/a.zip", "http://127.0.0.1:8000/a.zip"):
             self.assertTrue(mappacks.allowed_url(url), url)
-        for url in ("http://example.org/a.zip", "ftp://example.org/a.zip", "file://server/share/a.zip"):
+        for url in ("http://example.org/a.zip", "ftp://example.org/a.zip", "file://server/share/a.zip",
+                    "file:////server/share/a.zip"):
             self.assertFalse(mappacks.allowed_url(url), url)
 
 
@@ -194,7 +196,7 @@ class Paths(unittest.TestCase):
 class Restart(unittest.TestCase):
     def test_same_arguments_same_port_no_new_tab(self):
         command = server.restart_command(["--folder", "x", "--port", "0", "--port=9", "--no-browser"], 4790)
-        self.assertEqual(command[2:], ["--folder", "x", "--port", "4790", "--no-browser"])
+        self.assertEqual(command[2:], ["--port", "4790", "--no-browser"])
 
 
 class Redaction(unittest.TestCase):
@@ -355,6 +357,68 @@ class Search(unittest.TestCase):
                 Path(tmp, "away").rename(folder)
                 app.refresh()
             self.assertIsNone(app.error)
+
+
+class Startup(unittest.TestCase):
+    def test_settings_with_byte_order_mark_and_broken_ones(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "settings.json")
+            for text, expected in (('\ufeff{"source": "x", "pack_source": "y"}', {"source": "x", "pack_source": "y"}),
+                                   ("[]", {}), ('{"source": 5, "other": "z"}', {}), ("{", {}), ("", {})):
+                path.write_text(text, encoding="utf-8")
+                self.assertEqual(server.load_settings(path), expected, text)
+
+    def test_choice_survives_settings_that_cannot_be_saved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = server.App(Path(tmp, "missing folder", "settings.json"))
+            app.store("source", "x")
+            self.assertEqual((app.settings["source"], app.unsaved), ("x", True))
+            self.assertIn("could not be saved", app.notice())
+
+    def test_port_range(self):
+        self.assertEqual(server.port_number("65535"), 65535)
+        for bad in ("70000", "-1", "abc"):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                server.port_number(bad)
+
+    def test_restart_does_not_apply_the_folder_again(self):
+        command = server.restart_command(["--folder", "a", "--folder=b", "--settings", "s"], 5)
+        self.assertEqual(command[2:], ["--settings", "s", "--port", "5", "--no-browser"])
+
+    def test_default_save_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            moved = Path(tmp, "OneDrive", "Documents")
+            (moved / server.GAME_FOLDER).mkdir(parents=True)
+            with unittest.mock.patch.dict(os.environ, {}, clear=False), \
+                    unittest.mock.patch.object(server, "documents_dir", return_value=moved):
+                os.environ.pop("HFWSAVE_SAVE_DIR", None)
+                self.assertEqual(server.default_save_dir(), moved / server.GAME_FOLDER)
+                os.environ["HFWSAVE_SAVE_DIR"] = tmp
+                self.assertEqual(server.default_save_dir(), Path(tmp))
+
+    def test_errors_on_the_page_are_plain(self):
+        for e in (OSError(13, "Permission denied", "C:/x/y.tmp"), TypeError("'list' object"), RecursionError()):
+            text = server.friendly(e)
+            self.assertNotIn("y.tmp", text)
+            self.assertNotIn("object", text)
+
+
+class Remove(unittest.TestCase):
+    def test_a_level_in_use_stays_whole(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "extra" / "7" / "1").mkdir(parents=True)
+            (Path(tmp) / "extra" / "7" / "1" / "2.png").write_bytes(b"t")
+            (Path(tmp) / "packs.json").write_text(json.dumps(
+                {"tag": "t", "standard": {"levels": [0, 6], "unpacked": 1},
+                 "packs": [{"level": 7, "name": "High", "file": "p.zip", "bytes": 1, "unpacked": 1}]}))
+            packs = mappacks.Packs(Path(tmp))
+            with unittest.mock.patch.object(mappacks.os, "replace", side_effect=PermissionError(32, "in use")):
+                with self.assertRaisesRegex(ValueError, "in use"):
+                    packs.remove(7)
+            self.assertTrue((Path(tmp) / "extra" / "7" / "1" / "2.png").is_file())
+            packs.remove(7)
+            self.assertFalse(packs.installed(7))
+            self.assertEqual(list((Path(tmp) / "extra").iterdir()), [])
 
 
 class Places(unittest.TestCase):

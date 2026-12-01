@@ -10,6 +10,12 @@ It goes online only for such a download.
 
 GPL-3.0, see LICENSE.
 """
+import sys
+
+if sys.version_info < (3, 9):  # checked first; keep this file readable for older versions, so the message shows
+    sys.exit("hfw-collectibles-tracker needs Python 3.9 or newer (tested with 3.13). This is Python "
+             + sys.version.split()[0] + ". Get a current one from https://www.python.org/downloads/")
+
 import argparse
 import json
 import os
@@ -17,9 +23,9 @@ import platform
 import re
 import struct
 import subprocess
-import sys
 import threading
 import time
+import urllib.request
 import webbrowser
 import zlib
 from http import HTTPStatus
@@ -66,6 +72,53 @@ GROUPS = ("site", "quest", "unclear")
 CSP = ("default-src 'none'; script-src 'self'; "
        "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+
+
+# ---------------------------------------------------------------- the default save folder
+GAME_FOLDER = "Horizon Forbidden West Complete Edition"
+
+
+def documents_dir():
+    """The Documents folder as Windows knows it. It can be moved, for example into OneDrive or to another drive.
+    -> Path or None (not Windows, or Windows does not say)."""
+    if os.name != "nt":
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class GUID(ctypes.Structure):
+            _fields_ = [("a", wintypes.DWORD), ("b", wintypes.WORD), ("c", wintypes.WORD), ("d", ctypes.c_ubyte * 8)]
+
+        # FOLDERID_Documents {FDD39AD0-238F-46AF-ADB4-6C85480369C7}
+        folder = GUID(0xFDD39AD0, 0x238F, 0x46AF, (ctypes.c_ubyte * 8)(0xAD, 0xB4, 0x6C, 0x85, 0x48, 0x03, 0x69, 0xC7))
+        out = ctypes.c_wchar_p()
+        ask = ctypes.windll.shell32.SHGetKnownFolderPath
+        ask.argtypes = [ctypes.POINTER(GUID), wintypes.DWORD, wintypes.HANDLE, ctypes.POINTER(ctypes.c_wchar_p)]
+        result = ask(ctypes.byref(folder), 0, None, ctypes.byref(out))
+        path = out.value
+        ctypes.windll.ole32.CoTaskMemFree(out)
+        if result == 0 and path:
+            return Path(path)
+    except (OSError, AttributeError, ValueError):
+        pass
+    try:
+        import winreg
+        key = r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders"
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key) as k:
+            return Path(os.path.expandvars(winreg.QueryValueEx(k, "Personal")[0]))
+    except (OSError, ImportError):
+        return None
+
+
+def default_save_dir():
+    """$HFWSAVE_SAVE_DIR, else the game's folder in the Documents folder Windows reports, else in ~/Documents.
+    Of the last two the one that exists counts."""
+    if os.environ.get(ggds.SAVE_DIR_ENV):
+        return hfwsave.default_save_dir()
+    documents = documents_dir()
+    candidates = ([documents / GAME_FOLDER] if documents else []) + [hfwsave.default_save_dir()]
+    return next((c for c in candidates if c.is_dir()), candidates[0])
 
 
 # ---------------------------------------------------------------- paths shown on the page
@@ -304,14 +357,28 @@ def read_save(path):
     return info, done, fog_png(result), meta
 
 
+def load_settings(path):
+    """The settings file, or {} for none or a broken one. Only the two known keys, as text. A byte order mark, as
+    Notepad may write it, is fine."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as e:
+        log.warning("settings ignored: %s: %s", type(e).__name__, e)
+        return {}
+    if not isinstance(data, dict):
+        log.warning("settings ignored: the file does not hold an object")
+        return {}
+    return {k: v for k, v in data.items() if k in ("source", "pack_source") and isinstance(v, str)}
+
+
 # ---------------------------------------------------------------- state + watcher
 class App:
     def __init__(self, settings_file, pack_source=None):
         self.settings_file = Path(settings_file)
-        try:
-            self.settings = json.loads(self.settings_file.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            self.settings = {}
+        self.settings = load_settings(self.settings_file)
+        self.unsaved = False  # the settings could not be written
         self.boot = format(time.time_ns(), "x")
         self.n = 0
         self.changed = threading.Condition()
@@ -344,12 +411,20 @@ class App:
             self.settings[key] = value
         else:
             self.settings.pop(key, None)
-        tmp = self.settings_file.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self.settings, indent=1), encoding="utf-8")
-        os.replace(tmp, self.settings_file)
+        try:
+            tmp = self.settings_file.with_suffix(".tmp")
+            tmp.write_text(json.dumps(self.settings, indent=1), encoding="utf-8")
+            os.replace(tmp, self.settings_file)
+            self.unsaved = False
+        except OSError as e:  # the choice still counts until the server stops
+            self.unsaved = True
+            log.error("settings could not be saved: %s: %s", type(e).__name__, e, exc_info=e)
 
-    def set_source(self, path):
-        path = str(Path(os.path.expandvars(path)).expanduser())
+    def set_source(self, path, typed=False):
+        """typed: entered by hand, so %NAME% may stand for a folder; a picked path is taken as it is."""
+        if typed and not os.path.exists(path):
+            path = os.path.expandvars(path)
+        path = str(Path(path).expanduser())
         if not os.path.isabs(path):  # the page shows paths relative to the user profile
             path = str(Path.home() / path)
         if not os.path.exists(path):
@@ -502,6 +577,8 @@ class App:
     def notice(self):
         """What the page should say above the map: a read problem and parts missing from the shown save."""
         parts = [self.error] if self.error else []
+        if self.unsaved:
+            parts.append("The settings could not be saved: your choice lasts until the server stops.")
         lost = [BLOCKS[k][0] for k in BLOCKS if self.save and self.done[k] is None]
         if lost:
             parts.append(f"Parts of this save could not be read ({', '.join(lost)}); what depends on them is "
@@ -512,7 +589,7 @@ class App:
         with self.work:
             shown = view(self.data or {"types": [], "items": []}, self.done)
             source = self.settings.get("source")
-            default = hfwsave.default_save_dir()
+            default = default_save_dir()
             return shown | {
                 "version": self.version, "source": pretty(source),
                 "source_is_file": bool(source) and os.path.isfile(source),
@@ -550,6 +627,17 @@ def ask_path(what, start):
 
 
 # ---------------------------------------------------------------- HTTP
+def friendly(e):
+    """What the page says about a failed request. Details are in the log."""
+    if isinstance(e, subprocess.TimeoutExpired):
+        return "The file dialog was open for too long."
+    if isinstance(e, OSError):
+        return "The file or folder could not be accessed" + (f" ({e.strerror})." if e.strerror else ".")
+    if isinstance(e, (json.JSONDecodeError, UnicodeError, TypeError, RecursionError)):
+        return "The request was not understood."
+    return str(e)  # our own messages
+
+
 class Handler(BaseHTTPRequestHandler):
     app = None
     server_version = NAME
@@ -622,6 +710,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/api/fog.png":
             fog = app.fog
             return self.send(fog, "image/png") if fog else self.refuse(404)
+        if url.path == "/api/ping":
+            return self.send({"app": NAME})
         if url.path == "/api/log":
             return self.send({"header": report_header(app), "text": tracklog.text()})
         if url.path == "/api/packs":
@@ -651,12 +741,14 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 <= size <= 10_000:
                 return self.refuse(413)
             body = json.loads(self.rfile.read(size) or b"{}")
+            if not isinstance(body, dict):
+                raise TypeError("the request body is not an object")
             path = body.get("path", "")
             if not isinstance(path, str):
                 raise ValueError("path must be text")
             app = self.app
             if self.path == "/api/source":
-                app.set_source(path or str(hfwsave.default_save_dir()))
+                app.set_source(path or str(default_save_dir()), typed=bool(path))
             elif self.path in ("/api/packs/download", "/api/packs/remove"):
                 level = body.get("level")
                 if not isinstance(level, int):
@@ -678,8 +770,8 @@ class Handler(BaseHTTPRequestHandler):
                     start = app.settings.get("source")
                     if start and os.path.isfile(start):
                         start = os.path.dirname(start)
-                    if not start and hfwsave.default_save_dir().is_dir():
-                        start = str(hfwsave.default_save_dir())
+                    if not start and default_save_dir().is_dir():
+                        start = str(default_save_dir())
                     chosen = ask_path(what, start)
                 finally:
                     app.dialog.release()
@@ -688,9 +780,9 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 return self.refuse(404)
             self.send({"ok": True})
-        except (ValueError, AttributeError, OSError, subprocess.TimeoutExpired) as e:
+        except (ValueError, TypeError, RecursionError, OSError, subprocess.TimeoutExpired) as e:
             log.warning("request %s refused: %s: %s", urlsplit(self.path).path, type(e).__name__, e, exc_info=e)
-            self.refuse(400, str(e))
+            self.refuse(400, friendly(e))
 
 
 class Server(ThreadingHTTPServer):
@@ -725,15 +817,34 @@ def serve(app, port, patience=0):
             time.sleep(0.3)
 
 
+def already_running(port):
+    """Whether this app already answers on the port."""
+    if not port:
+        return False
+    try:  # no proxy: this must stay on this PC
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(f"http://127.0.0.1:{port}/api/ping", timeout=1.5) as r:
+            return json.loads(r.read(200)).get("app") == NAME
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def port_number(text):
+    if not text.isdigit() or int(text) > 65535:
+        raise argparse.ArgumentTypeError("a port is a number from 0 to 65535")
+    return int(text)
+
+
 def restart_command(argv, port):
-    """The same arguments again, on the same port and without opening another browser tab."""
+    """The same arguments again, on the same port and without opening another browser tab. Not --folder: it is saved
+    already, and the page may have chosen another one since."""
     kept, skip = [], False
     for arg in argv:
         if skip:
             skip = False
-        elif arg == "--port":
+        elif arg in ("--port", "--folder"):
             skip = True
-        elif not arg.startswith("--port=") and arg != "--no-browser":
+        elif not arg.startswith(("--port=", "--folder=")) and arg != "--no-browser":
             kept.append(arg)
     return [sys.executable, str(ROOT / "server.py"), *kept, "--port", str(port), "--no-browser"]
 
@@ -752,8 +863,8 @@ def run_again(command):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=f"{NAME} (local, saves are only read)")
-    ap.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"default {DEFAULT_PORT}; 0 = any free port")
+    ap = argparse.ArgumentParser(description=f"{NAME} (local, saves are only read)", allow_abbrev=False)
+    ap.add_argument("--port", type=port_number, default=DEFAULT_PORT, help=f"default {DEFAULT_PORT}; 0 = any free port")
     ap.add_argument("--no-browser", action="store_true", help="do not open the browser")
     ap.add_argument("--folder", help="save folder or save file (remembered)")
     ap.add_argument("--settings", default=str(ROOT / "settings.json"), help="settings file")
@@ -761,15 +872,22 @@ def main():
     ap.add_argument("--pack-source", help="where map packs come from: https, file or a server on this PC "
                     "(default: this project's GitHub release)")
     args = ap.parse_args()
+    if not os.environ.get(CHILD_ENV) and already_running(args.port):
+        url = f"http://127.0.0.1:{args.port}/"
+        print(f"{NAME} is already running: {url}")
+        if args.folder:
+            print("--folder was not applied; choose the folder in the page (menu > Save).")
+        if not args.no_browser:
+            webbrowser.open(url)
+        return
     tracklog.setup(args.log_dir)
     log.info("start%s", " after a restart" if os.environ.get(CHILD_ENV) else "")
     app = App(args.settings, args.pack_source)
     try:
         if args.folder:
             app.set_source(args.folder)
-    except ValueError as e:
-        log.error("--folder refused: %s", e)
-        sys.exit(str(e))
+    except (ValueError, OSError) as e:  # start anyway: the page can choose another folder
+        log.warning("--folder was not applied: %s: %s", type(e).__name__, e)
     app.refresh()
     log.info("%s", report_header(app).replace("\n", "; "))
     httpd = serve(app, args.port, 8 if os.environ.get(CHILD_ENV) else 0)

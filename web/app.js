@@ -344,7 +344,7 @@ function drawPacks() {
     let right;
     if (r.job) {
       const pct = Math.floor((100 * r.job.done) / Math.max(1, r.job.total));
-      right = `<span class="job">${r.job.step} ${pct} %</span>${btn("cancel", r.level, "close", "Cancel", "Stop the download")}`;
+      right = `<span class="job">${r.job.step === "Cancelling" ? "Cancelling…" : `${r.job.step} ${pct} %`}</span>${btn("cancel", r.level, "close", "Cancel", "Stop the download")}`;
     } else if (r.queued) right = '<span class="job">Waiting</span>';
     else if (r.included) right = `<span class="have-it">${icon("check")}Included</span>`;
     else if (r.installed) {

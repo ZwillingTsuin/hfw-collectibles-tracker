@@ -12,6 +12,8 @@ import os
 import re
 import shutil
 import threading
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -32,15 +34,30 @@ class Cancelled(Exception):
 def allowed_url(url):
     """https anywhere; a local file or a server on this PC for testing. Nothing else."""
     p = urllib.parse.urlsplit(url)
-    return (p.scheme == "https" or (p.scheme == "file" and p.netloc in ("", "localhost"))
+    return (p.scheme == "https"  # file: only on this PC, not a share (file:////server/share)
+            or (p.scheme == "file" and p.netloc in ("", "localhost") and not p.path.startswith("//"))
             or (p.scheme == "http" and p.hostname in LOCAL_HOSTS))
+
+
+def message(e):
+    """What the page says about a failed download. Details are in the log."""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"The download failed: the server answered {e.code}" + (
+            " (is there a release yet?)." if e.code == 404 else ".")
+    if isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError)):
+        return "The download failed: the server could not be reached."
+    if isinstance(e, OSError):
+        return "The download failed: a file could not be written" + (f" ({e.strerror})." if e.strerror else ".")
+    if isinstance(e, zipfile.BadZipFile):
+        return "The downloaded archive is damaged; rejected."
+    return str(e) if isinstance(e, ValueError) else "The download failed."
 
 
 class Packs:
     def __init__(self, map_dir, source=None, on_change=lambda: None):
         self.dir = Path(map_dir)
         self.extra = self.dir / "extra"
-        self.part = self.extra / ".part"
+        self.part = self.extra / f".part-{os.getpid()}"  # its own per process
         try:
             self.manifest = json.loads((self.dir / "packs.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -106,6 +123,7 @@ class Packs:
                 raise ValueError(f"Not enough free disk space (about {need / 1e9:.1f} GB needed).")
             self.errors.clear()
             self.stop.clear()
+            self._clean_leftovers()
             self.queue = [p["level"] for p in wanted]
             log.info("map pack download asked for: zoom %s, from %s", self.queue,
                      self.source.split("?")[0])
@@ -114,6 +132,9 @@ class Packs:
 
     def cancel(self):
         self.stop.set()
+        with self.lock:
+            if self.job:
+                self.job["step"] = "Cancelling"  # a stalled connection takes until its timeout
 
     def remove(self, level):
         """Delete this level and the ones above it, which need it."""
@@ -121,11 +142,28 @@ class Packs:
         with self.lock:
             if self.job or self.queue:
                 raise ValueError("Wait for the download to finish or cancel it.")
-            for p in reversed(self.packs):
-                if p["level"] >= level and self.installed(p["level"]):
-                    shutil.rmtree(self.extra / str(p["level"]))
-                    log.info("map pack removed: zoom %d", p["level"])
-        self.on_change()
+            try:
+                for p in reversed(self.packs):
+                    if p["level"] >= level and self.installed(p["level"]):
+                        # rename first: that works for the whole level or not at all, so none is left half there
+                        trash = self.extra / f".trash-{p['level']}-{time.time_ns()}"
+                        os.replace(self.extra / str(p["level"]), trash)
+                        shutil.rmtree(trash, ignore_errors=True)
+                        log.info("map pack removed: zoom %d", p["level"])
+            except OSError as e:
+                log.warning("map pack not removed: %s: %s", type(e).__name__, e, exc_info=e)
+                raise ValueError("The map level is in use by another program. Try again in a moment.") from e
+            finally:
+                self.on_change()
+
+    def _clean_leftovers(self):
+        """Delete what an earlier removal or a crashed download left behind."""
+        for old in list(self.extra.glob(".trash-*")) + list(self.extra.glob(".part*")):
+            try:
+                if old.name.startswith(".trash") or time.time() - old.stat().st_mtime > 86400:
+                    shutil.rmtree(old, ignore_errors=True)
+            except OSError:
+                pass
 
     # ------------------------------------------------------------ worker
     def _run(self):
@@ -140,13 +178,14 @@ class Packs:
                 self._install(pack)
                 log.info("map pack installed: %s (%d bytes, checksum matched)", pack["file"], pack["bytes"])
             except Exception as e:  # whatever goes wrong: report it, leave nothing half installed
-                if isinstance(e, Cancelled):
+                cancelled = isinstance(e, Cancelled) or self.stop.is_set()  # also a timeout after "Cancel"
+                if cancelled:
                     log.info("map pack download cancelled: %s", pack["file"])
                 else:
                     log.exception("map pack %s failed: %s: %s", pack["file"], type(e).__name__, e)
                 with self.lock:
-                    if not isinstance(e, Cancelled):
-                        self.errors[pack["level"]] = str(e)
+                    if not cancelled:
+                        self.errors[pack["level"]] = message(e)
                     self.queue.clear()
             finally:
                 shutil.rmtree(self.part, ignore_errors=True)
