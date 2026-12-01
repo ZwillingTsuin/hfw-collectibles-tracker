@@ -51,6 +51,10 @@ playthrough: if the folder holds several, the most recently written save wins.
 The map images **come from the game** (its in-game world map) and are included for convenience. Rights to them
 belong to the game's owners; the GPL-3.0 license of this project covers its code, not these images.
 
+The **map symbols** for datapoints, campfires and settlements in `web/icons/` also come from the game and are
+included for the same reason, under the same note. Like the game, they use one data symbol for text, glyph, RCC and
+relic data. `tools/copy_icons.py` copies them from a local export; without them the page uses its own line icons.
+
 Zoom levels 0-6 ship with the repository. Above the highest level you have, the map is scaled up. In the settings
 (folder button) you can download sharper levels:
 
@@ -99,8 +103,8 @@ mistakes; "Unclear" means just that. It was made for game version 1.5.80.0.
 `data/places.json` holds the positions of campfires and settlements (with settlement names), for orientation. It
 was extracted from the game's data with the author's own map tooling and reduced by `tools/extract_places.py`.
 
-The map tiles in `map/tiles/` come from the game (see above). The repository contains **no game icons and no save
-files**; the markers and icons are drawn for this tool.
+The map tiles in `map/tiles/` and the symbols in `web/icons/` come from the game (see above). The other icons of
+the page are drawn for this tool. The repository contains **no save files**.
 
 Saves are read with [hfwsave](vendor/hfwsave) v0.3.0 (a copy of the author's save decoder, GPL-3.0, including a
 type description from [odradek](https://github.com/ShadelessFox/odradek) by ShadelessFox, GPL-3.0). It was tested on
@@ -114,7 +118,7 @@ mappacks.py           optional map packs: download, check, unpack, remove
 web/                  the page (plain HTML, CSS, JavaScript; no build step)
 data/                 datapoint list and places
 map/                  tiles (zoom 0-6) and packs.json
-tools/                build data/places.json and the map packs
+tools/                build data/places.json, the map packs and web/icons/
 vendor/hfwsave/       save decoder (unchanged copy of v0.3.0)
 tests/                python -m unittest
 ```

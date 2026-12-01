@@ -123,6 +123,22 @@ main{display:grid;grid-template-columns:250px 1fr 310px;min-height:0}
 .place.settlement .pin svg{width:15px;height:15px}
 .overview .place.campfire{display:none}
 .kind.quiet svg{color:var(--text-muted)}
+/* the game's map symbols: missing in full colour, collected greyed and smaller with a check badge */
+.gi{flex:none;object-fit:contain}
+.kind .gi,.li-h .gi,.mp-h .gi{width:24px;height:24px;margin:-4px}
+.pin.game{position:relative;background:none;border:0;border-radius:0}
+.pin.game .gi{width:100%;height:100%;grid-area:1/1}
+.pin.game.miss{filter:var(--drop-pin) drop-shadow(0 0 3px var(--accent))}
+.pin.game.have{opacity:.75}
+.pin.game.have .gi{filter:grayscale(1) brightness(.7) var(--drop-pin)}
+.pin.game.have b{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:13px;height:13px;border-radius:var(--radius-round);background:var(--ok);color:var(--surface-0)}
+.pin.game.have b svg{width:9px;height:9px;stroke-width:4}
+.place .pin,.place.settlement .pin{background:none;border:0;opacity:.85}
+.place .pin .gi{width:100%;height:100%;filter:var(--drop-pin)}
+.legend .pin.game{width:24px;height:24px}
+.legend .pin.game b{width:10px;height:10px}
+.legend .pin.game b svg{width:7px;height:7px}
+.kind[aria-pressed=false] .gi{filter:grayscale(1)}
 /* map quality */
 #packs{list-style:none;margin:0 0 var(--space-3);padding:0;display:flex;flex-direction:column;gap:var(--space-2)}
 #packs li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--surface-2);font-size:var(--text-m)}

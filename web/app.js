@@ -1,4 +1,4 @@
-import { icon, kindIcon } from "./icons.js";
+import { icon, kindIcon, placeIcon, hasGameIcon, useGameIcons } from "./icons.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -78,9 +78,9 @@ function drawPlaces() {
   for (const kind of ["campfire", "settlement"]) {
     if (!placeLayers[kind]) {
       placeLayers[kind] = L.layerGroup((S.places || []).filter((p) => p.kind === kind).map((p) => {
-        const size = kind === "campfire" ? 19 : 22;
+        const size = kind === "campfire" ? 26 : 32;
         const m = L.marker(toLatLng(...p.pos), { zIndexOffset: -1000, keyboard: false,
-          icon: L.divIcon({ className: `pin-box place ${kind}`, html: `<div class="pin">${icon(kind)}</div>`, iconSize: [size, size] }) });
+          icon: L.divIcon({ className: `pin-box place ${kind}`, html: `<div class="pin">${placeIcon(kind)}</div>`, iconSize: [size, size] }) });
         return m.bindTooltip(esc(p.name || "Campfire"), { direction: "top", offset: [0, -8] });
       }));
     }
@@ -92,11 +92,16 @@ const label = (d) => (d.collected || ui.names ? d.name || "Unnamed datapoint" : 
 const visible = (d) => !ui.off.has(d.kind) && (ui.collected || !d.collected);
 
 function pinIcon(d) {
-  if (d.collected) return L.divIcon({ className: "pin-box", html: `<div class="pin have">${icon("check")}</div>`, iconSize: [18, 18] });
-  return L.divIcon({ className: "pin-box", html: `<div class="pin miss">${icon(kindIcon(d.kind))}</div>`, iconSize: [28, 28] });
+  const game = hasGameIcon(d.kind); // the symbols have air around them, so their box is larger
+  if (d.collected) {
+    return L.divIcon({ className: "pin-box", iconSize: game ? [34, 34] : [18, 18],
+      html: game ? `<div class="pin game have">${kindIcon(d.kind)}<b>${icon("check")}</b></div>` : `<div class="pin have">${icon("check")}</div>` });
+  }
+  return L.divIcon({ className: "pin-box", iconSize: game ? [44, 44] : [28, 28],
+    html: `<div class="pin ${game ? "game " : ""}miss">${kindIcon(d.kind)}</div>` });
 }
 
-const popup = (d, status) => `<div class="mp-h">${icon(kindIcon(d.kind))}<span>${esc(label(d))}</span></div>
+const popup = (d, status) => `<div class="mp-h">${kindIcon(d.kind)}<span>${esc(label(d))}</span></div>
   <div class="mp-n">${esc(d.kind)}\n${esc(status)}</div>`;
 
 function drawMarkers() {
@@ -171,13 +176,15 @@ function drawFilters() {
     const names = [...kinds.keys()].filter((k) => k.startsWith(BS) === burning).sort();
     if (!names.length) continue;
     html += `<section><h3><button data-region="${burning}" title="Show or hide all of ${title}">${title}</button></h3>${names.map((k) =>
-      `<button class="kind" data-kind="${esc(k)}" aria-pressed="${!ui.off.has(k)}">${icon(kindIcon(k))}<span>${esc(shortKind(k))}</span><b>${
+      `<button class="kind" data-kind="${esc(k)}" aria-pressed="${!ui.off.has(k)}">${kindIcon(k)}<span>${esc(shortKind(k))}</span><b>${
         S.save ? count(kinds.get(k)) : kinds.get(k).length}</b></button>`).join("")}</section>`;
   }
   html += `<section><h3>Map</h3>${layers.map(([key, ic, name]) =>
     `<button class="kind quiet" data-layer="${key}" aria-pressed="${ui[key]}"${key === "fog" ? ' title="Darkens what your save has not uncovered (fog of war)"' : ""}>${
-      icon(ic)}<span>${name}</span></button>`).join("")}</section>`;
-  html += `<div class="legend"><span><i class="pin miss"></i>Missing</span><span><i class="pin have"></i>Collected</span><span><i class="pin doubt">?</i>Unclear</span></div>`;
+      ic === "fog" ? icon(ic) : placeIcon(ic)}<span>${name}</span></button>`).join("")}</section>`;
+  const sample = S.icons.includes("dp_text") ? kindIcon("Text") : "";
+  html += `<div class="legend"><span><i class="pin ${sample ? "game " : ""}miss">${sample}</i>Missing</span><span><i class="pin ${
+    sample ? "game " : ""}have">${sample}${sample ? `<b>${icon("check")}</b>` : ""}</i>Collected</span><span><i class="pin doubt">?</i>Unclear</span></div>`;
   if (S.draft) html += `<p class="fine">Datapoint list: draft${S.game_version ? ", game " + esc(S.game_version) : ""}.</p>`;
   $("#filters").innerHTML = html;
 }
@@ -198,7 +205,7 @@ function drawLists() {
   const key = (d) => `${ui.tab === "quests" ? d.quest?.name || "￿" : ""}|${d.kind}|${ui.names ? d.name : d.id}`;
   open.sort((a, b) => key(a).localeCompare(key(b)));
   const rows = open.map((d) => {
-    const name = `<div class="li-h">${icon(kindIcon(d.kind))}<span class="${ui.names ? "" : "veil"}">${esc(label(d))}</span></div>`;
+    const name = `<div class="li-h">${kindIcon(d.kind)}<span class="${ui.names ? "" : "veil"}">${esc(label(d))}</span></div>`;
     if (ui.tab === "quests") {
       return `<li>${name}<p>${esc(questLine(d))}</p>${ui.names && d.quest?.how ? `<p>${esc(d.quest.how)}</p>` : ""}<small>${esc(d.kind)}</small></li>`;
     }
@@ -289,6 +296,7 @@ async function watchPacks() { // while a download runs, ask for its progress
 }
 
 function render() {
+  useGameIcons(S.icons || []);
   drawBar();
   drawFilters();
   drawLists();

@@ -42,4 +42,17 @@ const KINDS = [[/audio/i, "audio"], [/hologram/i, "hologram"], [/glyph/i, "glyph
   [/rcc/i, "chip"], [/relic/i, "ruin"], [/museum/i, "museum"], [/salvage/i, "wrench"], [/companion/i, "people"],
   [/mission control/i, "antenna"], [/side quest/i, "flag"], [/- quests$|^burning shores - quests$/i, "flag"],
   [/world/i, "globe"], [/text/i, "text"]];
-export const kindIcon = (kind) => (KINDS.find(([re]) => re.test(kind)) || [0, "text"])[1];
+const kindName = (kind) => (KINDS.find(([re]) => re.test(kind)) || [0, "text"])[1];
+
+// The game's own map symbols (web/icons/, see README); the line icons above stand in for any that are missing.
+// The game draws text, glyph, RCC and relic data with the same data symbol.
+const GAME = { audio: "dp_audio", hologram: "dp_holo", glyph: "dp_glyph", blackbox: "black_box", chip: "dp_rcc",
+  ruin: "dp_relic", wrench: "salvage", campfire: "campfire", settlement: "settlement" };
+let available = new Set();
+export const useGameIcons = (names) => { available = new Set(names); };
+const picture = (file, fallback) => (available.has(file)
+  ? `<img class="gi" src="/icons/${file}.png" alt="">` : icon(fallback));
+
+export const kindIcon = (kind) => { const name = kindName(kind); return picture(GAME[name] || "dp_text", name); };
+export const placeIcon = (place) => picture(place, place);
+export const hasGameIcon = (kind) => available.has(GAME[kindName(kind)] || "dp_text");

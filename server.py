@@ -37,6 +37,7 @@ NAME = "hfw-datapoint-tracker"
 DATA_FILE = ROOT / "data" / "datapoints.json"
 PLACES_FILE = ROOT / "data" / "places.json"
 MAP_DIR = ROOT / "map"
+ICON_DIR = ROOT / "web" / "icons"
 WEB = ROOT / "web"
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/app.css": ("app.css", "text/css"), "/icons.js": ("icons.js", "text/javascript")}
@@ -324,6 +325,7 @@ class App:
                 "source_is_file": bool(source) and os.path.isfile(source),
                 "default_dir": str(default), "default_exists": default.is_dir(),
                 "map": self.packs.status(), "places": self.places,
+                "icons": sorted(p.stem for p in ICON_DIR.glob("*.png")),
                 "save": self.save, "fog": self.fog is not None, "error": self.error,
                 "draft": bool(self.data and self.data.get("draft")),
                 "game_version": self.data and self.data.get("game_version"),
@@ -405,6 +407,12 @@ class Handler(BaseHTTPRequestHandler):
         if url.path in STATIC:
             name, kind = STATIC[url.path]
             return self.send((WEB / name).read_bytes(), kind)
+        m = re.fullmatch(r"/icons/([a-z_]+)\.png", url.path)
+        if m:
+            try:
+                return self.send((ICON_DIR / f"{m[1]}.png").read_bytes(), "image/png", cache="max-age=3600")
+            except OSError:
+                return self.refuse(404)
         if url.path == "/api/state":
             since = parse_qs(url.query).get("since", [""])[0]
             if since:  # long poll: answer when something changed
