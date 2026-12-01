@@ -1,15 +1,29 @@
 """Done rules, counting, and the hard rule: only group "site" becomes a map marker. No save files needed."""
+import contextlib
 import hashlib
+import io
 import json
+import logging
+import os
 import sys
 import tempfile
 import unittest
+import unittest.mock
 import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import mappacks  # noqa: E402
 import server  # noqa: E402
+import tracklog  # noqa: E402
+
+
+def quiet():
+    """Back to no log output, and let go of files in temporary folders."""
+    for handler in list(tracklog.log.handlers):
+        tracklog.log.removeHandler(handler)
+        handler.close()
+    tracklog.log.addHandler(logging.NullHandler())
 
 
 def everything(data):
@@ -180,6 +194,78 @@ class Restart(unittest.TestCase):
     def test_same_arguments_same_port_no_new_tab(self):
         command = server.restart_command(["--folder", "x", "--port", "0", "--port=9", "--no-browser"], 4790)
         self.assertEqual(command[2:], ["--folder", "x", "--port", "4790", "--no-browser"])
+
+
+class Redaction(unittest.TestCase):
+    home, users = r"C:\Users\Jane Doe", ["Jane Doe"]
+
+    def clean(self, text):
+        out = tracklog.redact(text, self.home, self.users)
+        self.assertNotRegex(out.lower(), r"jane|doe", out)
+        return out
+
+    def test_profile_folder_in_every_spelling(self):
+        for text in (self.home + r"\Documents\x.dat", "c:/users/jane doe/Documents/x.dat",
+                     r"[Errno 13] denied: 'C:\\Users\\Jane Doe\\x.dat'", "file:///C:/Users/Jane%20Doe/x.zip",
+                     self.home, "opening " + self.home + " failed"):
+            self.assertIn("%USERPROFILE%", self.clean(text), text)
+
+    def test_user_name_on_its_own_and_other_profiles(self):
+        self.assertEqual(self.clean("owner Jane Doe."), "owner %USERPROFILE%.")
+        self.assertEqual(self.clean(r"D:\Users\JANEDO~1\AppData\x"), r"%USERPROFILE%\AppData\x")
+        self.assertEqual(tracklog.redact(r"C:\Users\Other Person\x", self.home, []), r"%USERPROFILE%\x")
+
+    def test_account_number_and_address_login(self):
+        out = self.clean(r"Documents\Horizon Forbidden West Complete Edition\76561190000000001\autosave0.dat")
+        self.assertEqual(out, r"Documents\Horizon Forbidden West Complete Edition\<id>\autosave0.dat")
+        self.assertEqual(self.clean("https://me:secret@example.org/a.zip"), "https://example.org/a.zip")
+
+    def test_ordinary_text_stays(self):
+        text = r"save read: quicksave3.dat, 812345 bytes from D:\Saves, decoded in 0.18 s"
+        self.assertEqual(self.clean(text), text)
+
+    def test_every_log_line_and_traceback_is_redacted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tracklog.setup(tmp)
+            try:
+                name = str(Path.home() / "secret folder" / "x.dat")
+                with contextlib.redirect_stderr(io.StringIO()):
+                    tracklog.setup(tmp)
+                    try:
+                        raise OSError(13, "denied", name)
+                    except OSError:
+                        tracklog.log.exception("cannot read %s", name)
+                written = Path(tmp, "tracker.log").read_text(encoding="utf-8")
+                for text in (written, tracklog.text()):
+                    self.assertIn("Traceback", text)
+                    self.assertIn("%USERPROFILE%", text)
+                    self.assertNotIn(str(Path.home()).lower(), text.lower().replace("\\\\", "\\"))
+            finally:
+                quiet()
+
+
+class LogContents(unittest.TestCase):
+    def test_a_save_read_logs_no_contents(self):
+        info = {"file": "autosave0.dat", "title": "SECRET QUEST - Level 9 - 1:00:00", "quest": "SECRET QUEST",
+                "kind": "Autosave", "position": [1234.56, -987.65]}
+        done = {"fact": {"SECRETFACT"}, "quest": set(), "container": set()}
+        meta = {"build": "b1", "format": 5, "bytes": 99}
+        with tempfile.TemporaryDirectory() as tmp:
+            tracklog.setup(Path(tmp) / "logs")
+            try:
+                Path(tmp, "autosave0.dat").write_bytes(b"x")
+                old = Path(tmp, "autosave0.dat").stat().st_mtime - 60
+                os.utime(Path(tmp, "autosave0.dat"), (old, old))
+                app = server.App(Path(tmp) / "settings.json")
+                app.settings["source"] = tmp
+                with unittest.mock.patch.object(server, "read_save", return_value=(info, done, None, meta)):
+                    app.refresh()
+                text = tracklog.text()
+                self.assertIn("save read: autosave0.dat, 99 bytes, game build b1", text)
+                for secret in ("SECRET", "1234.5", "987.6", "Autosave"):
+                    self.assertNotIn(secret, text)
+            finally:
+                quiet()
 
 
 class Places(unittest.TestCase):

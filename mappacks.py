@@ -7,15 +7,17 @@ Standard library only. GPL-3.0, see LICENSE.
 """
 import hashlib
 import json
+import logging
 import os
 import re
 import shutil
-import sys
 import threading
 import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
+
+log = logging.getLogger("tracker")
 
 DEFAULT_SOURCE = "https://github.com/ZwillingTsuin/hfw-collectibles-tracker/releases/download/{tag}/"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
@@ -105,6 +107,8 @@ class Packs:
             self.errors.clear()
             self.stop.clear()
             self.queue = [p["level"] for p in wanted]
+            log.info("map pack download asked for: zoom %s, from %s", self.queue,
+                     self.source.split("?")[0])
             self.thread = threading.Thread(target=self._run, daemon=True)
             self.thread.start()
 
@@ -120,6 +124,7 @@ class Packs:
             for p in reversed(self.packs):
                 if p["level"] >= level and self.installed(p["level"]):
                     shutil.rmtree(self.extra / str(p["level"]))
+                    log.info("map pack removed: zoom %d", p["level"])
         self.on_change()
 
     # ------------------------------------------------------------ worker
@@ -133,9 +138,12 @@ class Packs:
                 self.job = {"level": pack["level"], "step": "Downloading", "done": 0, "total": pack["bytes"]}
             try:
                 self._install(pack)
+                log.info("map pack installed: %s (%d bytes, checksum matched)", pack["file"], pack["bytes"])
             except Exception as e:  # whatever goes wrong: report it, leave nothing half installed
-                if not isinstance(e, Cancelled):
-                    print(f"map pack {pack['file']}: {type(e).__name__}: {e}", file=sys.stderr)
+                if isinstance(e, Cancelled):
+                    log.info("map pack download cancelled: %s", pack["file"])
+                else:
+                    log.exception("map pack %s failed: %s: %s", pack["file"], type(e).__name__, e)
                 with self.lock:
                     if not isinstance(e, Cancelled):
                         self.errors[pack["level"]] = str(e)

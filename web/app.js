@@ -2,6 +2,12 @@ import { icon, typeIcon, hasGameIcon, useGameIcons } from "./icons.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// an error message with a way to the log
+function showError(el, message) {
+  el.hidden = !message;
+  el.innerHTML = message ? `<span title="${esc(message)}">${esc(message)}</span><button type="button" class="details" data-report>Show details</button>` : "";
+}
+
 // the game writes a company name as "Heaven<sup>¢</sup>"; the list carries it without markup
 const rich = (s) => esc(s).replace(/¢/g, "<sup>¢</sup>");
 const BS = "Burning Shores - ";
@@ -307,8 +313,7 @@ function drawBar() {
     $("#total").title = "Everything the save can tell about. Types it cannot read are not counted.";
     $("#total").innerHTML = `${icon("logo")}<b>${every[0]} / ${every[1]}</b><span>collected</span>`;
   }
-  $("#notice").hidden = !S.error;
-  $("#notice").textContent = S.error || "";
+  showError($("#notice"), S.error);
   $("#b-collected").setAttribute("aria-pressed", ui.collected);
 }
 
@@ -339,7 +344,7 @@ function drawPacks() {
         above ? "Also removes the levels above it" : "Delete this level from your disk", busy)}`;
     } else right = btn("download", r.level, "download", "Download", `Downloads ${size(fetch)}`, busy);
     const note = r.installed || r.included ? `${size(r.disk || r.bytes)} on disk` : fetch > r.bytes ? `${size(fetch)} with the level below` : size(r.bytes);
-    return `<li><div><b>${esc(r.name)}</b><small>${note}</small></div>${right}${r.error ? `<p class="error">${esc(r.error)}</p>` : ""}</li>`;
+    return `<li><div><b>${esc(r.name)}</b><small>${note}</small></div>${right}${r.error ? `<p class="error"><span>${esc(r.error)}</span><button type="button" class="details" data-report>Show details</button></p>` : ""}</li>`;
   }).join("");
   if (html !== packsDrawn) $("#packs").innerHTML = packsDrawn = html; // unchanged rows keep hover and focus
 }
@@ -403,11 +408,10 @@ async function follow() { // long poll: the server answers as soon as something 
     try {
       await load(S?.version);
       if (!down) $("#bar").classList.remove("offline");
-    } catch {
+    } catch (e) {
       if (down) return;
       $("#bar").classList.add("offline");
-      $("#notice").hidden = false;
-      $("#notice").textContent = "The local server is not running.";
+      showError($("#notice"), e instanceof TypeError ? "The local server is not running." : "The local server reported an error.");
       await new Promise((done) => setTimeout(done, 3000));
       if (S) S.version = "reconnect";
     }
@@ -428,6 +432,36 @@ const fromMenu = (open) => () => { menu.hidePopover(); open(); };
 $("#m-save").onclick = fromMenu(openSource);
 $("#m-settings").onclick = fromMenu(() => { $("#p-error").hidden = true; settings.showModal(); });
 $("#m-about").onclick = fromMenu(() => intro.showModal());
+
+// ---------------------------------------------------------------- report a problem: shows the log, sends nothing
+const report = $("#report"), reportLog = $("#report-log"), copyLabel = $("#report-copy span:last-child");
+async function openReport() {
+  if (menu.matches(":popover-open")) menu.hidePopover();
+  copyLabel.textContent = "Copy";
+  reportLog.textContent = "Loading the log …";
+  if (!report.open) report.showModal();
+  try {
+    const r = await fetch("/api/log");
+    if (!r.ok) throw new Error(r.statusText);
+    const { header, text } = await r.json();
+    reportLog.textContent = `${header}\n\n${text}`; // what you see is what Copy copies
+  } catch {
+    reportLog.textContent = "The local server does not answer. The log is the file logs/tracker.log in the app folder.";
+  }
+  reportLog.scrollTop = reportLog.scrollHeight;
+}
+$("#m-report").onclick = openReport;
+$("#report-close").onclick = () => report.close();
+$("#report-copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(reportLog.textContent);
+    copyLabel.textContent = "Copied";
+  } catch { // no clipboard access: select the text instead
+    getSelection().selectAllChildren(reportLog);
+    copyLabel.textContent = document.execCommand("copy") ? "Copied" : "Press Ctrl+C";
+  }
+};
+document.addEventListener("click", (e) => { if (e.target.closest("[data-report]")) openReport(); });
 $("#source-close").onclick = () => source.close();
 $("#settings-close").onclick = () => settings.close();
 
@@ -441,8 +475,7 @@ async function act(url, body, closes = true, dialog = source, error = $("#s-erro
     await load();
     if (closes && (url === "/api/source" || S.source !== before)) source.close();
   } catch (e) {
-    error.textContent = e.message;
-    error.hidden = false;
+    showError(error, e.message);
   }
   dialog.classList.remove("busy");
 }
@@ -479,8 +512,7 @@ async function power(what) {
       menu.hidePopover();
       return say("The server is not running", START_AGAIN);
     }
-    $("#a-error").textContent = e.message;
-    $("#a-error").hidden = false;
+    showError($("#a-error"), e.message);
     return;
   }
   menu.hidePopover();

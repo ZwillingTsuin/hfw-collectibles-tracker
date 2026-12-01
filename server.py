@@ -4,7 +4,8 @@ hfw-collectibles-tracker: a local page that shows which collectibles a Horizon F
   python server.py [--port 4790] [--no-browser] [--folder SAVES] [--settings FILE] [--pack-source URL]
 
 Standard library only. The server binds 127.0.0.1. Save files are opened for reading only; nothing is written
-into the save folder. This program writes only its settings file and, if you download a map pack, map/extra/.
+into the save folder. This program writes only its settings file, its log (logs/) and, if you download a map
+pack, map/extra/.
 It goes online only for such a download.
 
 GPL-3.0, see LICENSE.
@@ -12,6 +13,7 @@ GPL-3.0, see LICENSE.
 import argparse
 import json
 import os
+import platform
 import re
 import struct
 import subprocess
@@ -31,8 +33,12 @@ sys.path.insert(1, str(ROOT))
 import hfwsave  # noqa: E402
 from hfwsave import decoder, ggds, progress  # noqa: E402
 import mappacks  # noqa: E402
+import tracklog  # noqa: E402
+from tracklog import log  # noqa: E402
 
 NAME = "hfw-collectibles-tracker"
+VERSION = "0.1.0"
+ISSUES = "https://github.com/ZwillingTsuin/hfw-collectibles-tracker/issues/new"
 
 DATA_FILE = ROOT / "data" / "collectables.json"
 PLACES_FILE = ROOT / "data" / "places.json"
@@ -256,7 +262,9 @@ def read_save(path):
     done = ticks(result["tree"])
     info = {k: header.get(k) for k in ("file", "title", "kind", "quest", "level", "playtime_s", "mtime", "note")}
     info["position"] = hfwsave.player_position(body)[:2]
-    return info, done, fog_png(result)
+    # for the log: nothing about the contents
+    meta = {"build": header.get("build"), "format": header.get("version"), "bytes": os.path.getsize(path)}
+    return info, done, fog_png(result), meta
 
 
 # ---------------------------------------------------------------- state + watcher
@@ -274,6 +282,7 @@ class App:
         self.dialog = threading.Lock()
         self.stopping = threading.Event()
         self.restart = False
+        self.logged = {}  # the last message per kind of repeating failure
         self.data, self.data_mtime = None, None
         self.places = load_places()
         self.packs = mappacks.Packs(MAP_DIR, pack_source or self.settings.get("pack_source"), self.bump)
@@ -315,6 +324,7 @@ class App:
         with self.work:
             self.store("source", path)
             self.reset()
+        log.info("save source chosen: %s (%s)", path, "single file" if os.path.isfile(path) else "folder")
         self.refresh()
         self.bump()
 
@@ -332,10 +342,20 @@ class App:
             if mtime == self.data_mtime:
                 return False
             self.data, self.data_mtime = load_collectables(), mtime
+            self.logged.pop("data", None)
+            log.info("collectables list loaded: format %s, game %s, %d items", self.data.get("format"),
+                     self.data.get("game_version"), len(self.data["items"]))
             return True
-        except (OSError, ValueError) as e:
-            print(f"collectables list not loaded: {e}", file=sys.stderr)
+        except (OSError, ValueError, KeyError) as e:
+            self._log_once("data", "collectables list not loaded", e)
             return False
+
+    def _log_once(self, kind, what, e):
+        """A failure that comes back every few seconds is logged when it changes."""
+        message = f"{type(e).__name__}: {e}"
+        if self.logged.get(kind) != message:
+            self.logged[kind] = message
+            log.error("%s: %s", what, message, exc_info=e)
 
     def _refresh_save(self):
         source = self.settings.get("source")
@@ -343,13 +363,18 @@ class App:
             return False
         try:
             files = scan(source)
-        except OSError:
+            self.logged.pop("scan", None)
+        except OSError as e:
+            self._log_once("scan", f"cannot scan {source}", e)
             files = []
         if not files:
             return self._fail("The save folder cannot be read or holds no saves.")
         signature = (source, tuple(files))
         if signature == self.seen:
             return False
+        if signature != self.logged.get("signature"):
+            self.logged["signature"] = signature
+            log.info("scan: %d save file(s) in %s, newest %s", len(files), source, os.path.basename(files[0][2]))
         # newest first; if it cannot be read (the game may be writing it) fall back, and try it again next round
         for mtime_ns, size, path in files[:4]:
             key = (path, mtime_ns, size)
@@ -360,12 +385,17 @@ class App:
                 continue
             if self.failed.get(key, 0) >= 3:
                 continue
+            started = time.perf_counter()
             try:
-                info, done, fog = read_save(path)
+                info, done, fog, meta = read_save(path)
             except Exception as e:  # a half written or unknown file must not stop the watcher
                 self.failed[key] = self.failed.get(key, 0) + 1
-                print(f"could not read {Path(path).name}: {type(e).__name__}: {e}", file=sys.stderr)
+                log.exception("could not read save %s (%d bytes, attempt %d of 3): %s: %s", Path(path).name, size,
+                              self.failed[key], type(e).__name__, e)
                 continue
+            if self.logged.get("read") != key:  # not again while the newest save is being retried
+                self.logged["read"] = key
+                self._log_read(Path(path).name, meta, done, fog, time.perf_counter() - started)
             newest = path == files[0][2]
             complete = newest or self.failed.get((files[0][2], files[0][0], files[0][1]), 0) >= 3
             error = ("The newest save could not be read; showing an older one."
@@ -377,10 +407,19 @@ class App:
             return not same
         return False if self.save else self._fail("No save could be read.")
 
+    def _log_read(self, name, meta, done, fog, seconds):
+        """Name, size, versions, time and counts only."""
+        total = view(self.data, done)["counts"]["all"] if self.data else [0, 0]
+        log.info("save read: %s, %d bytes, game build %s, save format %s, decoded in %.2f s; ticks: %d facts, "
+                 "%d quests, %d containers; collectibles %d of %d; fog image %s", name, meta["bytes"], meta["build"],
+                 meta["format"], seconds, len(done["fact"]), len(done["quest"]), len(done["container"]), *total,
+                 "yes" if fog else "no")
+
     def _fail(self, message):
         if self.error == message:
             return False
         self.error = message
+        log.error(message)
         return True
 
     def watch(self):
@@ -388,7 +427,7 @@ class App:
             try:
                 self.refresh()
             except Exception as e:
-                print(f"watcher: {type(e).__name__}: {e}", file=sys.stderr)
+                self._log_once("watcher", "watcher", e)
 
     def map_status(self):
         status = self.packs.status()
@@ -399,6 +438,7 @@ class App:
 
     def shut_down(self, httpd, restart):
         """End the server, from a request: stop the watcher and a running download, answer waiting pages."""
+        log.info("%s requested from the page", "restart" if restart else "stop")
         self.restart = restart
         self.stopping.set()
         self.packs.cancel()
@@ -485,10 +525,16 @@ class Handler(BaseHTTPRequestHandler):
         self.send({"error": pretty(message) or HTTPStatus(status).phrase}, status=status)
 
     def do_GET(self):
+        self.guarded(self.get)
+
+    def guarded(self, handle):
         try:
-            self.get()
+            handle()
         except (BrokenPipeError, ConnectionError):
             pass
+        except Exception as e:
+            log.exception("request %s failed: %s: %s", urlsplit(self.path).path, type(e).__name__, e)
+            self.refuse(500, "Something went wrong in the local server.")
 
     def get(self):
         if not self.local_request():
@@ -515,6 +561,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/api/fog.png":
             fog = app.fog
             return self.send(fog, "image/png") if fog else self.refuse(404)
+        if url.path == "/api/log":
+            return self.send({"header": report_header(app), "text": tracklog.text()})
         if url.path == "/api/packs":
             return self.send(app.map_status())
         if url.path == "/edge.png":
@@ -532,10 +580,7 @@ class Handler(BaseHTTPRequestHandler):
         self.refuse(404)
 
     def do_POST(self):
-        try:
-            self.post()
-        except (BrokenPipeError, ConnectionError):
-            pass
+        self.guarded(self.post)
 
     def post(self):
         if not self.local_request() or self.headers.get_content_type() != "application/json":
@@ -583,12 +628,28 @@ class Handler(BaseHTTPRequestHandler):
                 return self.refuse(404)
             self.send({"ok": True})
         except (ValueError, AttributeError, OSError, subprocess.TimeoutExpired) as e:
+            log.warning("request %s refused: %s: %s", urlsplit(self.path).path, type(e).__name__, e, exc_info=e)
             self.refuse(400, str(e))
 
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = os.name != "nt"  # on Windows reuse would let two servers share one port
+
+    def handle_error(self, request, client_address):
+        error = sys.exc_info()[1]
+        if not isinstance(error, ConnectionError):
+            log.error("server error: %s: %s", type(error).__name__, error, exc_info=error)
+
+
+def report_header(app):
+    """What a bug report needs to know about this installation."""
+    data = app.data or {}
+    return "\n".join([f"{NAME} {VERSION}",
+                      f"Python {platform.python_version()} on {platform.system()} {platform.release()} "
+                      f"({platform.version()}), hfwsave {hfwsave.__version__}",
+                      f"collectables list: format {data.get('format')}, game {data.get('game_version')}; "
+                      f"map zoom up to {app.packs.native_max()}"])
 
 
 def serve(app, port, patience=0):
@@ -635,17 +696,23 @@ def main():
     ap.add_argument("--no-browser", action="store_true", help="do not open the browser")
     ap.add_argument("--folder", help="save folder or save file (remembered)")
     ap.add_argument("--settings", default=str(ROOT / "settings.json"), help="settings file")
+    ap.add_argument("--log-dir", default=str(ROOT / "logs"), help="folder for the log file")
     ap.add_argument("--pack-source", help="where map packs come from: https, file or a server on this PC "
                     "(default: this project's GitHub release)")
     args = ap.parse_args()
+    tracklog.setup(args.log_dir)
+    log.info("start%s", " after a restart" if os.environ.get(CHILD_ENV) else "")
     app = App(args.settings, args.pack_source)
     try:
         if args.folder:
             app.set_source(args.folder)
     except ValueError as e:
+        log.error("--folder refused: %s", e)
         sys.exit(str(e))
     app.refresh()
+    log.info("%s", report_header(app).replace("\n", "; "))
     httpd = serve(app, args.port, 8 if os.environ.get(CHILD_ENV) else 0)
+    log.info("listening on 127.0.0.1:%d", httpd.server_address[1])
     threading.Thread(target=app.watch, daemon=True).start()
     url = f"http://127.0.0.1:{httpd.server_address[1]}/"
     print(f"{NAME}: {url}\nClose this window or press Ctrl+C to stop.", flush=True)
@@ -655,11 +722,15 @@ def main():
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
+        log.info("stopped with Ctrl+C")
         return
     httpd.server_close()
     if app.restart:
         print("Restarting ...", flush=True)
+        log.info("restarting")
+        tracklog.close_file()
         sys.exit(run_again(restart_command(sys.argv[1:], port)))
+    log.info("stopped from the page")
     print("Stopped from the page.")
 
 

@@ -8,3 +8,5 @@ map/extra/
 dist/
 .claude/
 *.log
+*.log.*
+logs/

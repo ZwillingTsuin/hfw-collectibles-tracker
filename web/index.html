@@ -12,7 +12,7 @@
 <header id="bar">
   <h1><span data-icon="logo"></span>hfw-collectibles-tracker</h1>
   <div id="savechip" class="chip" hidden></div>
-  <div id="notice" class="chip warn" hidden></div>
+  <div id="notice" class="chip warn" role="alert" hidden></div>
   <span class="fill"></span>
   <div id="total" class="chip" hidden></div>
   <button class="btn-icon" id="b-collected" aria-pressed="true" title="Show collected spots" aria-label="Show collected spots" data-icon="check"></button>
@@ -23,6 +23,7 @@
   <button class="item" id="m-save"><span data-icon="folder"></span><span><b>Save</b><small>Choose the save folder or file</small></span></button>
   <button class="item" id="m-settings"><span data-icon="settings"></span><span><b>Settings</b><small>Map quality</small></span></button>
   <button class="item" id="m-about"><span data-icon="info"></span><span><b>About</b><small>What this tool does and does not do</small></span></button>
+  <button class="item" id="m-report"><span data-icon="report"></span><span><b>Report a problem</b><small>Look at the log and copy it</small></span></button>
   <div class="server">
     <button class="btn" id="a-restart"><span data-icon="restart"></span>Restart server</button>
     <button class="btn" id="a-stop"><span data-icon="power"></span>Stop server</button>
@@ -55,7 +56,7 @@
     <li><span data-icon="code"></span>Open source (GPL-3.0): see what it does</li>
   </ul>
   <p class="fine">Some things, such as Metal Flowers and Firegleam, are not recorded in the save. They are marked "not tracked" and cannot be ticked.</p>
-  <p class="fine">Works offline. It goes online only if you click Download on a higher map quality (from GitHub).</p>
+  <p class="fine">Works offline. It goes online only if you click Download on a higher map quality (from GitHub), or open the GitHub link under Report a problem.</p>
   <form method="dialog"><button class="btn primary" autofocus>Got it</button></form>
 </dialog>
 
@@ -81,6 +82,17 @@
   <ul id="packs"></ul>
   <p class="fine">Higher levels are optional downloads: sharper when zoomed in. Very high includes High.</p>
   <p class="error" id="p-error" role="alert" hidden></p>
+</dialog>
+
+<dialog id="report" aria-labelledby="report-h">
+  <div class="dlg-head"><h2 id="report-h">Report a problem</h2><button class="btn-icon ghost" id="report-close" title="Close" aria-label="Close" data-icon="close"></button></div>
+  <p class="fine"><b>Nothing is sent automatically.</b> Copy the log, open an issue and paste it there.</p>
+  <p class="fine">Your user folder and user name are replaced in the log. It holds versions, file and folder names, sizes, timings, counts and errors; never save contents, your position or the list of what you have collected. Read it before you post it.</p>
+  <pre id="report-log" tabindex="0" aria-label="Recent log"></pre>
+  <div class="row">
+    <button class="btn primary" id="report-copy"><span data-icon="copy"></span><span>Copy</span></button>
+    <a class="btn" id="report-issue" href="https://github.com/ZwillingTsuin/hfw-collectibles-tracker/issues/new?title=Problem%3A%20" target="_blank" rel="noopener noreferrer"><span data-icon="external"></span>Open an issue on GitHub</a>
+  </div>
 </dialog>
 
 <dialog id="power" aria-labelledby="power-h">

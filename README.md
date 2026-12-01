@@ -103,10 +103,24 @@ The menu button at the top right holds **Save** (choose the save folder or file)
 **About**, and **Restart server** / **Stop server** (stopping asks once more). After a restart the page
 reconnects by itself, on the same port. After a stop, start it again with `start.bat` or `python server.py`.
 
+## Something does not work?
+
+Open the menu > **Report a problem** (or **Show details** next to an error message). It shows the recent log, with a
+**Copy** button and a link that opens a new issue on GitHub. Paste the log there and say what you did and what you
+expected. **Nothing is sent automatically.**
+
+The log is also in `logs/tracker.log` in the app folder (at most three files of 512 KB; ignored by git). It records
+versions, file and folder names, save file sizes and build, decode times, counts, map pack downloads, restarts and
+errors with their tracebacks. Your user profile folder, your user name and the account number in the save folder
+are replaced before anything is written. It never holds save contents, your position or the list of what you have
+collected. Error texts come from Python and from the save decoder, so read the log before you post it. If the page
+does not open at all, the console window shows what went wrong.
+
 ## Privacy and safety
 
 - **Read-only.** Save files are only opened for reading. Nothing is written to the save folder. The only file the
-  app writes are its own settings file (the chosen save path) and, if you download a map pack, `map/extra/`. The
+  app writes are its own settings file (the chosen save path), its log (`logs/`) and, if you download a map pack,
+  `map/extra/`. The
   browser stores view preferences in `localStorage`.
 - **No user name on screen.** Paths are shown without your user profile folder (for example
   `Documents\Horizon Forbidden West Complete Edition`), so a screenshot does not carry your account name.
@@ -119,8 +133,9 @@ reconnects by itself, on the same port. After a stop, start it again with `start
   for leaflet.css). A Content-Security-Policy lets the page load and contact nothing but the local server.
 - **When it goes online:** only when you click **Download** on a higher map quality. Then the server fetches that
   pack (by default from this project's GitHub releases) and checks its SHA-256 before using it. Nothing from your
-  save is sent.
-- It is short: `server.py`, `mappacks.py`, `web/`, and the decoder in `vendor/hfwsave/`. Read it before you run it if you like.
+  save is sent. The link to a new GitHub issue under "Report a problem" opens in your browser only when you click it;
+  it carries a title only, nothing from the log.
+- It is short: `server.py`, `mappacks.py`, `tracklog.py`, `web/`, and the decoder in `vendor/hfwsave/`. Read it before you run it if you like.
 
 ## Where the data comes from
 
@@ -144,6 +159,7 @@ PC saves of game version 1.5.80.0; saves from old game versions without an embed
 ```
 server.py             local server: reads saves, serves the page, the fog layer and the map tiles
 mappacks.py           optional map packs: download, check, unpack, remove
+tracklog.py           the log, with the user folder and name removed
 web/                  the page (plain HTML, CSS, JavaScript; no build step)
 data/                 collectibles list and places
 map/                  tiles (zoom 0-6) and packs.json
