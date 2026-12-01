@@ -27,7 +27,6 @@ early version.
 | ![](docs/screenshots/types/drone.png) | Survey Drones | 10 | the finished quest |
 | ![](docs/screenshots/types/lens.png) | Signal Lenses | 6 | a game fact |
 | ![](docs/screenshots/types/ornament.png) | Ornaments | 10 | a game fact |
-| ![](docs/screenshots/types/totem.png) | War Totems | 3 | a game fact |
 | ![](docs/screenshots/types/trinket.png) | Delvers' Trinkets | 7 | a game fact |
 | ![](docs/screenshots/types/aerial.png) | Aerial Captures | 6 | facts and quests; 8 of 12 map spots cannot be ticked |
 | ![](docs/screenshots/types/pangea.png) | Pangea Figurines | 5 | facts count them; **not tracked per map spot** |

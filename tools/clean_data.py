@@ -54,7 +54,12 @@ def hint(text):
     raise SystemExit(f"unknown quest hint, add own wording for it: {text!r}")
 
 
+LEFT_OUT = {"totem"}  # types not shipped for now (War Totems: progress does not show correctly yet)
+
+
 def clean(data):
+    data["types"] = [t for t in data["types"] if t["id"] not in LEFT_OUT]
+    data["items"] = [i for i in data["items"] if i["type"] not in LEFT_OUT]
     for t in data["types"]:
         if t.get("unmatched"):
             t["unmatched"]["why"] = UNMATCHED
