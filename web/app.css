@@ -148,7 +148,21 @@ main{display:grid;grid-template-columns:250px 1fr 310px;min-height:0}
 .sub{display:flex;flex-direction:column;gap:var(--space-1);padding-left:var(--space-4)}
 .sub h4{margin:var(--space-3) 0 var(--space-1);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 .sub h4 button{text-transform:inherit;letter-spacing:inherit;font-weight:var(--weight-bold)}
-.kind.unread b{font-weight:400;opacity:.7}
+.kind .nt{display:grid;place-items:center;color:var(--text)}
+.kind .nt svg{width:14px;height:14px;color:inherit}
+.kind b small{font-size:var(--text-xs);font-weight:400}
+.kind:has(.nt) span{white-space:normal;line-height:1.25}
+.kind:has(.nt) b{white-space:nowrap}
+/* not tracked: neither missing (violet glow) nor collected (grey, check): plain, with its own badge */
+.pin.untracked{position:relative}
+.pin:not(.game).untracked{background:var(--surface-2);border:2px solid var(--text-muted);color:var(--text)}
+.pin.game.untracked{filter:none}
+.pin.game.untracked .gi{filter:saturate(0) var(--drop-pin)}
+.pin.untracked b{position:absolute;right:-1px;bottom:-1px;display:grid;place-items:center;width:15px;height:15px;border-radius:var(--radius-round);background:var(--surface-0);border:1px solid var(--text);color:var(--text)}
+.pin.untracked b svg{width:11px;height:11px;stroke-width:3}
+.legend .pin.untracked b{width:12px;height:12px;right:-3px;bottom:-3px}
+.legend .pin.untracked b svg{width:9px;height:9px}
+#intro .fine+.fine{margin-top:var(--space-3)}
 #total i{width:1px;height:16px;background:var(--border)}
 #total .gi{width:22px;height:22px;margin:-3px}
 /* map quality */

@@ -27,10 +27,11 @@ Prototype. The only thing you give it is a save file or your save folder.
 
 An item is ticked by a fact in the save, by a finished quest, or by an emptied loot container.
 
-- **Not readable:** sunken barriers, metal flowers and firegleam. Their spots are shown, never as collected; their
-  rows show "– / n" and they are left out of the counters.
-- **Aerial captures** and **Pangea figurines** are counted from the save (6 and 5), but not every one can be tied to
-  a map spot. Such spots are shown and never ticked.
+- **Not tracked:** the save does not record sunken barriers, metal flowers and firegleam, so they can never be
+  ticked. Their rows show only how many there are, with a "not tracked" mark, and they are left out of the counters.
+- **Aerial captures** and **Pangea figurines** are counted from the save (6 and 5, shown as "x / y tracked"), but
+  the save does not tell what is at most (aerial) or any (Pangea) of their map spots.
+- Spots that cannot be ticked have their own plain marker with the same mark, and their popup says so.
 
 - Campfires and settlements for orientation, and an optional "where you have been" layer made from your save's
   fog of war. All three can be switched off.

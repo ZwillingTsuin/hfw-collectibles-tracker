@@ -101,11 +101,18 @@ const category = (d) => d.kind || typeOf(d.type)?.title || d.type;
 const shownRow = (d) => !ui.off.has(rowKey(d));
 const visible = (d) => shownRow(d) && (ui.collected || !d.collected);
 // what to say about a thing the save cannot tick
-const unknown = (d) => (typeOf(d.type)?.extra ? "The save does not tell whether this spot is done" : "Progress not readable from the save");
+const NOT_RECORDED = "Your save does not record these, so they cannot be ticked";
+// for types that are counted from the save although (some of) their map spots cannot be ticked
+const unknown = (d) => (typeOf(d.type)?.extra ? "Your save does not record what is at this spot, so it cannot be ticked" : NOT_RECORDED);
 const status = (d) => (!d.readable ? unknown(d) : d.collected ? "Collected" : "Missing");
+const badge = () => `<b>${icon("untracked")}</b>`;
 
 function pinIcon(d) {
   const game = hasGameIcon(d.type); // the symbols have air around them, so their box is larger
+  if (!d.readable) { // neither missing nor collected: the save cannot tell
+    return L.divIcon({ className: "pin-box", iconSize: game ? [36, 36] : [24, 24],
+      html: `<div class="pin ${game ? "game " : ""}untracked">${typeIcon(d.type)}${badge()}</div>` });
+  }
   if (d.collected) {
     return L.divIcon({ className: "pin-box", iconSize: game ? [34, 34] : [18, 18],
       html: game ? `<div class="pin game have">${typeIcon(d.type)}<b>${icon("check")}</b></div>` : `<div class="pin have">${icon("check")}</div>` });
@@ -123,11 +130,12 @@ function drawMarkers() {
   for (const d of S.markers) {
     if (!S.save || !visible(d)) continue;
     keep.add(d.id);
-    const sig = `${d.collected}|${label(d)}|${d.pos}`;
+    const sig = `${d.collected}|${d.readable}|${label(d)}|${d.pos}`;
     let m = markers.get(d.id);
     if (m?.sig === sig) continue;
     if (m) markerLayer.removeLayer(m);
-    m = L.marker(toLatLng(...d.pos), { icon: pinIcon(d), zIndexOffset: d.collected ? 0 : 300, title: label(d) })
+    m = L.marker(toLatLng(...d.pos), { icon: pinIcon(d), zIndexOffset: !d.readable ? 100 : d.collected ? 0 : 300,
+      title: d.readable ? label(d) : `${label(d)} (not tracked)` })
       .bindPopup(popup(d, status(d)));
     m.sig = sig;
     markers.set(d.id, m.addTo(markerLayer));
@@ -173,16 +181,23 @@ const all = () => [...S.markers, ...S.quests, ...S.unclear];
 const datapoints = () => all().filter((d) => typeOf(d.type)?.group === "datapoints");
 const tally = (done, total) => (S.save ? `${done} / ${total}` : total);
 
-// one clickable row: icon, name, done / total. A type the save cannot tick shows "– / n" and says so on hover.
-function row(key, iconHtml, name, text, tip = "", cls = "") {
-  return `<button class="kind ${cls}" data-row="${esc(key)}" aria-pressed="${!ui.off.has(key)}"${tip ? ` title="${esc(tip)}"` : ""}>${
-    iconHtml}<span>${esc(name)}</span><b>${text}</b></button>`;
+// one clickable row: icon, name, done / total. A "not tracked" mark says why something can never be ticked.
+function row(key, iconHtml, name, text, tip = "") {
+  const mark = tip ? `<i class="nt" role="img" aria-label="${esc(tip)}">${icon("untracked")}</i>` : "";
+  return `<button class="kind" data-row="${esc(key)}" aria-pressed="${!ui.off.has(key)}"${tip ? ` title="${esc(tip)}"` : ""}>${
+    iconHtml}<span>${esc(name)}</span>${mark}<b>${text}</b></button>`;
 }
 
 function typeRow(t) {
-  if (!t.readable) return row("type:" + t.id, typeIcon(t.id), t.title, `– / ${t.items}`, "Progress not readable from the save", "unread");
-  return row("type:" + t.id, typeIcon(t.id), t.title, tally(t.done, t.total),
-    t.extra ? "Counted from the save; not every one of them can be tied to a map spot" : "");
+  const key = "type:" + t.id;
+  if (!t.readable) return row(key, typeIcon(t.id), t.title, t.items, NOT_RECORDED); // only how many there are
+  const spots = all().filter((d) => d.type === t.id);
+  const blind = spots.filter((d) => !d.readable).length;
+  if (!blind) return row(key, typeIcon(t.id), t.title, tally(t.done, t.total));
+  return row(key, typeIcon(t.id), t.title, `${tally(t.done, t.total)} <small>tracked</small>`,
+    `The ${t.total} in this count are read from your save. ${
+    blind === spots.length ? `None of the ${blind} map spots can be ticked` : `${blind} of the ${spots.length} map spots cannot be ticked`
+    }: your save does not record what is there`);
 }
 
 function datapointEntry() {
@@ -226,7 +241,8 @@ function drawFilters() {
       ic === "fog" ? icon(ic) : typeIcon(ic)}<span>${name}</span></button>`).join("")}</section>`;
   const sample = hasGameIcon("dp_text") ? typeIcon("dp_text") : "";
   html += `<div class="legend"><span><i class="pin ${sample ? "game " : ""}miss">${sample}</i>Missing</span><span><i class="pin ${
-    sample ? "game " : ""}have">${sample}${sample ? `<b>${icon("check")}</b>` : ""}</i>Collected</span></div>`;
+    sample ? "game " : ""}have">${sample}${sample ? `<b>${icon("check")}</b>` : ""}</i>Collected</span><span title="${esc(NOT_RECORDED)}"><i class="pin ${
+    sample ? "game " : ""}untracked">${sample}${badge()}</i>Not tracked</span></div>`;
   $("#filters").innerHTML = html;
 }
 
