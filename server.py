@@ -1,0 +1,524 @@
+"""
+HFW Data Point Map: a local page that shows which datapoints a Horizon Forbidden West (PC) save has collected.
+
+  python server.py [--port 4790] [--no-browser] [--folder SAVES] [--tiles TILE_DIR] [--settings FILE]
+
+Standard library only. The server binds 127.0.0.1. Save files are opened for reading only; nothing is written
+into the save folder. The only file this program writes is its settings file.
+
+GPL-3.0, see LICENSE.
+"""
+import argparse
+import json
+import os
+import re
+import struct
+import subprocess
+import sys
+import threading
+import time
+import webbrowser
+import zlib
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "vendor"))
+import hfwsave  # noqa: E402
+from hfwsave import decoder, ggds, progress  # noqa: E402
+
+DATA_FILE = ROOT / "data" / "datapoints.json"
+WEB = ROOT / "web"
+STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
+          "/app.css": ("app.css", "text/css"), "/icons.js": ("icons.js", "text/javascript")}
+DEFAULT_PORT = 4790
+POLL_S = 3        # how often the save folder is looked at
+SETTLE_S = 1.5    # a file younger than this may still be written by the game
+LONG_POLL_S = 25
+FOG_SLOT, FOG_SIDE = 190, 256
+GROUPS = ("site", "quest", "unclear")
+# Only these hosts may be contacted by the page (the browser enforces it): this server, and cdnjs for Leaflet.
+CSP = ("default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com; "
+       "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data:; "
+       "connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+
+
+# ---------------------------------------------------------------- datapoint list
+def clean(text):
+    """Game texts may carry markup such as <sup>...</sup>."""
+    return re.sub(r"<[^>]*>|�", "", text) if isinstance(text, str) else text
+
+
+def load_datapoints(path=DATA_FILE):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("format") != 1:
+        raise ValueError(f"{path.name}: unknown format {data.get('format')!r}")
+    return data
+
+
+def view(data, collected_facts):
+    """Split the datapoints into what the page may show.
+
+    Hard rule: only group "site" becomes a map marker. "quest" entries leave this function without any position.
+    "unclear" entries keep theirs so the page can show one on demand, marked as unconfirmed.
+    -> {"markers": [...], "quests": [...], "unclear": [...], "counts": {group: [collected, total]}}"""
+    out = {"markers": [], "quests": [], "unclear": []}
+    counts = {g: [0, 0] for g in GROUPS}
+    for d in data["datapoints"]:
+        group = d["group"] if d["group"] in GROUPS else "unclear"
+        have = d["fact"] in collected_facts
+        counts[group][0] += have
+        counts[group][1] += 1
+        item = {"id": d["id"], "name": clean(d.get("name")), "kind": clean(d.get("kind")) or "Other",
+                "collected": have}
+        if group == "site":
+            if d.get("pos"):
+                out["markers"].append(item | {"pos": d["pos"][:2]})
+            else:  # a site entry without a position cannot be drawn
+                out["unclear"].append(item | {"pos": None})
+        elif group == "quest":
+            q = d.get("quest")
+            out["quests"].append(item | {"quest": q and {k: clean(q.get(k)) for k in ("name", "section", "how")}})
+        else:
+            out["unclear"].append(item | {"pos": d["pos"][:2] if d.get("pos") else None})
+    out["counts"] = counts
+    return out
+
+
+# ---------------------------------------------------------------- saves (read-only)
+def is_save_name(name):
+    stem, ext = os.path.splitext(name)
+    return ext.lower() == ".dat" and stem.rstrip("0123456789") in ggds.KINDS
+
+
+def scan(source):
+    """-> [(mtime_ns, size, path)] of the save file, or of the saves in the folder and its direct sub-folders
+    (the game keeps one sub-folder per user), newest first. Looks at file names and times only."""
+    p = Path(source)
+    found = []
+
+    def add(path, st):
+        found.append((st.st_mtime_ns, st.st_size, str(path)))
+
+    if p.is_file():
+        add(p, p.stat())
+    else:
+        def walk(folder, depth):
+            with os.scandir(folder) as it:
+                for e in it:
+                    try:
+                        if e.is_file() and is_save_name(e.name):
+                            add(e.path, os.stat(e.path))
+                        elif depth and e.is_dir(follow_symlinks=False):
+                            walk(e.path, depth - 1)
+                    except OSError:
+                        pass
+        walk(p, 1)
+    return sorted(found, reverse=True)
+
+
+def png_chunk(kind, data):
+    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+
+def png_indexed(width, height, pixels, palette):
+    """8-bit palette PNG. pixels: width*height bytes, palette: up to 256 (r, g, b)."""
+    rows = b"".join(b"\0" + pixels[y * width:(y + 1) * width] for y in range(height))
+    return (b"\x89PNG\r\n\x1a\n"
+            + png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 3, 0, 0, 0))
+            + png_chunk(b"PLTE", bytes(c for rgb in palette for c in rgb))
+            + png_chunk(b"IDAT", zlib.compress(rows, 9))
+            + png_chunk(b"IEND", b""))
+
+
+def _ramp():
+    """Fog value -> colour: 0 never seen, about 94 uncovered by a Tallneck, 255 walked there."""
+    stops = [(0, (19, 15, 19)), (94, (50, 43, 62)), (255, (92, 80, 118))]
+    out = []
+    for v in range(256):
+        (a, ca), (b, cb) = (stops[0], stops[1]) if v <= 94 else (stops[1], stops[2])
+        t = (v - a) / (b - a)
+        out.append(tuple(round(x + (y - x) * t) for x, y in zip(ca, cb)))
+    return out
+
+
+FOG_PALETTE = _ramp()
+
+
+def fog_png(result):
+    """The save's own fog image (256 x 256, 64 m per pixel, top-left = world -8192, 8192) as PNG, or None."""
+    block = result["tree"].get("MapReveal")
+    if not block:
+        return None
+    try:
+        reveal, _ = decoder.map_reveal(result["save"], block["_at"], decompress=True)
+    except (ValueError, IndexError, struct.error):
+        return None
+    for _, slot, side, pixels in reveal["Tiles"]:
+        if slot == FOG_SLOT and side == FOG_SIDE:
+            return png_indexed(side, side, pixels, FOG_PALETTE)
+    return None
+
+
+def read_save(path):
+    """Decode one save. The file is only opened for reading. -> (info, collected fact ids, fog png or None)"""
+    header, body = ggds.read_body(path)
+    if len(body) != header["body_size"]:
+        raise ValueError("file is incomplete")
+    result = hfwsave.decode(path)
+    if "FactDatabase" not in result["tree"]:
+        raise ValueError("no fact database found (saves from old game versions are not supported)")
+    facts = {fact for fact, entries in progress.fact_values(result["tree"]).items()
+             if any(name == "bool" and value for _, name, value in entries)}
+    info = {k: header.get(k) for k in ("file", "title", "kind", "quest", "level", "playtime_s", "mtime", "note")}
+    info["position"] = hfwsave.player_position(body)[:2]
+    return info, facts, fog_png(result)
+
+
+# ---------------------------------------------------------------- state + watcher
+class App:
+    def __init__(self, settings_file):
+        self.settings_file = Path(settings_file)
+        try:
+            self.settings = json.loads(self.settings_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            self.settings = {}
+        self.boot = format(time.time_ns(), "x")
+        self.n = 0
+        self.changed = threading.Condition()
+        self.work = threading.Lock()  # one refresh at a time
+        self.dialog = threading.Lock()
+        self.data, self.data_mtime = None, None
+        self.reset()
+
+    def reset(self):
+        self.save, self.facts, self.fog, self.error = None, set(), None, None
+        self.seen = None  # (source, signature) of the last successful read
+        self.failed = {}
+
+    @property
+    def version(self):
+        return f"{self.boot}-{self.n}"
+
+    def bump(self):
+        with self.changed:
+            self.n += 1
+            self.changed.notify_all()
+
+    def store(self, key, value):
+        if value:
+            self.settings[key] = value
+        else:
+            self.settings.pop(key, None)
+        tmp = self.settings_file.with_suffix(".tmp")
+        tmp.write_text(json.dumps(self.settings, indent=1), encoding="utf-8")
+        os.replace(tmp, self.settings_file)
+
+    def set_source(self, path):
+        path = str(Path(path).expanduser())
+        if not os.path.exists(path):
+            raise ValueError("That path does not exist.")
+        if os.path.isfile(path) and not path.lower().endswith(".dat"):
+            raise ValueError("That is not a .dat save file.")
+        if not scan(path):
+            raise ValueError("No Horizon Forbidden West saves found there.")
+        with self.work:
+            self.store("source", path)
+            self.reset()
+        self.refresh()
+        self.bump()
+
+    def set_tiles(self, path):
+        if path:
+            path = str(Path(path).expanduser())
+            if not tile_levels(path):
+                raise ValueError("No tiles found there (expected numbered zoom folders such as 0, 1, 2 ...).")
+        self.store("tiles", path)
+        self.bump()
+
+    def refresh(self):
+        """Reload the datapoint list and the newest save if either changed."""
+        with self.work:
+            dirty = self._refresh_data()
+            dirty = self._refresh_save() or dirty
+        if dirty:
+            self.bump()
+
+    def _refresh_data(self):
+        try:
+            mtime = DATA_FILE.stat().st_mtime_ns
+            if mtime == self.data_mtime:
+                return False
+            self.data, self.data_mtime = load_datapoints(), mtime
+            return True
+        except (OSError, ValueError) as e:
+            print(f"datapoint list not loaded: {e}", file=sys.stderr)
+            return False
+
+    def _refresh_save(self):
+        source = self.settings.get("source")
+        if not source:
+            return False
+        try:
+            files = scan(source)
+        except OSError:
+            files = []
+        if not files:
+            return self._fail("The save folder cannot be read or holds no saves.")
+        signature = (source, tuple(files))
+        if signature == self.seen:
+            return False
+        # newest first; if it cannot be read (the game may be writing it) fall back, and try it again next round
+        for mtime_ns, size, path in files[:4]:
+            key = (path, mtime_ns, size)
+            young = 0 <= time.time() - mtime_ns / 1e9 < SETTLE_S
+            if young:
+                if self.save:
+                    return False
+                continue
+            if self.failed.get(key, 0) >= 3:
+                continue
+            try:
+                info, facts, fog = read_save(path)
+            except Exception as e:  # a half written or unknown file must not stop the watcher
+                self.failed[key] = self.failed.get(key, 0) + 1
+                print(f"could not read {Path(path).name}: {type(e).__name__}: {e}", file=sys.stderr)
+                continue
+            newest = path == files[0][2]
+            complete = newest or self.failed.get((files[0][2], files[0][0], files[0][1]), 0) >= 3
+            error = ("The newest save could not be read; showing an older one."
+                     if complete and not newest else None)
+            same = self.save == info and self.error == error
+            self.save, self.facts, self.fog, self.error = info, facts, fog, error
+            if complete:
+                self.seen = signature
+            return not same
+        return False if self.save else self._fail("No save could be read.")
+
+    def _fail(self, message):
+        if self.error == message:
+            return False
+        self.error = message
+        return True
+
+    def watch(self):
+        while True:
+            time.sleep(POLL_S)
+            try:
+                self.refresh()
+            except Exception as e:
+                print(f"watcher: {type(e).__name__}: {e}", file=sys.stderr)
+
+    def state(self):
+        with self.work:
+            shown = view(self.data, self.facts) if self.data else {"markers": [], "quests": [], "unclear": [], "counts": {}}
+            source = self.settings.get("source")
+            default = hfwsave.default_save_dir()
+            tiles = self.settings.get("tiles")
+            return shown | {
+                "version": self.version, "source": source,
+                "source_is_file": bool(source) and os.path.isfile(source),
+                "default_dir": str(default), "default_exists": default.is_dir(),
+                "tiles_dir": tiles, "tiles": bool(tiles and tile_levels(tiles)),
+                "save": self.save, "fog": self.fog is not None, "error": self.error,
+                "draft": bool(self.data and self.data.get("draft")),
+                "game_version": self.data and self.data.get("game_version"),
+            }
+
+
+def tile_levels(folder):
+    try:
+        with os.scandir(folder) as it:
+            return sorted(int(e.name) for e in it if e.is_dir() and e.name.isdigit())
+    except OSError:
+        return []
+
+
+# ---------------------------------------------------------------- native "choose" dialog
+DIALOG = """
+import sys, tkinter
+from tkinter import filedialog
+root = tkinter.Tk()
+root.withdraw()
+root.attributes("-topmost", True)
+what, start = sys.argv[1], sys.argv[2] or None
+if what == "file":
+    out = filedialog.askopenfilename(parent=root, initialdir=start, title="Choose a save file",
+                                     filetypes=[("Horizon save", "*.dat"), ("All files", "*.*")])
+else:
+    title = "Choose the map tile folder" if what == "tiles" else "Choose the save folder"
+    out = filedialog.askdirectory(parent=root, initialdir=start, title=title, mustexist=True)
+sys.stdout.buffer.write((out or "").encode("utf-8"))
+"""
+
+
+def ask_path(what, start):
+    """Opens the system's file dialog on this PC. -> path, or "" if cancelled."""
+    run = subprocess.run([sys.executable, "-c", DIALOG, what, start or ""], capture_output=True, timeout=600)
+    if run.returncode:
+        raise ValueError("No file dialog available (Python without tkinter?). Type the path instead.")
+    return run.stdout.decode("utf-8").strip()
+
+
+# ---------------------------------------------------------------- HTTP
+class Handler(BaseHTTPRequestHandler):
+    app = None
+    server_version = "HFWDataPointMap"
+    sys_version = ""
+
+    def log_message(self, *args):
+        pass
+
+    def local_request(self):
+        """Refuse requests that did not come from this page: protects against DNS rebinding and other web sites."""
+        port = self.server.server_address[1]
+        hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        origin = self.headers.get("Origin")
+        return (self.headers.get("Host") in hosts
+                and (origin is None or origin in {f"http://{h}" for h in hosts})
+                and self.headers.get("Sec-Fetch-Site") != "cross-site")
+
+    def send(self, body, kind="application/json", status=200, cache="no-store"):
+        if not isinstance(body, bytes):
+            body = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        if kind.startswith("text/") or kind == "application/json":
+            kind += "; charset=utf-8"
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", cache)
+        self.send_header("Content-Security-Policy", CSP)
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def refuse(self, status, message=""):
+        self.send({"error": message or HTTPStatus(status).phrase}, status=status)
+
+    def do_GET(self):
+        try:
+            self.get()
+        except (BrokenPipeError, ConnectionError):
+            pass
+
+    def get(self):
+        if not self.local_request():
+            return self.refuse(403)
+        url = urlsplit(self.path)
+        app = self.app
+        if url.path in STATIC:
+            name, kind = STATIC[url.path]
+            return self.send((WEB / name).read_bytes(), kind)
+        if url.path == "/api/state":
+            since = parse_qs(url.query).get("since", [""])[0]
+            if since:  # long poll: answer when something changed
+                with app.changed:
+                    app.changed.wait_for(lambda: app.version != since, LONG_POLL_S)
+                if app.version == since:
+                    return self.send({"version": since, "unchanged": True})
+            return self.send(app.state())
+        if url.path == "/api/fog.png":
+            fog = app.fog
+            return self.send(fog, "image/png") if fog else self.refuse(404)
+        m = re.fullmatch(r"/tiles/(\d{1,2})/(\d{1,6})/(\d{1,6})\.png", url.path)
+        if m and app.settings.get("tiles"):
+            try:  # only digits reach the path, so it stays inside the tile folder
+                data = Path(app.settings["tiles"], m[1], m[2], f"{m[3]}.png").read_bytes()
+            except OSError:
+                return self.refuse(404)
+            return self.send(data, "image/png", cache="max-age=3600")
+        self.refuse(404)
+
+    def do_POST(self):
+        try:
+            self.post()
+        except (BrokenPipeError, ConnectionError):
+            pass
+
+    def post(self):
+        if not self.local_request() or self.headers.get_content_type() != "application/json":
+            return self.refuse(403)
+        try:
+            size = int(self.headers.get("Content-Length") or 0)
+            if not 0 <= size <= 10_000:
+                return self.refuse(413)
+            body = json.loads(self.rfile.read(size) or b"{}")
+            path = body.get("path", "")
+            if not isinstance(path, str):
+                raise ValueError("path must be text")
+            app = self.app
+            if self.path == "/api/source":
+                app.set_source(path or str(hfwsave.default_save_dir()))
+            elif self.path == "/api/tiles":
+                app.set_tiles(path)
+            elif self.path == "/api/pick":
+                what = body.get("what")
+                if what not in ("folder", "file", "tiles"):
+                    return self.refuse(400)
+                if not app.dialog.acquire(blocking=False):
+                    raise ValueError("A file dialog is already open.")
+                try:
+                    start = app.settings.get("tiles" if what == "tiles" else "source")
+                    if start and os.path.isfile(start):
+                        start = os.path.dirname(start)
+                    if not start and what != "tiles" and hfwsave.default_save_dir().is_dir():
+                        start = str(hfwsave.default_save_dir())
+                    chosen = ask_path(what, start)
+                finally:
+                    app.dialog.release()
+                if chosen:
+                    (app.set_tiles if what == "tiles" else app.set_source)(chosen)
+            else:
+                return self.refuse(404)
+            self.send({"ok": True})
+        except (ValueError, AttributeError, OSError, subprocess.TimeoutExpired) as e:
+            self.refuse(400, str(e))
+
+
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = os.name != "nt"  # on Windows reuse would let two servers share one port
+
+
+def serve(app, port):
+    handler = type("BoundHandler", (Handler,), {"app": app})
+    try:
+        return Server(("127.0.0.1", port), handler)
+    except OSError:
+        return Server(("127.0.0.1", 0), handler)  # port taken: any free one
+
+
+def main():
+    ap = argparse.ArgumentParser(description="HFW Data Point Map (local, read-only)")
+    ap.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"default {DEFAULT_PORT}; 0 = any free port")
+    ap.add_argument("--no-browser", action="store_true", help="do not open the browser")
+    ap.add_argument("--folder", help="save folder or save file (remembered)")
+    ap.add_argument("--tiles", help="folder with map tiles {z}/{x}/{y}.png (remembered)")
+    ap.add_argument("--settings", default=str(ROOT / "settings.json"), help="settings file")
+    args = ap.parse_args()
+    app = App(args.settings)
+    try:
+        if args.folder:
+            app.set_source(args.folder)
+        if args.tiles:
+            app.set_tiles(args.tiles)
+    except ValueError as e:
+        sys.exit(str(e))
+    app.refresh()
+    httpd = serve(app, args.port)
+    threading.Thread(target=app.watch, daemon=True).start()
+    url = f"http://127.0.0.1:{httpd.server_address[1]}/"
+    print(f"HFW Data Point Map: {url}\nClose this window or press Ctrl+C to stop.", flush=True)
+    if not args.no_browser:
+        webbrowser.open(url)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()

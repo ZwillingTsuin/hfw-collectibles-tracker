@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+settings.json
+settings.tmp
+*.dat
+cache/
+tiles/
+.claude/
+*.log

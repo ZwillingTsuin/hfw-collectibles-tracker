@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HFW Data Point Map</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 22 12 12 22 2 12Z' fill='%23926ff3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header id="bar">
+  <h1><span data-icon="logo"></span>HFW Data Point Map</h1>
+  <div id="savechip" class="chip" hidden></div>
+  <div id="notice" class="chip warn" hidden></div>
+  <span class="fill"></span>
+  <div id="total" class="chip" hidden></div>
+  <button class="btn-icon" id="b-spoiler" aria-pressed="false" title="Show names of missing datapoints (spoilers)" aria-label="Show names of missing datapoints" data-icon="eyeOff"></button>
+  <button class="btn-icon" id="b-collected" aria-pressed="true" title="Show collected spots" aria-label="Show collected spots" data-icon="check"></button>
+  <button class="btn-icon" id="b-player" title="Go to the position at save time" aria-label="Go to the position at save time" data-icon="pin" disabled></button>
+  <button class="btn-icon" id="b-source" title="Saves and map tiles" aria-label="Saves and map tiles" data-icon="folder"></button>
+  <button class="btn-icon" id="b-info" title="About" aria-label="About" data-icon="info"></button>
+</header>
+<main>
+  <aside id="filters" class="panel" aria-label="Filters"></aside>
+  <div id="mapwrap"><div id="map"></div></div>
+  <aside id="lists" class="panel" aria-label="Datapoints without a map spot">
+    <div class="seg" role="tablist">
+      <button role="tab" data-tab="quests" title="Not on the map: they arrive with a quest"><span data-icon="flag"></span>From quests<small></small></button>
+      <button role="tab" data-tab="unclear" title="Not on the map: it is unclear whether the spot is right"><span data-icon="unclear"></span>Unclear<small></small></button>
+    </div>
+    <ul id="list"></ul>
+  </aside>
+</main>
+
+<dialog id="intro" aria-labelledby="intro-h">
+  <h2 id="intro-h">Before you start</h2>
+  <ul class="trust">
+    <li><span data-icon="eye"></span>Reads your saves, never changes them</li>
+    <li><span data-icon="pc"></span>A local server, reachable only from this PC (127.0.0.1)</li>
+    <li><span data-icon="shield"></span>No account, no installer, your save data is not sent anywhere</li>
+    <li><span data-icon="code"></span>Open source (GPL-3.0): see what it does</li>
+  </ul>
+  <p class="fine">This prototype loads its map library (Leaflet) from cdnjs.cloudflare.com, so that needs internet. Nothing from your save goes with that request.</p>
+  <form method="dialog"><button class="btn primary" autofocus>Got it</button></form>
+</dialog>
+
+<dialog id="source" aria-labelledby="source-h">
+  <div class="dlg-head"><h2 id="source-h">Your saves</h2><button class="btn-icon ghost" id="source-close" title="Close" aria-label="Close" data-icon="close"></button></div>
+  <p class="path" id="source-now"></p>
+  <div class="row">
+    <button class="btn primary" id="s-default"><span data-icon="home"></span>Default save folder</button>
+    <button class="btn" id="s-folder"><span data-icon="folder"></span>Folder…</button>
+    <button class="btn" id="s-file"><span data-icon="file"></span>Single file…</button>
+  </div>
+  <form class="row" id="s-form">
+    <input id="s-path" placeholder="…or paste a path" aria-label="Path of a save folder or save file" spellcheck="false">
+    <button class="btn">Open</button>
+  </form>
+  <p class="fine">With a folder, the map follows each new save the game writes. A single file is followed only if that file changes.</p>
+  <h3>Map tiles <small>optional</small></h3>
+  <p class="path" id="tiles-now"></p>
+  <div class="row">
+    <button class="btn" id="t-pick"><span data-icon="map"></span>Tile folder…</button>
+    <button class="btn" id="t-clear">Use fog image only</button>
+  </div>
+  <p class="error" id="s-error" role="alert" hidden></p>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

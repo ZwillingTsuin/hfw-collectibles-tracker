@@ -1,0 +1,6699 @@
+{
+ "format": 1,
+ "draft": true,
+ "game_version": "1.5.80.0",
+ "datapoints": [
+  {
+   "id": "0ebcd25ca25e4e54ab24ea7b0db611ee",
+   "fact": "14148be3f4a04a49aef6bf3fb11a633a",
+   "name": "A Benefactor Called! Fantastic!",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "39460dd7b90248bcab132835d2eaabac",
+   "fact": "892f20def381406ab1d7975813e15ddc",
+   "name": "AGI Log: 10/1/47",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    -4141.5,
+    -1009.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "491c75e52a8044b7acb0c402d2d19773",
+   "fact": "fa29d57a4a4148e5b1169b48ad858fb1",
+   "name": "AGI Log: 7/13/47",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "a120c830ea22439f87e8bf9aefa0043c",
+   "fact": "ef1f554cf0ce4b06b4235869a08c7758",
+   "name": "About Grigori",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": [
+    -4212.7,
+    -792.2
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "cfe856d33b9444009247aff5fadd3867",
+   "fact": "41f62f4a2db2420e98aab14070daa2e4",
+   "name": "Against All Odds",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    374.5,
+    -1623.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "1994fd94fade47abbe6798ae996db4c5",
+   "fact": "d46d556653624a2fabb0025d5fc481d9",
+   "name": "Alone",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, Scene"
+   ]
+  },
+  {
+   "id": "8c6a5da31ee04999ad52553d7ac1f347",
+   "fact": "622da9e1b14e4ad9a2847b25deedd75f",
+   "name": "An Apology",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1356.7,
+    -933.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "2b5e357e31e3474c97b64e93105767e7",
+   "fact": "7bdc9160a653431791203a4c9993c1ab",
+   "name": "Bad Way to Go",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1311.2,
+    -711.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "b8ae49ddbec1415da89240b2c740834c",
+   "fact": "db6761ed11544a3093d5c8c86172e5fb",
+   "name": "Bounty",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "c3a5c9df04264ced93baef93de1541ad",
+   "fact": "d69d8716ba6b4d06a01832d8d078da14",
+   "name": "Brianna",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": [
+    -4220.1,
+    -738.2
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "cff6224d1486469eb37f7ed95419c656",
+   "fact": "fd65e2e33cf64e16bbf77d84af8d7f23",
+   "name": "Checkpoint Delta",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "7f2fb0adf7ed4e64bf873fa85884ac84",
+   "fact": "342ed1d5f53a4f3195433480880c1baa",
+   "name": "Checkpoint Echo",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "8cbc32ff500742afa206cd73a322b212",
+   "fact": "704f0490857a4002b9404a93796450f1",
+   "name": "Checkpoint Foxtrot",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "b4bd2c547b0f4278b3e331ae4a85de42",
+   "fact": "81efb003a61b4e9cb572b2e4986e0684",
+   "name": "Controlled Environment",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": [
+    -4347.9,
+    -763.1
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "5cd91de9c9734fc5adba1d336776da33",
+   "fact": "e9b008b29c374aa7a4ef20a1496b28bd",
+   "name": "Emergency Purge",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "3c4e7a27bc3a42c1abd35e7753a14f8b",
+   "fact": "0a7606cfc5d04cc99585fb5563d9506d",
+   "name": "FUBAR",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1411.7,
+    -752.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "fbc5e9873a304b5e8a219c33932f7d87",
+   "fact": "f92ed6074075431c9f828efef4602fde",
+   "name": "Failsafe",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1431.5,
+    -750.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "25c7c512afa04f36b79a3167c2143bbf",
+   "fact": "71b4dd28a7a34546be850abd919424c1",
+   "name": "Fall Back",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "8fc7ab8be1c14c7094067346a0342022",
+   "fact": "3e6ebc44fa25426e98b06cb6ae1e586c",
+   "name": "Feast of the Sea",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    -4266.7,
+    -946.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "50658e9a68b14269be5a6c3258dda3e4",
+   "fact": "a4d9d8023c6b475eb7fffdbd788a31f4",
+   "name": "Five Tribes",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1351.3,
+    -779.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition opens (save timeline: sections completed before pickup)"
+   ]
+  },
+  {
+   "id": "8645bc3f77a2440aba97aeb895e00289",
+   "fact": "a001cc188e2b4e25891f008590f6680f",
+   "name": "Heat Rising",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": [
+    -4415.8,
+    -733.3
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "89e48d9ae6c14f03ae8b12de67a77a94",
+   "fact": "b0f397ea2e554f02b4adb8eff4a5ef01",
+   "name": "Last Judgement",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": [
+    -4414.9,
+    -771.6
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "39dd401190fe4dc4bd643932e7949c2d",
+   "fact": "8b439ed5e04e4ddf9347f72b85fe5976",
+   "name": "Last Stand",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "ba0c48468d254686b967191ee4ceba32",
+   "fact": "70e4c650f9534941b243322999e50eef",
+   "name": "Last Words",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "d18136043b714b9b9ed633339045c15b",
+   "fact": "2067cd9bd0c040eda8f7b69a03b28f1d",
+   "name": "Mayday",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "a48dfc3b09fe415481ee2d271ca1546f",
+   "fact": "732e1cfb340f4d4186740e1a6cb5e40f",
+   "name": "New Home",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1869.2,
+    -891.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1dc32ae45f9c44428202822308894f13",
+   "fact": "3f2311131bac474ca3c1c8ee78ad6f0f",
+   "name": "New Normal?",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": [
+    -4244.9,
+    -804.8
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "7f85fb78320c44cb83d2033dec01c399",
+   "fact": "95216a8d33d34d66968432979ab1eaab",
+   "name": "One Final Walk",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    334.7,
+    -1936.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "988466c9542f4432848e9183c6465fe4",
+   "fact": "4a0ff95b690c43be8412f9b13fc9c144",
+   "name": "Our Thanks",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "7d9d7c6cac7b4407914a27aa6a37845e",
+   "fact": "1c07224571464cbe93f8630caeb16492",
+   "name": "Power Over",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": [
+    -4311.0,
+    -761.4
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "1fe2dc2ea30a4b8da3570902243fc8d6",
+   "fact": "6f3c236ab50e4f639d81e38fd6faf118",
+   "name": "RIP Grigori",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": [
+    -4259.4,
+    -813.5
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "4dc23b5b5e654855bbe9d0772004a85f",
+   "fact": "d48ab46481674f0caadcd45ac127727c",
+   "name": "Reckoning",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "eba40a303a934542b1f5d58d8a2a0a6d",
+   "fact": "df111d78844b4770b52ae00dff7dcf77",
+   "name": "Request Approved",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "98a703856fca41748ce6e3329df37c89",
+   "fact": "17fb4926f45d4d0493df1bccded937dc",
+   "name": "The Fountains",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    255.2,
+    -1864.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "1a6a82dbcd024c2d8bcdba7b831ec71c",
+   "fact": "679442144008448f81203ef000a21cd3",
+   "name": "The Lumiere Grande Incident",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    373.9,
+    -1824.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "faa38be879564918be11b490e4efbf3f",
+   "fact": "59a861c5719a43c183dd1d81a58894c1",
+   "name": "The Others",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1358.9,
+    -776.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition opens (save timeline: sections completed before pickup)"
+   ]
+  },
+  {
+   "id": "d4992efc0d3245458ee71e8ef8f52337",
+   "fact": "7270697ce88c4540be4927f9a0efb443",
+   "name": "Travis Got No Truck With Traitors",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1367.8,
+    -935.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "49d2d00e47da49019aa233661b72a11e",
+   "fact": "e8bf6a1a5925477c9aaad07caef318eb",
+   "name": "Travis Schools Ted",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1316.1,
+    -1052.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "57ffd05594ec4618857fc7536ad699f3",
+   "fact": "baba81a1f2834cf5be51a0771828cec8",
+   "name": "Uneasy Allies",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "fc2fa07cbf9f4bad829c7ee03a6c1242",
+   "fact": "095b576cf433452e88f3067ed20a4034",
+   "name": "Verbena to Base",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "6d5cc2f173d94fc8958bb1249c123dcc",
+   "fact": "a256477bbc804b359a14d8f37c9c9027",
+   "name": "Water Under The Bridge",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    901.5,
+    323.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "3bc0e8775e784ae9a3dc6ebb6f8991e2",
+   "fact": "399151104c6f485786dccc66e5f36036",
+   "name": "What Grigori Did",
+   "kind": "Audio Datapoints",
+   "group": "quest",
+   "pos": [
+    -4276.5,
+    -688.8
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "b2213ccdbd3140859564ad8d65f9025b",
+   "fact": "fde3de967688440aaf0dc3f55bea32c8",
+   "name": "Where It Started",
+   "kind": "Audio Datapoints",
+   "group": "site",
+   "pos": [
+    183.2,
+    -1771.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "d8f569c7dc274ff2bf59173cce90c196",
+   "fact": "0e1726d9fb014f2bbc8522d5af418a74",
+   "name": "Bleeding Mark",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    665.5,
+    769.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "c7071491b7f9431ba1cafff703830001",
+   "fact": "b2134de481c945f3a1b1f7e4217df4b7",
+   "name": "Bonewhite Tear",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    -2224.4,
+    521.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "6d3e754539fc4e24bb5d9c4e7fbfb7c3",
+   "fact": "82c104f58c434175a2c179eea290a5a5",
+   "name": "Isle of Spires",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    -4391.4,
+    -737.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "1b90c50176b94f588208d86121d9dfe1",
+   "fact": "bde3d78142cb40d0ad53601f054c3f1e",
+   "name": "Jagged Deep",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    1675.1,
+    -1150.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "5ab6034fa15e4df98ec41c48b272d5f7",
+   "fact": "0ec8d06989e74f2a8c9fbb48ae79a3a7",
+   "name": "No Man's Land",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    2137.7,
+    -622.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "5d799039394d4d85b75ba01cb69067c5",
+   "fact": "943cdb7b67a54f50b073faa4e7ede291",
+   "name": "Salt Bite",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    -592.1,
+    626.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "3700d0bc103740f78f313723ee4af1c1",
+   "fact": "45c227a6e4b442ad8824b79d1668bb56",
+   "name": "Stand of the Sentinels",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    -2097.2,
+    -1173.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "c8fdf1eab1bc4aa6973015b4929efe72",
+   "fact": "fae7a5997ab04b38b6163641477083a2",
+   "name": "The Memorial Grove",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    -481.7,
+    -770.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "785f1c3da87c458da4a7eefd53e2e870",
+   "fact": "862651ca37de4bd0a38e2c59db5c81fa",
+   "name": "The Promontory",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    2251.3,
+    276.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "ff79101c796b452e815221d46adb7b4d",
+   "fact": "ee27959e96e04c7bbf3edaaf7fb6c872",
+   "name": "The Raintrace",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    -1422.4,
+    -1869.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "c4befe8c9c7c46f9b7e7a1298f1fcab9",
+   "fact": "fe36bb4a12664451bba0f8f2beed9cbc",
+   "name": "The Stillsands",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    -47.2,
+    -1563.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "0913696c93404caf89fd3c25e0e73f16",
+   "fact": "d058d8635c924ca58f3bc728a5efcf3d",
+   "name": "The Whitewatch Peaks",
+   "kind": "Black Boxes",
+   "group": "site",
+   "pos": [
+    1445.5,
+    -186.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "game map marker (DiscoverableArea Black Box), matched by name"
+   ]
+  },
+  {
+   "id": "bbea81ba802c4d9d85b33a60262ef1bc",
+   "fact": "72d660106642437697c88c915f15cc66",
+   "name": "Auditions",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    2395.4,
+    -5523.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5816b7920abf41469fa567e9c5f9c479",
+   "fact": "9de709c260c645c6b952f54a0a31eef8",
+   "name": "Evelyn's",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    2265.8,
+    -4683.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "f8dd7460dab24b69a278bce377b4259d",
+   "fact": "55ee2b0030864c3c81630a6ff25edfe4",
+   "name": "FAS",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1664.9,
+    -4425.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "39ef3719b40142b8b74af94b0b1ffcdf",
+   "fact": "9c6385f6d29848ceb1b074991298e78d",
+   "name": "Fallout",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1608.3,
+    -4452.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2fb0132db5554c90840a06cd9e873a70",
+   "fact": "7df2f0a2cec0404883d4b65cea4080ff",
+   "name": "HQ",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    1675.2,
+    -4422.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e21a0780d995419ea0b1fb15b9769f8c",
+   "fact": "93c031f1d4c346f7974a9e1d2ce1d005",
+   "name": "Loyalty",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    2254.2,
+    -5620.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b04ecd9ba51343be8200622c462af7ac",
+   "fact": "647410146491442284d6db1bf85d6ec9",
+   "name": "My Brood",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    2417.3,
+    -5631.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1033108270fc4407b3b8561b7857ea07",
+   "fact": "f74817a97eff4945a9a152a8a18079ca",
+   "name": "My Creation",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "unclear",
+   "pos": [
+    449.0,
+    -4036.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "9eee6571cbc44ed8b92c8f589c0dd059",
+   "fact": "5852bd520c854927a0fb349f397698ef",
+   "name": "Nova",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "unclear",
+   "pos": [
+    531.1,
+    -4027.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "fc7ac78cb9034b30a4424f1bcd7a784f",
+   "fact": "204d4e51967e47e18f032460318e52a1",
+   "name": "Raptor Raid",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    2176.8,
+    -5559.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5f9098f1dc4b4b54b5dcb3e99dc426f5",
+   "fact": "1bc3405ee23c4c24a0dd21ca7db9c607",
+   "name": "Reggie",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    2239.9,
+    -5538.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "bb3a5405f0bb40e0a1b516101c9d4da6",
+   "fact": "1bb9cf2289994a0bb1eaff6d0c614434",
+   "name": "Rex Mex",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    2198.6,
+    -5630.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "aec7bf4b763144baa744fcca27e54d5d",
+   "fact": "773a1981298a459e823cd6390b2d9983",
+   "name": "This Stage",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "site",
+   "pos": [
+    2215.9,
+    -5709.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "721fe85e9e2d46c88a4b1fae302637e7",
+   "fact": "98b167026e214dac88929325b0976c0d",
+   "name": "You're a Winner!",
+   "kind": "Burning Shores - Audio Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+   ]
+  },
+  {
+   "id": "a5dfe51611ef47a2bde7fb9dab2de461",
+   "fact": "321b51899084420cbcd37d527ce49347",
+   "name": "A New Mission",
+   "kind": "Burning Shores - Companions",
+   "group": "unclear",
+   "pos": [
+    -658.1,
+    -723.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "b8d630525a0e4ec2964a64c3e210a595",
+   "fact": "72dba15ba9304189b910f59f13a7966f",
+   "name": "Aloy This is For You",
+   "kind": "Burning Shores - Companions",
+   "group": "unclear",
+   "pos": [
+    195.8,
+    -1758.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "3f97007db99542a3bebb6f9dec455873",
+   "fact": "ea330754b8654dbeb179411a920a60f6",
+   "name": "Probing the Graveyard",
+   "kind": "Burning Shores - Companions",
+   "group": "site",
+   "pos": [
+    -2555.3,
+    -2541.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2b03a74bbf2142f3a9ee6b0fa85de59d",
+   "fact": "74c7da38522849679cc2bf8adc701927",
+   "name": "Sorry I Missed You!",
+   "kind": "Burning Shores - Companions",
+   "group": "site",
+   "pos": [
+    -3893.7,
+    -894.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition, wiki says it stays available"
+   ]
+  },
+  {
+   "id": "02d4ca330aef4a16a597304be757e5ad",
+   "fact": "a9112b8da16941f1a6cd79f3ee497a79",
+   "name": "The Burning Shores",
+   "kind": "Burning Shores - Companions",
+   "group": "site",
+   "pos": [
+    1129.9,
+    -103.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition, wiki says it stays available"
+   ]
+  },
+  {
+   "id": "2ffbe5c5c6dd427c902eb2830d0329de",
+   "fact": "829831d0c2ad4ebaa67083de7cb4a969",
+   "name": "The Long Season Ahead",
+   "kind": "Burning Shores - Companions",
+   "group": "unclear",
+   "pos": [
+    1825.0,
+    98.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "070fc082b261478a80e614237553df37",
+   "fact": "cb1cb9795ff7420c88e74dd0ffeee7ca",
+   "name": "Mission Control Incident Report",
+   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "84b4d888495f4d53a48e8316aef90b11",
+   "fact": "f317b14c52fe459386849649c79e07b1",
+   "name": "Mission Control Log #1",
+   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "b93727bb9296427c937bf0031ad0985a",
+   "fact": "1330849273c7489c870dbc7540585336",
+   "name": "Mission Control Log #2",
+   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "aa6c29aacf8747a590b6c23271144fe1",
+   "fact": "6020d1355aaa4f378d7d1a5b77c04c4c",
+   "name": "Mission Control Log #3",
+   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "0a194a63ac8b4f49a6944befcff9473a",
+   "fact": "16583dcd7a0545bc9be7d105d1bb2cc1",
+   "name": "Mission Control Log #4",
+   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "49b0e12e31224e8fae4a5f4784d50e05",
+   "fact": "7175115c6e904ea489bcbc2ea08496f1",
+   "name": "Notes on Londra's Code",
+   "kind": "Burning Shores - Heaven<sup>¢</sup> Mission Control",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "92e5c3aa366846488a1f173d7c57ef81",
+   "fact": "65190f7449c848a3997a92bc4439fac7",
+   "name": "Empathy",
+   "kind": "Burning Shores - Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "2a2374e6b4b74910be140308e359dc44",
+   "fact": "ae080b11341448428dd905a363929bb1",
+   "name": "My Retinue",
+   "kind": "Burning Shores - Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "ce3897ed6bfb4a778471a4668002d266",
+   "fact": "c750b86ee20c4afa89b34f8c3ee49f8f",
+   "name": "My Story",
+   "kind": "Burning Shores - Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "f393696558d043fba19731962015570b",
+   "fact": "1cc98fad1af84a7ab341e3153c41cdca",
+   "name": "Welcome, My Chosen",
+   "kind": "Burning Shores - Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "9594d51953264f5889a94b80830e232f",
+   "fact": "f8ce3a2e43ef40c58a7bfdbd22f86820",
+   "name": "A Plague of Frogs",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    706.4,
+    -4190.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "fa83d8cfb471477388b46bd8f8847882",
+   "fact": "17dcd1314254427993b550cc037e29e7",
+   "name": "Access Control",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    2389.6,
+    -5654.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "bef8b8c5756d439596f06b29f349de16",
+   "fact": "883d2ac89325469998dcef95700a50c9",
+   "name": "Adventure Log",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    2226.3,
+    -5465.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "c4e2c7b766414d94957a43685418b1ee",
+   "fact": "833351f0c269499994f7cf8647c35e10",
+   "name": "Aero-Daily Chat: Walter Londra",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    1725.4,
+    -4431.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "81e1963a2d044923bbe67baeb735e00e",
+   "fact": "f9db930e20d54386ac3b7eeb5fa07b77",
+   "name": "Alternative Samples",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    2402.2,
+    -5631.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "544126149da04ec1b6edf5d9980e3695",
+   "fact": "04f904a6ed064993ab8078e255a00777",
+   "name": "An Interdimensional Birthday",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    2182.3,
+    -5674.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6f7fcfe30db040c58fa37d2803861fdf",
+   "fact": "689de7a9fabc426a8bfe4bf81d9939aa",
+   "name": "Dagger in My Boot",
+   "kind": "Burning Shores - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "d66cbc8035cb470891b3f3f6400fa775",
+   "fact": "3dd37c12c8ce42bdb9c9d82fc5cb2115",
+   "name": "Devoted",
+   "kind": "Burning Shores - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "aaf81fbb08cf4c9899e3e27416177a03",
+   "fact": "76cecb80f6634320a0bf10dc144374bb",
+   "name": "Distracted",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    1627.7,
+    -4452.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "25dad286fc7349a28d923902bd0d8b60",
+   "fact": "21ed0843308c4671b67a652fa4628ac8",
+   "name": "Exhausted",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    1702.4,
+    -4430.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "66d1252eba0e4ae0b1ee21dc4a6898ab",
+   "fact": "33032ef1b9ed4489af2ecb21a6b99361",
+   "name": "Free and Clear",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    1684.3,
+    -4419.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1cbcce6e2b3648fab55674eeb4c94ca3",
+   "fact": "60a658764132483693cc4e6623e7330e",
+   "name": "From Jack",
+   "kind": "Burning Shores - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "dff3ff6ef0514b0d82924c6063c5c61c",
+   "fact": "f0771e7e36624d31813f54566e24d16d",
+   "name": "Londra's Inner Circle Revealed!",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    1622.3,
+    -4427.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "ac393b49e6ee4795834a6e0d509f8b89",
+   "fact": "9b2b64a3d54b4b059b1ae563caffd694",
+   "name": "PROSPERO Incident",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    1681.9,
+    -4426.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "91d2bf42bb874cc895a18bb393f1e60c",
+   "fact": "ac2593cc419042a0a171aa920e35a082",
+   "name": "Pangea Pompeii Live!",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    2473.8,
+    -5542.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2a62ecefec1244bc85b823e11d68ffd4",
+   "fact": "3886df94574d4a2a81905ccfd2303367",
+   "name": "Progress Log",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    2422.6,
+    -5657.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "18751a32ea8b46fd980039c1286d3fb1",
+   "fact": "22e53ed639a14d698df749b08b1fbb2e",
+   "name": "Project Slipstream: Final Report",
+   "kind": "Burning Shores - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "399105a5476247e6aa5f6c7cb959cb28",
+   "fact": "7e128936554044e999735f4405c3deff",
+   "name": "Raptor Attack, Divorce Court Edition",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    2184.9,
+    -5745.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "3c1f3fb9447b4d8eb6238ca4dbf2d1eb",
+   "fact": "cf4a375308c4456c80f9e7f7489f4311",
+   "name": "Study Notes",
+   "kind": "Burning Shores - Quests",
+   "group": "unclear",
+   "pos": [
+    596.9,
+    -4094.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "bd8b06390dc4431997df5aedc37d011b",
+   "fact": "86445bed234a4ccaa9399cafad738a41",
+   "name": "The Scene",
+   "kind": "Burning Shores - Quests",
+   "group": "site",
+   "pos": [
+    2473.5,
+    -5489.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "0179d218dcf341f78c9936bbc4e413be",
+   "fact": "34f55243884a4162a2fa526801d01282",
+   "name": "Locked out. Again.",
+   "kind": "Burning Shores - Relic Ruins",
+   "group": "site",
+   "pos": [
+    1468.5,
+    -5522.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "77d00ee34ca2440b9a9f850f0a872c1d",
+   "fact": "98fe36ad9d0d430494040dd8ef6b2595",
+   "name": "Temporary Access Protocol",
+   "kind": "Burning Shores - Relic Ruins",
+   "group": "site",
+   "pos": [
+    1466.2,
+    -5518.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2660703c2f9f4c5ea8619b1c42c961ce",
+   "fact": "236ad5390af048869ac3c7e1de7dfde9",
+   "name": "A Knew Agreemunt",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    1866.7,
+    -5107.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e20a68eb485949e6a2fa4e26c2624b67",
+   "fact": "22eb6fcece504cb5954f0b460c1b07db",
+   "name": "Confidential! Property of Rheng",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    771.5,
+    -5279.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "f67d5665902846bb8bc2ddb4d42b77d7",
+   "fact": "b3082e7ab2664ef3afd3bd5b9e272f61",
+   "name": "I WARN YOU!",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    1979.9,
+    -4575.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b5f88d94e96e4f87b74a12c36b616061",
+   "fact": "e8643ec30bd34b0ebdcbb661499d4979",
+   "name": "Notes Since the Wreck",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    840.9,
+    -5252.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "a8a1f93cdde9400fb65ddbe3b0ed8a91",
+   "fact": "5e0a6a157bdf4a2aabbcde133d268691",
+   "name": "Our Stars",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    849.7,
+    -5218.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "d4a1b00714ee49a0bc02292485958ca4",
+   "fact": "4bac6a5db2704ee6a69f46885cc0d6c2",
+   "name": "Primary Expedition Log",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    1535.6,
+    -4138.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "bda730a54a844dfb8e34b7ad945063f2",
+   "fact": "2cf8f7ea856d4b60a438c21146f02e9f",
+   "name": "Scouting Report",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    817.6,
+    -5301.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "beea7a6e7a094478bb9cb8c62b1ecba2",
+   "fact": "8130e335f48d4ddaa759b5c4d1f5dfff",
+   "name": "Seized Contraband",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    813.0,
+    -5391.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "8b2789d457694461b7d6ed70809cc9e3",
+   "fact": "f7f0e67869234e44818243b5c8e993b4",
+   "name": "The Barbarian",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "unclear",
+   "pos": [
+    1459.0,
+    -4127.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "e1dbcaf5ea3441e5917297de16ee7043",
+   "fact": "020b7aa8edfc41728445ffe979127520",
+   "name": "The Test",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "unclear",
+   "pos": [
+    1655.3,
+    -5394.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "c0b334bc8aa645019bf16a17c313c2ba",
+   "fact": "d7892f9aec3b458c9ce891a9ed4c37ab",
+   "name": "What Is Happening To Me",
+   "kind": "Burning Shores - Scanned Glyphs",
+   "group": "unclear",
+   "pos": [
+    1050.2,
+    -4672.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "41eea55d646a45cda95a91b22bfef4d2",
+   "fact": "2249903e46a048eb81d0375e904683d6",
+   "name": "Bean Counter",
+   "kind": "Burning Shores - Side Quests",
+   "group": "site",
+   "pos": [
+    1345.3,
+    -5538.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "339a979cc0f5493caa54e2a028468897",
+   "fact": "a4bbed009ed64a9abf081a53ca4a304b",
+   "name": "Dead Wait",
+   "kind": "Burning Shores - Side Quests",
+   "group": "site",
+   "pos": [
+    1391.5,
+    -5579.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "7b9ce9cbbae64bf7a58cc7f4f717c32a",
+   "fact": "b60595527fa2477ca6cfb7ccd7859068",
+   "name": "For Ron",
+   "kind": "Burning Shores - Side Quests",
+   "group": "site",
+   "pos": [
+    1338.5,
+    -5558.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "d88b6be7e41643419d74fb421fca57a8",
+   "fact": "ef29c5e3ef82490da5efd4bbaf1d45eb",
+   "name": "For Walter",
+   "kind": "Burning Shores - Side Quests",
+   "group": "site",
+   "pos": [
+    466.3,
+    -5429.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b87d01c12320484c8405f1c0f0f8970f",
+   "fact": "1eb07c56f5f74c05bb0eddbd14dc873e",
+   "name": "Guard Up",
+   "kind": "Burning Shores - Side Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+   ]
+  },
+  {
+   "id": "0d97964f533541d2a8e1ba28ef7d422f",
+   "fact": "b37d50e4b9714179a9787f27ce8eb63e",
+   "name": "Introducing: The FVRO",
+   "kind": "Burning Shores - Side Quests",
+   "group": "site",
+   "pos": [
+    455.1,
+    -5392.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "361a419a57ee4cb7b9f936d31c869111",
+   "fact": "5d281e709eb745bc966f8cbe89234617",
+   "name": "Pirik's Note",
+   "kind": "Burning Shores - Side Quests",
+   "group": "site",
+   "pos": [
+    742.6,
+    -4524.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "eec7ed89954047eaa9dde8e32631d0c2",
+   "fact": "b375e35f1e1e4117a20c253da0333f15",
+   "name": "A Reflection on Reese Clarker",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    901.2,
+    -4387.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "c400a7b778964c31bd6d809addda990e",
+   "fact": "30175e0d74d644fe9695123142209c56",
+   "name": "A Warm Invitation",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    421.6,
+    -5644.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "8079945be2a049ab8c9278adbd33e5a7",
+   "fact": "ab9868011df24c83b88e1621c2599e8e",
+   "name": "ATTENTION: CraftyEatz Services Crew",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1988.8,
+    -5976.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "17be4dffbf5a4b8e9431618a9faa979c",
+   "fact": "0e5551f343cd48fcb4d858d7f432d526",
+   "name": "Acceptance Speech (v6)",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    570.3,
+    -4709.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "49f5859bf66b493e95fb13ca8e78252a",
+   "fact": "33b12dd074c84b7baff839724b105f2a",
+   "name": "Advocate: AI Should Lawyer Up",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1266.3,
+    -4502.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "beb3a446eb6a437b810b43459b967244",
+   "fact": "d9956c005256425e8a03300adf444277",
+   "name": "Beat Algorism in Luxury",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1275.9,
+    -5230.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "c4419478a6e4460eb41d1746548c28b9",
+   "fact": "fb19eafc78ec4e03a4d9e0558c9b8c3e",
+   "name": "ChatBuddy Daily Check-In",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1387.8,
+    -5392.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "3398a14cde1d4d0abd6eb9ddae8fb3d0",
+   "fact": "01431cefff4d4181a328abd353a91d95",
+   "name": "Clerk Quest II: Deluxe Edition",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1168.7,
+    -5541.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "93298c17f0544dc7bee9410121f5ea7f",
+   "fact": "2da113dc3fc343dda6467a11f0efe6f9",
+   "name": "Count Me Out",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1723.8,
+    -5980.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "72566bc4ebce4c36a324a624ca355ccf",
+   "fact": "ba0a0a0eb8464effbb26d3eab0538a5a",
+   "name": "Cyan Lush",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1417.7,
+    -4839.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5cefd2ad9fe644e9ade7d54d5381e877",
+   "fact": "07ce88d9514540628a2ac8036656ce26",
+   "name": "Dear Diary",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    2259.0,
+    -4672.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "8117ba3313534d1091115ae6ac33a67f",
+   "fact": "feda4393d65a40608204d65894b0369d",
+   "name": "Delvers' Directions",
+   "kind": "Burning Shores - World",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "pickup_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by PickUpGraphComponentResource, Scene"
+   ]
+  },
+  {
+   "id": "c8c81910697644ce8bfa958aa6f71ff0",
+   "fact": "73c626102a2b40b5b78ab5630e92e00d",
+   "name": "DesertDaze 2058",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1539.6,
+    -5214.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b38c92a7b5284128b77cff0026b0838c",
+   "fact": "4c749e616a774381885ccefe454815b4",
+   "name": "Devin's War on Gastronomy",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1184.0,
+    -5006.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "64f4bc891ccf44368ebd406af011dba5",
+   "fact": "e50271a5d7034363a83e1d1526f2c38f",
+   "name": "Dino Digits Crowd Control",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    2161.4,
+    -5629.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "7e63fc152b284c8194fdd17ded9ab4e8",
+   "fact": "ce4fc6b52497458a8dabccc10593597b",
+   "name": "Don't Ruin Pangea!",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    439.7,
+    -5958.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "9cab965069ca4f31a630da9cb21567df",
+   "fact": "0536a80e58864102aedf1c9de1b26103",
+   "name": "Don't You Trust Me?",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    21.0,
+    -5198.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1a7c28a3f1ed4609acbe3a94742b7dc6",
+   "fact": "bff78c45c8ec435a9b30628c29fe2da0",
+   "name": "Easy Pickings",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    478.9,
+    -5006.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "a600b9db57f9483198c843034c7b3d11",
+   "fact": "9a62b6a61a57467cbadacd7b3875f070",
+   "name": "Eating Rich",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1629.6,
+    -4747.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "d44a90c66656423a8096dab239681511",
+   "fact": "3ded46399716479aa1dd9724a03e6aec",
+   "name": "Final Flight",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    284.6,
+    -6076.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b1f87368434d4dba8d40659286e88951",
+   "fact": "ef8703e45c5f4e7cb980202ec934f895",
+   "name": "Finest Hour",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    2076.7,
+    -4754.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "942f9680c57c4f6081491030ee5c5b6e",
+   "fact": "41dce5a4b8e148c2af5b4e6d7b9a3cc9",
+   "name": "Hot Holoskins for Hot Yoga!",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    2181.4,
+    -4915.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "c20b14a7e8b94a748b91556b5dc0eb0a",
+   "fact": "edeee35b1fbd43708c01a8bf84253e27",
+   "name": "I'M MEETING JANE!",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1921.2,
+    -4827.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "dc55f9a24ab34bbd963ef95cec21c139",
+   "fact": "a3b2fe3eb5f44fe0b55d13c9410683f9",
+   "name": "I'll Be Okay",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1074.2,
+    -4683.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6df1e3ec29414605994ccaa5efbe9853",
+   "fact": "8f16f005cde349b5ac1b0672c37c6fa3",
+   "name": "In For It",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1517.7,
+    -5289.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "3e2a38f86c744fce8320d5d3806734a7",
+   "fact": "8a798ea82fdc45f4b15961dc2d88b393",
+   "name": "JOOZT! Online Reviews",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1278.6,
+    -5685.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5e61bdc9542548a89459b6731fb2a041",
+   "fact": "c3c590791a624b4fa867b1a42ab292db",
+   "name": "Leaving LA",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1052.3,
+    -5029.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "10009ece47824a159c18c8be13994ef5",
+   "fact": "cf01048af58346b4b59960b218814ab4",
+   "name": "Leyla's Place",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1319.9,
+    -5430.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5aa7112f66194c81843c90471358a065",
+   "fact": "206062afa9324601a0f4568c54224ae2",
+   "name": "Londra Loses Love!",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1733.1,
+    -5067.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "73e325fd1d394a19af12bc9ec1c34569",
+   "fact": "a002c21a7bfd4aa88b3443030e829a48",
+   "name": "Maintenance Report",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    656.2,
+    -4237.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "bb5b7f20f91741dabd84856a9bcf4d2b",
+   "fact": "192b84f1f4a445ff89fb208df9dba46c",
+   "name": "Our Town?",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    2058.4,
+    -4635.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1ff68fc33218493b86b94935f2cfe5ed",
+   "fact": "03ed2a3dbdbc4d78a48f99cb60c61b7d",
+   "name": "Out of Focus - Viewer Reviews",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1000.4,
+    -5889.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "8b4fda39a84c4a0b9040d4f22c9026b5",
+   "fact": "e1f07c4e90074035908ceaaa6cb30e18",
+   "name": "RC-I URGENT UPDATE",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    410.8,
+    -5989.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "75e852e3288748c0b1d761d442bb0438",
+   "fact": "e46b18188dc74d7185195f1e64ccdab6",
+   "name": "Redacted Incident File",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    979.0,
+    -4288.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "42c8e5110adf47aabf05cd7fe1a2ffd2",
+   "fact": "c3a6bbb169784549a31bfa1c03f0bcb2",
+   "name": "Sci-Today: Juventas II",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1697.5,
+    -4848.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6d43cf6faaca4655bc0bc11bd72489b6",
+   "fact": "9db7f2e8b1e84e5b92160ae999038f95",
+   "name": "SecuriCase x Pangea",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    300.6,
+    -5191.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e808c80574144e6b868a508dc2f2dc90",
+   "fact": "7cf4b133b08a45fda2d0e70ac288af33",
+   "name": "See You in Colorado",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    263.3,
+    -5473.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "0a3c824a341a4e7287d4d91d0076268d",
+   "fact": "dc275c13b4374299a78ec0da2cbd8c58",
+   "name": "Servitor Oil Masks",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1445.9,
+    -4488.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "cee5c40ac3e84b86be3a929507fa9305",
+   "fact": "c12dd8f29ca84cc38cf3ea24c4e18753",
+   "name": "That Crap is Printed",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    416.5,
+    -5406.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "336aed48e4d44c1fb861ab7ef5403c51",
+   "fact": "aa8e9d81188244fe997d0fe6532dd5db",
+   "name": "The Man Behind the 'Kini",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1579.3,
+    -5622.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5da5dd1103f7484aabb35b28d23f83f0",
+   "fact": "dbbffa9930564fee8efbf2c0af42b419",
+   "name": "The Post-Author Era",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    256.1,
+    -4992.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "8eb31ddd9c53487dabd615c966430141",
+   "fact": "1faa36d008cb4c48b69b998255f9fd5e",
+   "name": "Told You So",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    376.0,
+    -5198.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6a0c78c6eb6747299dfd741088df1de3",
+   "fact": "e64bfd1dbb0747ecb7e32a42745b8bdc",
+   "name": "UGH! ELIJAH!",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    678.5,
+    -4679.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "153b4b979eef44d88000a29b03bee139",
+   "fact": "20657ec9c6334bac8f24c03b2c49e45e",
+   "name": "USRC Order CM-153A",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1808.5,
+    -5193.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "ba92e509ba9d48bcad14c492f383459c",
+   "fact": "52ed2a4f1d9c4a668a7aedc4805fe227",
+   "name": "We Let This City Die",
+   "kind": "Burning Shores - World",
+   "group": "site",
+   "pos": [
+    1595.9,
+    -6024.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "53babe84c5574117af10b61201f24a22",
+   "fact": "53ca7624ceb9429b92b9d6fa045d1158",
+   "name": "Adamantine Wreath",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "4b8cb86f14d1490ba606b235e3dc0e15",
+   "fact": "492ad5cb9ae04761a3518d4569526698",
+   "name": "Beta",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "b8c7d9922d7b46eead86ab01f7321ba0",
+   "fact": "e201910c43c14851a4a66d0853e62f1c",
+   "name": "Colombia Drop",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "cf4fd6b0ee00495685a2b944b90e53ee",
+   "fact": "cec0c7d82bd94fbb971084d20e9dd97c",
+   "name": "Colombia Drop [R]",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "452b580fb62a4a83b3aca180f882b571",
+   "fact": "5f4b69b203154b1ea6e614af47f711b1",
+   "name": "Gold Mountain",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "faa54ebc672249fba243d950ae0e0347",
+   "fact": "89ac757de1a14cea8827b26c3e2909c0",
+   "name": "Gold Mountain [R]",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "e4dbf4ed33374bd5ab335673f412caeb",
+   "fact": "7562031137a34da29b151a662f25362a",
+   "name": "HADES in Hell",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "20cc8785d0bc4b22b03900a4af203334",
+   "fact": "ece060c89f2f40ad9a2c89a633870cb9",
+   "name": "Leviathan",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "fa7385af73034847a6ed9f4ecd11c7f3",
+   "fact": "e2f847fe2a5e4096b65a8463c5053e7e",
+   "name": "Longevity",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "16f262b889484b33a2d106860eafc11c",
+   "fact": "5373ab6bfd904f318cad4cdf0b720d8f",
+   "name": "Military Life",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "964f54772c4f4c96822d7a65b771ead3",
+   "fact": "5237e945fb2f403aa024feb79750b85c",
+   "name": "Military Life [R]",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "d33c816f03704e37928adaed5f1ad04f",
+   "fact": "cd321f323cb642778e9e5b3ae3840f95",
+   "name": "Nevada Ambush",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "dac22c29ca0f43b794828db932aaf497",
+   "fact": "b02893606b4240bdb79053f6a91efa25",
+   "name": "Nevada Ambush [R]",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "ecbaa85f466343c2afacc69f88421aa4",
+   "fact": "cae9718dc786474b8dfcb819319ee34a",
+   "name": "PR Presentation",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": {
+    "name": "Reach For The Stars",
+    "section": null,
+    "how": "Only during Reach For The Stars (launch facility)."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+   ]
+  },
+  {
+   "id": "c831a82437684519ad3f6cd40c17ac31",
+   "fact": "ec6d617c1bf14eec935d752aebb6f675",
+   "name": "Project Anzu",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": {
+    "name": "Reach For The Stars",
+    "section": null,
+    "how": "Only during Reach For The Stars (launch facility)."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+   ]
+  },
+  {
+   "id": "4b757a1e48304c6faf726d1c856a31fe",
+   "fact": "519886e0480947d49d0025e757f74c09",
+   "name": "Recruitment Presentation",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": {
+    "name": "Reach For The Stars",
+    "section": null,
+    "how": "Only during Reach For The Stars (launch facility)."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+   ]
+  },
+  {
+   "id": "05626fe87e9447a0ba02f2b3ece08450",
+   "fact": "c015834073fb44d2b0d22041c359f636",
+   "name": "Surprise!",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": {
+    "name": "Reach For The Stars",
+    "section": null,
+    "how": "Only during Reach For The Stars (launch facility)."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+   ]
+  },
+  {
+   "id": "a4217752563f458eb6e97e509f43b507",
+   "fact": "8fb5813f71a84a2a9a6ece266bbedfe7",
+   "name": "Test Log: Elm",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "f82879fe882844608c09136bb5337e6d",
+   "fact": "52d480b3797d474299641048a4ec5a08",
+   "name": "Too Late",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "93e181a5350f4a768d8ecad9d1ba4bfe",
+   "fact": "88c12248387e4cff95182a2cf4c2afe6",
+   "name": "Travis and Elisabet",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by SequenceNetworkSequenceNode"
+   ]
+  },
+  {
+   "id": "d78b06c335924dc8a8cfcbfda515c298",
+   "fact": "38cf6d1a73d94bf987d8f7da02e989b3",
+   "name": "Unity",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "22108a17d7de49c0863904ecfa18782a",
+   "fact": "55f6d2d91bc04ef7b0b93e44da2a491f",
+   "name": "Vezreh",
+   "kind": "Hologram Datapoints",
+   "group": "site",
+   "pos": [
+    1347.9,
+    -768.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition opens (save timeline: sections completed before pickup)"
+   ]
+  },
+  {
+   "id": "ff4c8ed7a14342439f8e390a81087b17",
+   "fact": "ecb6ec66f88a4593a275ed1c1d64e3cb",
+   "name": "Welcome to Far Zenith",
+   "kind": "Hologram Datapoints",
+   "group": "quest",
+   "pos": null,
+   "quest": {
+    "name": "Reach For The Stars",
+    "section": null,
+    "how": "Only during Reach For The Stars (launch facility)."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+   ]
+  },
+  {
+   "id": "35e1a14afe4445eebf93e6c5c9948b9c",
+   "fact": "096854cceed84bfca6905bbdc61ebaff",
+   "name": "About HEPHAESTUS",
+   "kind": "RCC",
+   "group": "site",
+   "pos": [
+    1127.8,
+    -182.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "51d661db7f804e5d862347b770939b44",
+   "fact": "8f01d18e46b84c68bbfbe4c8e30bcf9b",
+   "name": "Common Language?",
+   "kind": "RCC",
+   "group": "unclear",
+   "pos": [
+    1118.0,
+    -78.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "45448fc22225495399441727d4a00780",
+   "fact": "b7dcd1681a374f9f97d612ba63cddd2f",
+   "name": "HEPHAESTUS Revisited",
+   "kind": "RCC",
+   "group": "unclear",
+   "pos": [
+    1123.2,
+    -105.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "2ee18a619f144ca294eb1512152f0d99",
+   "fact": "a87c4969695d469eb62b954f8821d8d4",
+   "name": "I: A Little Flourish",
+   "kind": "RCC",
+   "group": "unclear",
+   "pos": [
+    1136.4,
+    -64.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "466bb5769d50463b94c3e1e8644dfc24",
+   "fact": "5b665d34ba4f4f7ca09f03e4daa431cc",
+   "name": "II: Caterpillars and Chrysalises",
+   "kind": "RCC",
+   "group": "unclear",
+   "pos": [
+    1154.2,
+    -107.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "5f385261b4b24d6d8f2c4a2ed77c57eb",
+   "fact": "7ee43c893bfa42fe81fb302e06fb9130",
+   "name": "III: The Vault",
+   "kind": "RCC",
+   "group": "site",
+   "pos": [
+    1106.6,
+    -184.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6cb88ac7caf34fe99c4e214692158ee6",
+   "fact": "be2cf3d53c8c41d5b703d8cd4a870256",
+   "name": "Log: David Makuto",
+   "kind": "RCC",
+   "group": "site",
+   "pos": [
+    1131.0,
+    -191.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "72c2bb1276bc4c05b4cb8441eb1e6f07",
+   "fact": "2ee26230478a47329b60145986afa5b6",
+   "name": "Log: Emma Irving",
+   "kind": "RCC",
+   "group": "site",
+   "pos": [
+    1127.9,
+    -195.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "49f486a2aca94d64ae2a6b4eae21f104",
+   "fact": "9513440e6963418b942041ec7fb2ac66",
+   "name": "Log: Ethan Reed",
+   "kind": "RCC",
+   "group": "site",
+   "pos": [
+    1132.4,
+    -198.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "734076e335ad41b086beb2d9030e0cce",
+   "fact": "34ec146fd8694108bde75420b0de7e01",
+   "name": "Log: Fayna Leon",
+   "kind": "RCC",
+   "group": "site",
+   "pos": [
+    1128.9,
+    -192.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5592cf24509b4f4887b16b59dcbd40c1",
+   "fact": "6812fb1f2f69467d835417832057e60a",
+   "name": "Log: Kelani Jenson",
+   "kind": "RCC",
+   "group": "site",
+   "pos": [
+    1129.0,
+    -197.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6be1c0b01e104915877dbada2cccd215",
+   "fact": "1144ffec2c8a47f490770fb49a4acd46",
+   "name": "On the Regional Control Center",
+   "kind": "RCC",
+   "group": "unclear",
+   "pos": [
+    1111.0,
+    -164.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "b32e5e4996bd48e69032e45fadfdf05f",
+   "fact": "0c6dcdb7a85146aaa348ebb6bf5487e6",
+   "name": "PSiClOPS",
+   "kind": "RCC",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "1887598e8e7243a08c992ffb0a74bc04",
+   "fact": "ca4b69e89cba4e26b90ca2fb589befa4",
+   "name": "Repair Bay Log",
+   "kind": "RCC",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "ab67e73b1da746278b755ee06b916193",
+   "fact": "a4981a09dd7047b2a31f9acbad54afc7",
+   "name": "To Aloy",
+   "kind": "RCC",
+   "group": "unclear",
+   "pos": [
+    1107.6,
+    -169.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "1130f3290b9643d9863df1e990f6dc22",
+   "fact": "ea51804cdcab45fb98eab5b584501c1a",
+   "name": "9th Floor Security Measures",
+   "kind": "Relic Ruins",
+   "group": "site",
+   "pos": [
+    -4269.4,
+    -1050.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "96788acfcfdd4a538a92d07c511bce37",
+   "fact": "fac5eb6818df45d891c18d998c23dd32",
+   "name": "Construction Year",
+   "kind": "Relic Ruins",
+   "group": "site",
+   "pos": [
+    1375.6,
+    403.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "c03ea80b7045430597f09a893a1e7dec",
+   "fact": "684cf2af84734f278e99517af0644267",
+   "name": "Re: Locked In!",
+   "kind": "Relic Ruins",
+   "group": "site",
+   "pos": [
+    -4270.8,
+    -1053.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "c23fefa90a274c6dbe74bc988acd7c2c",
+   "fact": "27c2e7d271d340409c69213d66bbfa6c",
+   "name": "Storage Instructions",
+   "kind": "Relic Ruins",
+   "group": "site",
+   "pos": [
+    -4275.0,
+    -1047.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "3bc5c6716ca64e49b4d26cee3f28be68",
+   "fact": "5c400ab7c474435886893ec9d65a6ded",
+   "name": "Thanks Again",
+   "kind": "Relic Ruins",
+   "group": "site",
+   "pos": [
+    1374.8,
+    402.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "758e4c8191734c5fab97988208732fd2",
+   "fact": "edfeb04e790d4c5ab4dd4c9ee0ddc596",
+   "name": "VIP Key!",
+   "kind": "Relic Ruins",
+   "group": "site",
+   "pos": [
+    2552.3,
+    -294.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "759c744885e348cbb32694d7eb145426",
+   "fact": "4b2d7e8faf884be4b18ec6b0aa8b04ee",
+   "name": "Your Red Permit Code",
+   "kind": "Relic Ruins",
+   "group": "site",
+   "pos": [
+    3424.6,
+    317.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2a03ec7d425547a298691d84d0545264",
+   "fact": "9285d311af8a47e5a744af5949161034",
+   "name": "Alarm Antennas",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "9f888d5204c7481f8102575d41c7b04a",
+   "fact": "3cf1ec640b6d498aa853afbb8cf6285e",
+   "name": "Ancient Relics",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "5cd9f97a06344e83a620880eb9173fb2",
+   "fact": "e811410ca9e6438dabe2f34be843b89c",
+   "name": "Colleague and Key",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "43f8d82bc9074868922bb940c9b55d7e",
+   "fact": "5e4e570a4b484f248e5a75b28210f3ca",
+   "name": "Convoy Ambush",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "fb6d81b9c44642cd88bb0e799cd4bb17",
+   "fact": "f747c71c2a4149e19d2d090bf50eb293",
+   "name": "Elusive Fanghorn",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "a0c1754aa7054aafac6a813fed20daf7",
+   "fact": "c93cf00133ed44aab11cb7a87fe2dda9",
+   "name": "Lost Supplies",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "cdcb407219644449a9b3488ab6419ddf",
+   "fact": "d71d04ca75694bd88c2f43daced4b7af",
+   "name": "Mine Launchers",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "d19dcad89a2149dfa055ce477e04fc97",
+   "fact": "902d85bb4c72463280e8979cf35e3070",
+   "name": "Missing Gear",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "bb1908094596487c85015fe0423934bb",
+   "fact": "9b76779753e74976995ebfab813f271a",
+   "name": "Plowhorns and Plants",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "b26e4fec87d148e88f5868fc72a20b8f",
+   "fact": "03787989362443dfb490b12b8dcdc5fe",
+   "name": "Pristine Bellowback",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "d78656b295af4cfcabf1ffb3c0588113",
+   "fact": "c761155c71ac40db9998dc42d124b6dc",
+   "name": "Property Retrieval",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "732643a3e8854268ae776505f5d80079",
+   "fact": "4abbcd1b820245e9937393efe15a09f5",
+   "name": "Ravager Cannon",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "634ba9e4a2594d47b8518c8ea827077d",
+   "fact": "51c8b39037824a259e93f9fe12c8c364",
+   "name": "Reinforced Components",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "3f63a2c58ef94b5db7c5c0d7e01bb16a",
+   "fact": "e4deecf829544974917bf5b05d25d168",
+   "name": "Rollerback Salvage",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "f63c508de0b54c38b00e8021059db958",
+   "fact": "40f71ba1f44f4a358bf6636bf8a231ab",
+   "name": "Scavengers",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "6622647fdbc044a8bd574c12aa35126d",
+   "fact": "2310f03d6bda4fd78e7e7d9855cacf5d",
+   "name": "Speedy Lancehorns",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "1d513d3003a24b0a85f640a24fb7c32d",
+   "fact": "1fb62a8fb219487c861f7283a8309424",
+   "name": "Underwater Salvage",
+   "kind": "Salvage Contracts",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "contract",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "a91177aef17e4be889ac9a24c66c2634",
+   "fact": "43d93fa68f1c4381ba257c3908853606",
+   "name": "A Dam Shame",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    1315.7,
+    -1125.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "21f54a3a07834788979977d7dd75e98f",
+   "fact": "91eda06bb2bd48bc814e641bca01971d",
+   "name": "A Letter to the Dead",
+   "kind": "Scanned Glyphs",
+   "group": "unclear",
+   "pos": [
+    -1810.4,
+    150.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "7a828edcb0884ddf8baaf111db5b6247",
+   "fact": "63b071fa7791402abb5eb1f5a7ae72c2",
+   "name": "Ancestor Primer",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -3871.6,
+    -880.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "0a979b2dba3e4cbb92f89ddd5da33f87",
+   "fact": "29cc937cc19c4ab9bbbca9771ddc8da6",
+   "name": "Arrowhand",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    647.8,
+    -423.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6332eedcee6c4f9ab044bf00383e748a",
+   "fact": "d5a9c2314cf948149e7c58cb0538dc54",
+   "name": "Casualty Ledger",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -3851.6,
+    -928.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "0f395f18eaaa4b00b03508f4acceb6a2",
+   "fact": "0a61792600d54486a752775cf85f433f",
+   "name": "Cliffwatch",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -1724.7,
+    -443.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "764d6dca71ce47138771ecf774ecdc4f",
+   "fact": "b5c5f5b71d444fb2bab53c88fbd61413",
+   "name": "Commander's Mandate",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    3877.7,
+    855.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "42727f6a0e794999a8d705b8c0341698",
+   "fact": "9bfe8606af484d7c964b86607255e344",
+   "name": "Damn that Korjund!",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    822.0,
+    -872.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "72ae2998f8ec43f29b762d4a02fd9994",
+   "fact": "f38ad2e48b564a17be5c12437c6d4ab5",
+   "name": "Done with Delving",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    2674.9,
+    -194.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "a983ba69c7c242fc9fa27c3601892421",
+   "fact": "0ea8e4383c2f476da7d48cfcd175d179",
+   "name": "Expedition Protocol",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -3881.2,
+    -953.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "4b578dc8228d4462b91bcb0543041e17",
+   "fact": "6adf9c0cc80c406797408ec553a6281c",
+   "name": "Eye on the Prize",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    726.0,
+    -1298.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "991c0ed3913a4f12864c3793fdc2797c",
+   "fact": "1ba687f153c548d3b577179c45180a44",
+   "name": "Fall's Edge",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -1266.7,
+    -1517.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "491f5511e8724e1a889fd97f8561f49f",
+   "fact": "9baafe66b9cc42a3b144c7a282a73903",
+   "name": "Ferna's Courage",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -1465.4,
+    -1962.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1257a27820e74a82b0674ead4b63f289",
+   "fact": "7741457f3d314d34bf0bf9fb9a6e198a",
+   "name": "Freebooter",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -1462.1,
+    -1954.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "69406ab610174a5da2a4725456d1a426",
+   "fact": "4e25f51292094490ac776e31550f4dfc",
+   "name": "Good Day Gone Bad",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    705.7,
+    -1355.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "7dff149b4adf489789cb02a6c5f0eae4",
+   "fact": "339a0be621a64401ab86f6bb735ee191",
+   "name": "Hammers for Hire",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    3530.9,
+    720.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b89dcfee41d9493bbacf4be4f8c37346",
+   "fact": "c2d57c50b1394512bc4c535b638d29df",
+   "name": "Itamen's Shadow Captured",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    2987.2,
+    -4.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "deeb79a038c34750b1372fe61977ed81",
+   "fact": "ccf5de2ae7584bcaa8ae27169eb2afec",
+   "name": "Machine Dreams",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    2383.9,
+    -1013.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "7ec8a794480b40f69d6671d75bd2089d",
+   "fact": "1cfaa2d850704e7ea76e425c56929edc",
+   "name": "My Eyebrows!",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    3467.2,
+    618.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "87caf6d962054521ba7e837e25ace26a",
+   "fact": "7098d29aab084c27ba9b1ea065f68d5c",
+   "name": "Mysterious Numbers",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    1463.4,
+    -940.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "ca449ef3fb734aaaaf14816b2d6ecf66",
+   "fact": "ec423373dbce4ca6926cc912bbb3a40a",
+   "name": "Not for Everyone",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    1175.5,
+    -1188.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "f594643ee52f443b9b6085085df248a4",
+   "fact": "9081f24d6cd54742a3952f66c1b6ac2b",
+   "name": "On Greenshine",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    3177.2,
+    314.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "20022d08fff3432ab71553bf18e45079",
+   "fact": "74fbd4d5eb294418b50e3aaa035f1965",
+   "name": "Reforging the Claim",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    3422.3,
+    529.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "eed06669d0c14ce1a2e730dc548ca433",
+   "fact": "830c2f64a7cd4e87b2a8ad93b85e1a75",
+   "name": "Rumors of the Tenakth",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    3438.1,
+    572.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "0d374503b18e4c62a9cd219099e6f040",
+   "fact": "b42d0fbd7da242d3941b4b023db6f566",
+   "name": "Salt Bite",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -535.5,
+    623.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "db59162f47874511916c2d63c6fd02fe",
+   "fact": "ba921941a608466f94b5d52c0ee581fa",
+   "name": "Scalding Spear",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    95.8,
+    -91.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "edd8c8f0de724f78a579884f7bb02756",
+   "fact": "195c08a8172f443bbc8d9ed2880a1b2a",
+   "name": "Sifting the Scrap",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    472.7,
+    378.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "19b4ad2a953e44809cf94f91121d6610",
+   "fact": "1f5839e8e84c447cb8474cd531e853c1",
+   "name": "Stone Crest",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -1313.3,
+    555.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1c6d37c8d3764a9fafa0f7df7e5e5e31",
+   "fact": "4680b2e6675642e4b0be51c1570263c2",
+   "name": "Sunlicker Politics",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    3711.6,
+    784.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5e2f26b26cec4fd78abd823b195340da",
+   "fact": "5cb965bc2dc04fc29923396076274837",
+   "name": "The Arena",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -626.9,
+    -645.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "d6568a99b7af4a8ab314a079013c9bcd",
+   "fact": "d8a9ff82fd3d4d9fb5ed2488c32073b1",
+   "name": "The Bulwark",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -1764.6,
+    325.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "c94429157999462c84b345a43693e38d",
+   "fact": "5fbbe605b3b54f549a33954b530f79b3",
+   "name": "The Leaf People",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    2685.7,
+    -184.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "30fc4e362e984a36b2838ee25280a158",
+   "fact": "3420266ea93749b2bf380ad48a915821",
+   "name": "The Memorial Grove",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -607.8,
+    -682.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "220f1f4bcc574f34b06586633b443ba5",
+   "fact": "256c0f7ebf5f4aa9914c3fd20588bcfb",
+   "name": "They Didn't Eat Me",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    475.4,
+    375.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "7626e24743ed4678a8ea152379bd9330",
+   "fact": "d7285d018b7e4d8080ca92aff01ca0d0",
+   "name": "Thornmarsh",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -2306.8,
+    -1832.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "ae28601841dd435db6a6dcfee15b6e06",
+   "fact": "89a2a270818c45008d2bb1c6deb78b12",
+   "name": "Tide's Reach",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -2546.1,
+    -847.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "71926e8a9f8b4a2e8eabe913c7b62e98",
+   "fact": "4f17e7855a7346e5bf885a38034f378a",
+   "name": "To Do List",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    229.1,
+    -1029.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e87fe01bfe3c40e29fa724a16c05e0c3",
+   "fact": "eefe1ee644a546248920cd5d0be7c0c7",
+   "name": "Unburdening",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    -3882.6,
+    -861.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "22da403cdaa7474f939b9f13bd06fa66",
+   "fact": "caec5b4c29f34da889c82f953d5a0377",
+   "name": "Urgent! Supplies Needed!",
+   "kind": "Scanned Glyphs",
+   "group": "site",
+   "pos": [
+    3071.0,
+    204.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "0b2b9ac57a0844b19788f74c4e15f8bd",
+   "fact": "e3e9def5396c4e30aff20f91bc6d7cd1",
+   "name": "73-H Exhibit",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -570.2,
+    -725.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6bfdf816c45445f4a876baf35839e02e",
+   "fact": "10023b43d73e49e39090c8e0ce956294",
+   "name": "Black Box Exhibit",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -617.0,
+    -683.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "3aa366453d454bbabe0cf946ad872a9f",
+   "fact": "d8feacee6160490591b00854195633b3",
+   "name": "Buenavita Appearance",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -615.9,
+    -634.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "eebfe840b2354364bf47b7edd5dc6159",
+   "fact": "2d61c5c689424df1a29391dfb5ab23ca",
+   "name": "Causes of the Conflict",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -615.7,
+    -659.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "df4ed7887a5f4b438228faa6d433eb19",
+   "fact": "780be6f9039642fb85931c88edc61308",
+   "name": "De La Hoya Exhibit",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -668.0,
+    -715.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "4c1d3a3f910b4dc6919fcc75c44330d0",
+   "fact": "c148106aca684fc098caaa5b42d6c7d7",
+   "name": "F-38 Razorwing",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -548.6,
+    -682.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "bd2b619aa4db4f63973860fc321ec092",
+   "fact": "412cd0bb824a49ec85b72d8cb35e3e3b",
+   "name": "Faraday Exhibit",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -672.8,
+    -747.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "917c63a470d9483395343565f0b1e609",
+   "fact": "45ae0fab950a4c18a6b34574d10e254f",
+   "name": "Feedback",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -639.3,
+    -674.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "72983d8aca304a64b893fa33c33f8615",
+   "fact": "1e897d0cde8d40e2aab702913ebbadbf",
+   "name": "Hall of Heroes",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -637.2,
+    -714.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "d2a6c737f6c34c53870d372c6bbddaba",
+   "fact": "2b26e1410a3c434fb870512e803efc71",
+   "name": "Items for Collection",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -631.8,
+    -668.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "76dfb711d0c54af2a30ce8305058faa9",
+   "fact": "cac19cee3662407ab8187d00f0214369",
+   "name": "Man vs. Machine",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -605.0,
+    -755.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "a96824cb75c84af88cb12a38d978bbaf",
+   "fact": "3c8f0611d12844b6bb1539d62480ff79",
+   "name": "Medina Exhibit",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -634.6,
+    -746.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6cc7c317632c4c7dbd0fff30397a612d",
+   "fact": "60b8c09b197240a29a9175af2f68861b",
+   "name": "Outdoor Exhibits",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -701.4,
+    -706.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "cf4709f5cc4c4e3d9531c615f733101d",
+   "fact": "15067761a7d14bf082e454fc4550b0fc",
+   "name": "Re: Buenavita Appearance",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -595.5,
+    -616.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "d33a357f0b644e6a8e5748542d6eb4ee",
+   "fact": "347b4257156b45ca9096e188913de557",
+   "name": "Senator Medina's Visit",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -633.2,
+    -617.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "ef5ac2ffee9944c597f04259d07bdf51",
+   "fact": "420e053cc655468abf421290f096197c",
+   "name": "Staff Instructions",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -588.0,
+    -713.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "cf41ebc717d84d25af7e3829ce0e1bc0",
+   "fact": "5279b86044e341e991f4878ece420465",
+   "name": "Tour Script v44.2",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -557.2,
+    -688.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "acee09a4fd544f8184e913f43d892985",
+   "fact": "7c662bfa365f4e9ab903f2f00dd6d8d7",
+   "name": "WTH Perkins???",
+   "kind": "Text Datapoints - Museum",
+   "group": "site",
+   "pos": [
+    -647.9,
+    -712.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "71b5077f6d0745ea8f2be7e4382d74fc",
+   "fact": "fe0fbb8942694196b7217479fb552a69",
+   "name": "A Difficult Beginning",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    -2438.8,
+    -179.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "989a5b6dd4484186938e0fab551d3949",
+   "fact": "f021641f769546148918d053b45e9c0b",
+   "name": "Arrivals",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    1381.1,
+    -1033.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "4f5beb8ffd1a4cdd99807a2f3a62c468",
+   "fact": "869946c604df4f65950abd6a022061a1",
+   "name": "Bad Urges",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    1372.9,
+    -942.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "274b59baad43436cb8a27e954143fce6",
+   "fact": "090fd4f6ea1945c0b9eaddd6c0683e03",
+   "name": "Command Log",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    556.7,
+    1114.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "d15a4fc32f6b4be285cc9bb612455c65",
+   "fact": "495d28ba8e634d91a61dbe0234b102fe",
+   "name": "Custom Order",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    268.5,
+    -1864.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "d4a17f9e298f4708b4d7873cf3286ccc",
+   "fact": "0c01afbc83184cc0b2e4b4755ed7cd3d",
+   "name": "Delver's Journal",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": [
+    6348.6,
+    -3140.9
+   ],
+   "quest": {
+    "name": "Reach For The Stars",
+    "section": null,
+    "how": "Only during Reach For The Stars (launch facility)."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+   ]
+  },
+  {
+   "id": "55323e1221724ac3a7a0a39e2d92e1fa",
+   "fact": "a59b09ca995949e79cdb88b1cb244244",
+   "name": "Distress Signal",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "57b5ec086d8d42d69230d15ca8b1bfed",
+   "fact": "09f42bbcb4ff46079d02436e23609191",
+   "name": "Fasbach",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": [
+    -4381.1,
+    -799.7
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "e29718de9a1c4956a3cc557d5f07c51b",
+   "fact": "c690e74636034a2b9acee51e95ce7dec",
+   "name": "Feeding the World",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    -2461.0,
+    -114.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition, wiki says it stays available"
+   ]
+  },
+  {
+   "id": "9b52cffe1931470fb3ae72e338d20514",
+   "fact": "4d0e0a2c901c4678b0806679fc24645a",
+   "name": "Grigori Fasbach's Journal",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": [
+    -4235.2,
+    -821.7
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "127f9712ab5048b9bcf89b8ff928410c",
+   "fact": "fa487848729a497ea60b6dcd11238e3d",
+   "name": "Growing Concern",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    -2438.7,
+    -307.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "4429086f61094122beb440de0ce93d80",
+   "fact": "15bda54e46294995819e0cb73c55fb05",
+   "name": "Hacked Again",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    379.5,
+    -1604.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "9aa79ca4d5564f968f11643490e17456",
+   "fact": "6ea0d36bbf224a88a8b4be6563e00e5b",
+   "name": "Horus Energy Cells",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "26195657882249088d43cf00fe47d5d7",
+   "fact": "f5f58b137f714b9e9a99aa1c69eabf62",
+   "name": "Intel Update",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": {
+    "name": "Reach For The Stars",
+    "section": null,
+    "how": "Only during Reach For The Stars (launch facility)."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+   ]
+  },
+  {
+   "id": "4cc8c31791e045d5bce45ff3ce02a745",
+   "fact": "7082bb7cad2247b0ab5a29d392843ae3",
+   "name": "Interrogation Log",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    1875.3,
+    -910.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "bc5f2b5e81b14f34b5a16f0d96f240a6",
+   "fact": "3adb5a09ac844006b5006b3d1c0dc7db",
+   "name": "Las Vegas Timeline",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    365.1,
+    -1909.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "67ca0ffb9eed45bcaa535791e3a4f128",
+   "fact": "d6ce2829d69246c29e3e74740a83ba8e",
+   "name": "Let's Ride!",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    1316.2,
+    -1038.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e94b4973600f476fa4bd6c578a543b81",
+   "fact": "92f3558d3e274afd9542bbc1a7eac398",
+   "name": "Life in the Hothouse",
+   "kind": "Text Datapoints - Quests",
+   "group": "unclear",
+   "pos": [
+    -2330.2,
+    -212.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "2cd0e94bba0149c29318932f4cf3f223",
+   "fact": "c9ecdd6f1a244f9c906af02a76f9145e",
+   "name": "Marjane Nafisi has Resigned",
+   "kind": "Text Datapoints - Quests",
+   "group": "unclear",
+   "pos": [
+    -2477.3,
+    -147.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "3896c349186a4d4b8349aa06c1e6e7d0",
+   "fact": "15625a8d0731415a8ebc948df04560dc",
+   "name": "Priority Shift",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    524.6,
+    1167.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b0d1eb0e1bde4995a6635cef3bab705a",
+   "fact": "ce146ff523424a12b735f4814bb0bb29",
+   "name": "Progress Report",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    514.5,
+    1152.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "42fdc5730c244ca2b1c7e9b786f64e5b",
+   "fact": "fde907e59177455194890e5f356628a0",
+   "name": "Reactor Report",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": [
+    -4417.5,
+    -730.9
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "d058e86d24c84e25a3e65d9706fb92ec",
+   "fact": "49632535669d468097e0f1ea9e7e34f8",
+   "name": "Retrospective: Rotterdam 2033",
+   "kind": "Text Datapoints - Quests",
+   "group": "unclear",
+   "pos": [
+    -2580.0,
+    -2552.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "735466b5af194273921a364c81eeed58",
+   "fact": "928a588a0f304c09823bbbd41b0f2f4f",
+   "name": "Specter Instructions",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "0325a2ff1479422895a753601dbf4890",
+   "fact": "c1ce196114a6431aa7de74a3319ab1ac",
+   "name": "Spoon-Fed",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    524.0,
+    1198.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "0b11a4092240415bac31d630ac1adbb8",
+   "fact": "e917bae32da74d1b97b8fbdc58815e6e",
+   "name": "Stanley Chen: Looking Back",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    180.0,
+    -1750.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "49b39700578646e68c3b9dbfd529c552",
+   "fact": "d9c1c1ae97c44389b0740d1a1c022c01",
+   "name": "Sterling-Malkeet's YCITT Enigma",
+   "kind": "Text Datapoints - Quests",
+   "group": "unclear",
+   "pos": [
+    -2590.8,
+    -2531.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "49d9407940324901b774543c5f14a522",
+   "fact": "0bd4a22c85af417d90e78bb35c2d0fa7",
+   "name": "Taste of the High Life",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    346.2,
+    -1860.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "71e6164de99543aaaaa59dd6e41a6ed9",
+   "fact": "1ccae2aa45294f45be9e1046c080d344",
+   "name": "Ted's Getting Impatient",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": [
+    -4377.0,
+    -773.3
+   ],
+   "quest": {
+    "name": "Faro's Tomb",
+    "section": null,
+    "how": "Only inside Thebes during Faro's Tomb. Pick them up before you escape."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: scene conditions 1:50271/1:45640/1:69542/1:83639 name sections of Faro's Tomb; wiki Faro's Tomb, Missable"
+   ]
+  },
+  {
+   "id": "cc670f86a7ee495e9967c71667d38e44",
+   "fact": "762e204b52784a96935617e597d66271",
+   "name": "Telemetry Log",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestDebugInitializer, Scene"
+   ]
+  },
+  {
+   "id": "7f85db50cded4ba484a6fe32480e70a8",
+   "fact": "1863317c22994b24b311c14e90c1df84",
+   "name": "Testing Log",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "21f016c2561e4739abc1909ff65aeca6",
+   "fact": "fac2b668b2c8481f904e4527468bd095",
+   "name": "The Subordinate Functions",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "f27ff5878377452d86f4bb9371fa6d80",
+   "fact": "a6598dcfaeba4d52bc1ad6173c08302f",
+   "name": "Voice-to-Text Transcript",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    311.3,
+    -1798.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "4d713a43d61c457785cd8cb7a44f591d",
+   "fact": "a16aa3a0dae34578aa0361dc3c4111f8",
+   "name": "What to Do about Dalgaard?",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": [
+    6732.1,
+    -3000.9
+   ],
+   "quest": {
+    "name": "Reach For The Stars",
+    "section": null,
+    "how": "Only during Reach For The Stars (launch facility)."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+   ]
+  },
+  {
+   "id": "0852d897c6364709a17b2443af5e9916",
+   "fact": "879fd0e3a95d45b08713ffef66a7a2fd",
+   "name": "Zero Dawn Trade Agreement",
+   "kind": "Text Datapoints - Quests",
+   "group": "quest",
+   "pos": [
+    6237.2,
+    -3062.4
+   ],
+   "quest": {
+    "name": "Reach For The Stars",
+    "section": null,
+    "how": "Only during Reach For The Stars (launch facility)."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "game+wiki: separate map region outside the playable map; wiki Reach For The Stars"
+   ]
+  },
+  {
+   "id": "99fe94c520864f5cb6db3bfa64e42e9d",
+   "fact": "8e1ccb767b41407eb4e2b2bec98cfaa1",
+   "name": "admtn_wrth/brn_dream_1",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    -2404.6,
+    -168.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b622a4fc3ee24716bbd5593d591d69f8",
+   "fact": "5cf0f905c52d48009a2e0b72c7f31b8e",
+   "name": "admtn_wrth/brn_dream_2",
+   "kind": "Text Datapoints - Quests",
+   "group": "unclear",
+   "pos": [
+    -2403.4,
+    -262.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "bdafd120581947289b8f3df4d705aca1",
+   "fact": "dcc4915faf3e4133b3d367ea1ad93a24",
+   "name": "admtn_wrth/brn_dream_3",
+   "kind": "Text Datapoints - Quests",
+   "group": "site",
+   "pos": [
+    -2520.2,
+    -204.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "6e6044e9fde34dcfbeb5823ca2a7774b",
+   "fact": "61ac9605c1874c65b0f2740d9d4b6f87",
+   "name": "admtn_wrth/brn_dream_4",
+   "kind": "Text Datapoints - Quests",
+   "group": "unclear",
+   "pos": [
+    -2417.4,
+    12.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "82f6cd83350d4dd49b9beb6cb6016077",
+   "fact": "8339dac3fc2645d2b5dd16964ea72d91",
+   "name": "\"Malfunction\"",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "unclear",
+   "pos": [
+    375.1,
+    -1875.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "2504ea14abf94808a8b5e30e71b72388",
+   "fact": "d8fa28c3343f4388a81229ef16695ce0",
+   "name": "An Unfinished Letter",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "conversation",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene, SequenceNetworkNodeGraphNode"
+   ]
+  },
+  {
+   "id": "ec93cb31ef6847a1816f7affae25d6f3",
+   "fact": "0005474e65fd46e7a20324f276a90498",
+   "name": "Burner Maintenance Report",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "unclear",
+   "pos": [
+    216.2,
+    -1794.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "706bf97257c9486d95b7eeb233a300f8",
+   "fact": "492b8fd443b14fd1a1ea0c26e73872e2",
+   "name": "DPR-J-401-A",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+   ]
+  },
+  {
+   "id": "2adf36b4ecdd40c19a8c0ac546ad11a3",
+   "fact": "78824beb6b194fa7abbe3454520ce9c3",
+   "name": "DPR-J-401-B",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+   ]
+  },
+  {
+   "id": "bd006ca047124a849a125959b665775c",
+   "fact": "ad56483104644c9d88e2aaa0e8780514",
+   "name": "DPR-J-401-C",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "quest_section",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by QuestSection"
+   ]
+  },
+  {
+   "id": "fccc86ab7fd243d087bd54f40d0925bb",
+   "fact": "b499e8cdda6349f78429be5ca1959455",
+   "name": "Darkened Sun",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "unclear",
+   "pos": [
+    3386.3,
+    -347.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "8c7132bf95c1490db67f54557ff4f577",
+   "fact": "0b65c0edd23541e1bf69c9d014364996",
+   "name": "How's the Weather?",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "site",
+   "pos": [
+    2397.6,
+    -565.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "57d3e94fd17e4dba89da4bd65fb950bc",
+   "fact": "6534d1676fef414693dc2fdf60923c71",
+   "name": "Log: Cpt. Sueiro (A)",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "quest",
+   "pos": [
+    -1722.4,
+    145.7
+   ],
+   "quest": {
+    "name": "A Soldier's March",
+    "section": null,
+    "how": "Wiki: only during A Soldier's March."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "wiki: wiki A Soldier's March, Missable; no condition in the game data"
+   ]
+  },
+  {
+   "id": "fdd2ca50e19449d4840638b9b350ca26",
+   "fact": "9d47aa9e409f4295a4090ee3d9617fba",
+   "name": "Log: Cpt. Sueiro (B)",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "quest",
+   "pos": [
+    -1664.2,
+    9.0
+   ],
+   "quest": {
+    "name": "A Soldier's March",
+    "section": null,
+    "how": "Wiki: only during A Soldier's March."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "wiki: wiki A Soldier's March, Missable; no condition in the game data"
+   ]
+  },
+  {
+   "id": "3283cdd8af9748eba571e6a806839622",
+   "fact": "07763e6eaa8044558417ae81548800db",
+   "name": "Log: Cpt. Sueiro (C)",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "quest",
+   "pos": [
+    -1575.6,
+    35.6
+   ],
+   "quest": {
+    "name": "A Soldier's March",
+    "section": null,
+    "how": "Wiki: only during A Soldier's March."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "wiki: wiki A Soldier's March, Missable; no condition in the game data"
+   ]
+  },
+  {
+   "id": "b6e43c572db1449fae9d00d255109053",
+   "fact": "b5371f27d44744a9a38cdbdc841b63dc",
+   "name": "Message for Gunda",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "f5e8395149ae420f9ca6df3ddcee5d48",
+   "fact": "8c6728aadd234d9296676078cebac538",
+   "name": "Mia Hellraise - Psychic Inferno",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "unclear",
+   "pos": [
+    203.8,
+    -1809.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "4428066ac621413c9d862db643c2e4f4",
+   "fact": "5bc08c22a41b40b0a0fa616b180c6fa3",
+   "name": "Montgolfier Flight",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "unclear",
+   "pos": [
+    354.5,
+    -1925.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "2202bec9bfbc4b4191b13f038ae0f509",
+   "fact": "9eaa895e8d3747999f14c8a11df1cb00",
+   "name": "Notice of Closure",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "site",
+   "pos": [
+    3512.6,
+    610.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition, wiki says it stays available"
+   ]
+  },
+  {
+   "id": "3f18d1c89aac42eb8fad761d9dab4e06",
+   "fact": "8442b6bc20c449c98becdb2233881f74",
+   "name": "Passcode Reminder Reset",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "site",
+   "pos": [
+    -4136.3,
+    -998.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "03cddf115fe745f5a393960372ec68f5",
+   "fact": "6ec0d228d1ea4ffea347d8ffb00efb1a",
+   "name": "RSVP Requested",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "unclear",
+   "pos": [
+    353.4,
+    -1809.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition with unreadable direction"
+   ]
+  },
+  {
+   "id": "0117e8fdde8743fbb16dff59219523e6",
+   "fact": "5811d6622755483f88f180ca9bb57624",
+   "name": "Safe",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "site",
+   "pos": [
+    887.4,
+    -1171.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "487c3b81dd984056bf1af2965f8373ee",
+   "fact": "6c2fb790a89d422c96fbc79c53a1fc4d",
+   "name": "Shipping Manifest",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "quest",
+   "pos": null,
+   "quest": null,
+   "cause": "scene_script",
+   "evidence": [
+    "no spawn placement; granted by a graph program (NodeConstantsResource) owned by Scene"
+   ]
+  },
+  {
+   "id": "45aa71be0c884dd782c8923cd97d5270",
+   "fact": "e09cd6158d7c4977b1e7a817f1725468",
+   "name": "The Other Side",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "site",
+   "pos": [
+    1251.8,
+    -1164.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; closing-looking condition refuted (MISSABLES.md: debug race flag or non-persistent streaming flag)"
+   ]
+  },
+  {
+   "id": "a2e8249d72d244d2b5b3fcef63e74506",
+   "fact": "3d63dc02ce7b4e34aa5619ec15d24250",
+   "name": "Useless",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "site",
+   "pos": [
+    -4129.1,
+    -1007.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e5c9a6274fee4a8aa7222c05cdfba80a",
+   "fact": "bc65b087f2ba4d1a934d2c833b2c629e",
+   "name": "Wanted for Questioning",
+   "kind": "Text Datapoints - Side Quests",
+   "group": "site",
+   "pos": [
+    3422.4,
+    605.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; graph condition, wiki says it stays available"
+   ]
+  },
+  {
+   "id": "c2feeaea479247af8858c50f9310b9bd",
+   "fact": "ddfa237ca7a84ec797b0a6f7840403a6",
+   "name": "20 Years after GG/EZ",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4706.9,
+    -519.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "545018c035b64eaaab94c9650e2b6f0c",
+   "fact": "6de021db7900442bbbc191d0a5c6ba40",
+   "name": "A Hui Hou",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    194.1,
+    -2012.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "8eab05b3f26849449ec9eb6fa837ef56",
+   "fact": "bc2170daf094429b8f663a18cd7a2c24",
+   "name": "A Load Off",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    90.5,
+    -115.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5fb232a2c0294e2784bf311c51862ef8",
+   "fact": "0c7f4dd3e3874be99863587b13a99f81",
+   "name": "A Vet Remembers",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -661.5,
+    -620.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "c9747da3c3c94ccd8c387e598e2f8b4d",
+   "fact": "a16b0f3b3c4648f5819ef73870b262aa",
+   "name": "Airstrike Request",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -1411.4,
+    419.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "10701395b35d44adbfb6560ac73b3751",
+   "fact": "411f3fababb540dd94e9b734bbeacc05",
+   "name": "Alone with Dad",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -2041.9,
+    -551.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "eb50060efa9b4f5d8b7d9fe1c091fc9a",
+   "fact": "09be9ce93a374d25a2bc5f3ef214ecfb",
+   "name": "Beat Smart Poker!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    106.6,
+    -1559.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "ae9df03c9aeb45d79306aa0c8c3ea5da",
+   "fact": "eca0d88f47f640d8b99674cbd2757e0e",
+   "name": "Blast from the Past",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    2395.9,
+    -210.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "79ea08d5e56140d0842c7aa1cc4f6974",
+   "fact": "8407e6048847402d966b98ece63f36c6",
+   "name": "CAPPUCCINO CLASH EVENT!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    235.8,
+    -1364.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "ca8cbd0c960a43e8abf34c8a46b6653e",
+   "fact": "7ddf7f7983594189b37de698e99f7fdd",
+   "name": "Church Claim",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    181.2,
+    -1753.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "99dcb263f5a24d6d8aa9aee839a31a15",
+   "fact": "41e5e6f7788e4323ba736098dbbfb945",
+   "name": "Citizen of the New World",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4526.7,
+    -810.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "0621cf8cd153401eb33cff8563d9b52b",
+   "fact": "22e9fd9d459743e4a265cbb42615ad12",
+   "name": "Colossus Bay Buy-In",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -3946.8,
+    -1238.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "4b227ce68f1946c7aa9f3fa37aacb17c",
+   "fact": "39b3b69be1f74ec8875d9539889225e2",
+   "name": "Come and get it!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    1844.0,
+    -792.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "7e45e67755574b57a99a0c8b4f2e0c2d",
+   "fact": "95982adb9e924f3981c35faffc4cd0e8",
+   "name": "Complaint Desk",
+   "kind": "Text Datapoints - World",
+   "group": "quest",
+   "pos": [
+    -2225.4,
+    -1386.5
+   ],
+   "quest": {
+    "name": "Need to Know",
+    "section": null,
+    "how": "Wiki: only during Need to Know."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "wiki: wiki Need to Know, Missable; no condition in the game data"
+   ]
+  },
+  {
+   "id": "562510cf810147ba8144f3214b93c070",
+   "fact": "ea9d4ac1e10d48719236167f0272bd19",
+   "name": "Complaint Log",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    341.5,
+    -1841.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "9a211f8c5afc46d19dd12de792b11693",
+   "fact": "508dc62d32284864a00eef9899d0c9e2",
+   "name": "ConveyAway",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -1356.2,
+    -358.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e39ef08f0c1e4cba95e5f1e456cc855b",
+   "fact": "a30fe140396146ce9dd0e29682de295d",
+   "name": "CorpWars Holo-Cardgame",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -595.7,
+    1007.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2181d48fba124291b2d795f90722c780",
+   "fact": "e17571d174d242108391a8649a26b553",
+   "name": "Crater Memorial",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -673.0,
+    -597.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5f5a069118df4acd811a97cf5c2d803d",
+   "fact": "f3e76a42e0a749adbebe71363eaaa6f0",
+   "name": "Crawl tonight?",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4417.7,
+    -1340.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "dd80cbd83c5b4516ae721318cb33094a",
+   "fact": "d4bbcce796ca4cc388ec58a853ca15ab",
+   "name": "DIY AI",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4564.4,
+    -1358.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "d76fa1ee42294225a0a4cf0462f0f5c6",
+   "fact": "e859f78142da4f838de43216708b0ad4",
+   "name": "Delta Engineer Crijns Declines Key to City",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4020.7,
+    -908.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b0cd524b7db14ad69198b6ee02f3fc57",
+   "fact": "27849b4b77014452a0e8dac09e6d9395",
+   "name": "Demobilization Day",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4795.9,
+    -671.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b0efbc54b169465bbc8414dc31879153",
+   "fact": "be9a971f49ab4d3ab15e1ce611ebb8e8",
+   "name": "Did we just bomb Yosemite?",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -1714.2,
+    295.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2c4ccee390cd46fdaaffbaac827047d4",
+   "fact": "8c65ff817bcb49e0a8560512103d2d26",
+   "name": "Donation Offer",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    193.3,
+    -1500.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "fbda6ae1361a48fbbdecaf2b7a244950",
+   "fact": "29519bff3d1d4b438fc87ce909cdf007",
+   "name": "Drone Carrier Grounded",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -100.9,
+    -585.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "7736d8d932e4402193907c211dc06f23",
+   "fact": "d2ea61ccfceb43baa2adabfad5d87cda",
+   "name": "Eyes to the Heavens",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    2100.8,
+    -170.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "fca510f7e0d74331930c18c130941ae3",
+   "fact": "a43ecb0075a248b9a936b31b61ef7dd1",
+   "name": "Family Tree",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    2002.4,
+    -273.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "19af5726b6394537b738e5c74f6ea266",
+   "fact": "e0da3825ff194859a0cbd6f2ca77f9f9",
+   "name": "Focus Update Released",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4203.9,
+    -1274.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "54aac3544cd349708dee0ebef2b8d08d",
+   "fact": "de2b094bda7c4918bd8333c37d99d72a",
+   "name": "Forever Young",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4257.7,
+    -673.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "09634f1ba96b4be585a8f1213f44d3f6",
+   "fact": "7d15c5c7ca2a47f88649ac5eccac7769",
+   "name": "Gears Money!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    339.0,
+    -1772.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "8a036c53156c4badb4dddfe330f64c7d",
+   "fact": "2cd203da85a2409899659dcccea83df8",
+   "name": "Grapes of Wrath",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -382.7,
+    1158.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "78e6b29839724e5a8fa224cff47ccd14",
+   "fact": "1e16ec134b4742f9bae2ad0b7da15916",
+   "name": "HOLY CRAPS!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    194.2,
+    -1927.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "79c01f2f68b04a6487ccf4b027a55c16",
+   "fact": "b80711c8684d427ebb1b16e894094ece",
+   "name": "Hold 'Em Breach",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    117.9,
+    -1703.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "4fabee43911d44e18a048050d9e154fe",
+   "fact": "4c91c06e54324559bb410c9bc484429e",
+   "name": "Holo Show Month!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    368.2,
+    -1751.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "12ae3720c7f048c7a5bd38a40a21f871",
+   "fact": "c7eeddb2bdda4fd5adb5351ede29c1e3",
+   "name": "Holo-Tix",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -1624.8,
+    -1556.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "099daf0ec4114098993e2bdfb396fd59",
+   "fact": "d20080ae2b9f4834a2e5791407214026",
+   "name": "Holomarriage",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    1944.1,
+    -3.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e32e6b703cc949b98a3a01295b55ed26",
+   "fact": "685d65eb1bce499e84e13651a74658ee",
+   "name": "Holopet Blackouts",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -177.7,
+    467.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2fa644cd7c184ed4a5ab3f6d1caaa70b",
+   "fact": "599593591d5d45418fafdd8852760f69",
+   "name": "Idiot Army Trial",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -1468.9,
+    -59.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "ad86e0cdad274ca1831e667d589942e8",
+   "fact": "1dd81d4c71504934b99c1abfdf5ba51c",
+   "name": "Ignominious Cryathon",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -597.6,
+    -12.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "358b7d361b004460a7ee1e9272cd09a8",
+   "fact": "f674dae8ae2346b7bbca36da8ff5ccb4",
+   "name": "Improved Yield",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    220.5,
+    -1610.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b0ac2748cbf04efba80d64a2da1f424c",
+   "fact": "1dd2f7230e104698a9e7006833644fcb",
+   "name": "Jeeva Rescued by First Imperator",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4457.7,
+    -445.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "970f0d0d2d244946abe3fe352a0ada92",
+   "fact": "0c792bda6b8b439a942c43727b260e4e",
+   "name": "LIVE@ALCATRAZ",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4177.8,
+    -273.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5b38fe3431564cfa905ebadaaf1fb520",
+   "fact": "d135134335ef40649725b54bbc09c0c8",
+   "name": "Liability Question",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    420.1,
+    -1529.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1b53d93fab6b4e2a829eaed93094ee06",
+   "fact": "282d2e67061e4d05ba0a9020963ba48c",
+   "name": "Lost Treasures of the Indian Ocean",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    1456.5,
+    -17.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b515905060c945838a5213f571084042",
+   "fact": "01b468e39300464cbdb20191c8217f6d",
+   "name": "MERASUR Sweet",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    319.8,
+    -1678.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "ae919238f5ba45c9a274743c9441eb8c",
+   "fact": "2b35914871204712a8f2a60f0f2e2058",
+   "name": "Mercury Rising",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    372.1,
+    539.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e20f84f36c154c779220f058fc5fb5aa",
+   "fact": "50164c38682f4362ab28826e5a93b966",
+   "name": "NDA Motherload",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4653.6,
+    -848.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "0e319257326d42d080b21cd60161636c",
+   "fact": "337142f0c6f04c83b7a31d2676011d27",
+   "name": "Natural Voice Scandal",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -1762.7,
+    -737.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "22f9f29ce4884fa9867c700d5fd04c31",
+   "fact": "cfb33083266d4016bf35aa84b540892b",
+   "name": "Not Bad I Guess",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -667.5,
+    -667.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "aa59397bd93846ef86b7e84c3269084a",
+   "fact": "96cbf8d02956425b91b9f1fd8464aec0",
+   "name": "Oops",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4206.3,
+    -976.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "a4d7cc9307324764adb4ac0315ba2819",
+   "fact": "5f137cc38a844fe1b7e9d5d5886a2b46",
+   "name": "PWN dSPORTS NEEDS YOU!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    347.0,
+    -1568.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b9ea9f81abeb481d9db57552fb5381e8",
+   "fact": "87f04b99fac84d2ea0d96f29e3267ddb",
+   "name": "Pack your Holobags!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    1419.2,
+    510.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "a0372e13209c457fac06fd64d8489d53",
+   "fact": "989a1738e207489785a07e0b1d54e383",
+   "name": "Parental Holo-Guardian",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -3001.4,
+    -1945.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "edeea14c7cae4484af6cd349abe3661b",
+   "fact": "eaceb148aada4278bfd3fdacd7728e73",
+   "name": "Past Silver",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4034.8,
+    -896.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "d01c4fe3569e417ebaac39ff3290b05f",
+   "fact": "9b296d9f4c0040ef8a74c3229061a6c5",
+   "name": "Path Not Taken",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -1688.1,
+    -1938.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2b2acc0a5dd14b65bfe41af387a90ca4",
+   "fact": "b688a332055f4f048c669b8a23eaa83f",
+   "name": "Protestor's Guide",
+   "kind": "Text Datapoints - World",
+   "group": "quest",
+   "pos": [
+    356.2,
+    -780.4
+   ],
+   "quest": {
+    "name": "Rebel Camp: The Hive",
+    "section": null,
+    "how": "Wiki: only during Rebel Camp: The Hive."
+   },
+   "cause": "quest_window",
+   "evidence": [
+    "wiki: wiki Rebel Camp: The Hive, Missable; no condition in the game data"
+   ]
+  },
+  {
+   "id": "f2f743511dbc4e4287be6d0cfa6edda3",
+   "fact": "e266e16ba7bb451587d60cda607562cc",
+   "name": "RC-I Report: Strategic Assessment",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    2696.4,
+    -426.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "9e2789e47afb4761942c159856ac9f18",
+   "fact": "47df386005b442858b0ea2b239b0f37a",
+   "name": "Rama5: 30 Years On",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    3252.3,
+    -260.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "4b9cd92ae96247bebfa385c03c64f065",
+   "fact": "4ea07417c6c64c59b955b2a84d2ab9d0",
+   "name": "Report of Criminal Activity",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    389.7,
+    561.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "195e21644c524d5296986e47310766f4",
+   "fact": "8c0849b14a1c4bed902c0e92031be3c8",
+   "name": "Return of the Flies",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    102.8,
+    -72.5
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "77df982df89f476ea58e4ccb12da7694",
+   "fact": "5bb205535c484b3aa31ce86340f2924f",
+   "name": "Revisiting the Mind Upload",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4393.4,
+    -1053.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e02edbf81ef24693b26c2f7267c43f76",
+   "fact": "ba7d797135ae4af5bdfddf40854ded8d",
+   "name": "Ridotto Riots",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    314.0,
+    -1510.0
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1e114efd41124d9f82b8914115d8efce",
+   "fact": "2f1f6940b09c4467b4633779a0de686a",
+   "name": "Second Time Around Season Finale",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -98.7,
+    -933.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e8632c1ff58647b9973276b22724945b",
+   "fact": "ff6826bb08ac42a0bc2dc4c1bd992dac",
+   "name": "Shakeup",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -3838.0,
+    -652.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1885fb4210774906bf3727c1101cada4",
+   "fact": "27b34e6cee174d6ea4b89f317722daa9",
+   "name": "Since You've Been Gone",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4136.3,
+    -623.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "9b46449c7be54170be24ee871538f4c5",
+   "fact": "4fa55a9f1dce49878a329f0041aaf8d0",
+   "name": "Standing Orders",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -1195.5,
+    -172.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "220f063b7de34482a60b8d41a80d670a",
+   "fact": "1e439562e3cf4eb3bd7f6dcb6bc866fc",
+   "name": "Statement from HoloSkinz Inc",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    833.2,
+    -332.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "acdaf7f02cf7457eb948492385902663",
+   "fact": "d4f297a3775a4655b2e94db4ac76d1de",
+   "name": "Techipelago",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4726.1,
+    -1098.4
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b2301de414084e2eb343d9efb83c53ec",
+   "fact": "59b597be2b2d4266aa255b1fa5f1126c",
+   "name": "The Job Quest Begins!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    1061.5,
+    334.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "2aa34fea59d94293a21dccd6bc74cc46",
+   "fact": "227e77642224480290c61a8d83bdd31b",
+   "name": "The Lombardment",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4402.9,
+    -631.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b2ee0636ee68480fa0d6919334692b18",
+   "fact": "cd7d292bf1614edb9c0d087498434ac9",
+   "name": "Tower of London Relocation",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -2538.2,
+    297.9
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "1e861346bfad4b5d9a6af7b9b30bbd96",
+   "fact": "2ba14978f2124880b12370d8280349c0",
+   "name": "Treasure Island",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -3671.1,
+    -1570.8
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "5b6cb15ca1bf444c83faffc58a433dd0",
+   "fact": "6c8700a90d4c48a3be22968f9c2849ea",
+   "name": "Treatment Costs",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4090.9,
+    -1104.7
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "e29994ec891b4a5db9d4fb68e02b1469",
+   "fact": "c7d7185be84545139b31f54c9b3a03fa",
+   "name": "Trellago Relocates",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -4701.9,
+    -1372.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "13a54f447ece4c8889d7672b9c562615",
+   "fact": "4dc85f5d4e2f4069bd6dcaf3007c34ac",
+   "name": "Verbena's Engaged Again!",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    -1103.4,
+    -1821.1
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "87fa4e5b27524b32a9800df3ebdbcc3a",
+   "fact": "9477010b85c14928864ed78d7acbf632",
+   "name": "Weekly Specials",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    205.8,
+    -1848.3
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "b40b493b836f40679ff3bccf93964421",
+   "fact": "7a5227766d884ef181a0d43b57b90bdb",
+   "name": "What in God's name is in this thing?",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    2476.0,
+    -358.6
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  },
+  {
+   "id": "8d418d47a71d43248dee78a48c161296",
+   "fact": "30c13a54adf14c9e8b363f03b1bcc105",
+   "name": "Worth it",
+   "kind": "Text Datapoints - World",
+   "group": "site",
+   "pos": [
+    2101.4,
+    -171.2
+   ],
+   "quest": null,
+   "cause": null,
+   "evidence": [
+    "placed spawn; no closing scene/spawn condition"
+   ]
+  }
+ ]
+}
