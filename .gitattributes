@@ -1,3 +1,4 @@
-*.bat text eol=crlf
+# keep vendored files byte-identical to their release (hashes in README)
+web/vendor/** -text
 vendor/** -text
-*.png binary
+*.bat text eol=crlf
