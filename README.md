@@ -189,9 +189,9 @@ The repository contains **no save files**.
 
 - Made for and tested with **game version 1.5.80.0** on PC, with one playthrough. PlayStation saves were never
   tried.
-- Older saves may be read only in part: of 15 saves from 2024, two cannot be read completely. What cannot be read
-  is marked. The lists were made for 1.5.80.0, so an item whose id differs in an old version would show as missing
-  without any notice.
+- Older saves: the 15 saves of a 2024 game build that were tried are read completely; their counts were not compared
+  with the game. Other old builds may be read only in part, and what cannot be read is marked. The lists were made
+  for 1.5.80.0, so an item whose id differs in an old version would show as missing without any notice.
 - The save decoder checks no checksum: a damaged file is usually rejected, but not always.
 - **Survey Drones** are counted when their quest is finished. The game may already hold a drone's module while its
   quest is still open.
@@ -209,7 +209,7 @@ web/                  the page (plain HTML, CSS, JavaScript; no build step)
 data/                 collectibles list and places
 map/                  tiles (zoom 0-6), border mask, packs.json
 tools/                prepare the data, the map packs and the symbols
-vendor/hfwsave/       save decoder (unchanged copy of v0.3.0)
+vendor/hfwsave/       save decoder (unchanged copy of v0.3.1)
 tests/                python -m unittest
 ```
 
@@ -223,7 +223,7 @@ places and the map packs from the author's local map data; others do not have th
 
 The code of this project is licensed under the [GNU GPL version 3](LICENSE).
 
-- **hfwsave** v0.3.0, the save decoder in `vendor/hfwsave/` (by the author of this project): GPL-3.0, see
+- **hfwsave** v0.3.1, the save decoder in `vendor/hfwsave/` (by the author of this project): GPL-3.0, see
   `vendor/hfwsave/LICENSE`.
 - **odradek** by ShadelessFox: `vendor/hfwsave/data/types.json` is its Horizon Forbidden West type description
   (`odradek-game-hfw/src/main/resources/types.json`), included unmodified under GPL-3.0.
